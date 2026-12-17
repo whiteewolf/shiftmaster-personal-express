@@ -26,7 +26,7 @@ for (const [table, column, ddl] of [
   }
 }
 db.exec(`CREATE TABLE IF NOT EXISTS admins(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, granted_by INTEGER, created_at TEXT DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS audit_log(id INTEGER PRIMARY KEY,actor_id INTEGER,action TEXT NOT NULL,target_id INTEGER,details TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);`);
-app.disable('x-powered-by');app.use(express.json({limit:'512kb'}));app.use(express.static(path.join(__dirname,'public'),{index:'index.html'}));
+app.disable('x-powered-by');app.use(express.json({limit:'512kb'}));app.use(express.static(path.join(__dirname,'public'),{index:'index.html',setHeaders(res,file){if(/\.(html|js|css)$/.test(file))res.setHeader('Cache-Control','no-store')}}));
 const vapidPublic=process.env.VAPID_PUBLIC_KEY||'',vapidPrivate=process.env.VAPID_PRIVATE_KEY||'';
 if(vapidPublic&&vapidPrivate)webpush.setVapidDetails(process.env.VAPID_SUBJECT||'mailto:admin@example.com',vapidPublic,vapidPrivate);
 function fail(res,status,message){return res.status(status).json({error:message})}
