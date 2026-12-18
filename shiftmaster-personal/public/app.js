@@ -136,6 +136,24 @@ document.querySelectorAll('[data-absence]').forEach(button=>button.onclick=()=>s
 $('absenceClear').onclick=()=>safe(async()=>{if(!selectedBulk.size)throw Error('Първо избери дати.');const r=await api('/absences/clear',{method:'POST',body:JSON.stringify({dates:[...selectedBulk]})});selectedBulk.clear();await reload();notify('Изчистени дни: '+r.removed) });
 async function bulkConfirm(confirmed){if(!selectedBulk.size){notify('Първо избери дати от календара.');return;}await safe(async()=>{const r=await api('/v41/confirm/bulk',{method:'POST',body:JSON.stringify({dates:[...selectedBulk],confirmed})});selectedBulk.clear();await reload();notify((confirmed?'Потвърдени: ':'Отменени: ')+r.updated+', пропуснати: '+r.skipped)})}
 $('bulkConfirmYes').onclick=()=>bulkConfirm(true);$('bulkConfirmNo').onclick=()=>bulkConfirm(false);
+async function confirmAllShifts(confirmed){
+  const eligible=shifts.filter(s=>Date.parse(s.ends_at)<=Date.now());
+  const existing=eligible.filter(s=>!!v41Meta(s.id).confirmed_at).length;
+  const count=confirmed?eligible.length-existing:existing;
+  if(count===0){notify(confirmed?'Няма непотвърдени приключили смени.':'Няма потвърдени смени за отмяна.');return;}
+  const description=confirmed?'потвърдиш':'отмениш потвържденията за';
+  if(!confirm(`Сигурен ли си, че искаш да ${description} ${count} смени от цялата си история? Няма да се изтриват смени.`))return;
+  await safe(async()=>{
+    const r=await api('/v41/confirm/all',{method:'POST',body:JSON.stringify({confirmed})});
+    await reload();
+    if(typeof v41Load==='function')await v41Load();
+    if(typeof v41ConfirmRender==='function')v41ConfirmRender();
+    notify(`${confirmed?'Потвърдени':'Отменени потвърждения'}: ${r.updated} от ${r.total} смени. Пропуснати: ${r.skipped}.`);
+  });
+}
+$('confirmAllShifts').onclick=()=>confirmAllShifts(true);
+$('unconfirmAllShifts').onclick=()=>confirmAllShifts(false);
+
 
 $('birthdayForm').onsubmit=e=>{e.preventDefault();safe(async()=>{await api('/profile/birthday',{method:'PUT',body:JSON.stringify({birthday:$('birthday').value||null,visible:$('birthdayVisible').checked})});birthdayEntries=await api('/birthdays');renderBirthdays();notify('Рожденият ден е запазен.')})};
 function renderBirthdays(){const el=$('birthdayList');el.replaceChildren();const month=String(view.getMonth()+1).padStart(2,'0');const rows=birthdayEntries.filter(x=>x.day.startsWith(month+'-')).sort((a,b)=>a.day.localeCompare(b.day));for(const x of rows){const p=document.createElement('p');p.className='birthday-row';if(x.avatar){const img=document.createElement('img');img.src=x.avatar;img.alt='';img.className='mini-avatar';p.append(img)}const label=document.createElement('span');label.textContent=`🎂 ${Number(x.day.slice(3))}.${Number(month)} — ${x.name}`;p.append(label);el.append(p)}if(!rows.length)el.textContent='Няма споделени рождени дни през този месец.'}

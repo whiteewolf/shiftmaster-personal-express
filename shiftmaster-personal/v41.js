@@ -42,9 +42,27 @@ module.exports=function({app,db,auth,requireAdmin,fail,parseShift,shiftAccountin
    db.prepare('INSERT INTO v41_shift_meta(shift_id,confirmed_at) VALUES(?,?) ON CONFLICT(shift_id) DO UPDATE SET confirmed_at=excluded.confirmed_at').run(s.id,confirmed?Date.now():null);res.json({ok:true});
  });
 
+ // v4.2.6: confirm/revoke all existing shifts for this account, without date selection.
+ // Server-side transaction and ownership filter; only completed shifts can be confirmed.
+ app.post('/api/v41/confirm/all',auth,(req,res)=>{
+   const confirmed=req.body?.confirmed;
+   if(typeof confirmed!=='boolean')return fail(res,400,'Невалидно действие.');
+   const now=Date.now();
+   const rows=db.prepare(`SELECT s.id,s.ends_at,m.confirmed_at FROM shifts s LEFT JOIN v41_shift_meta m ON m.shift_id=s.id WHERE s.user_id=? ORDER BY s.id`).all(req.userId);
+   const result=db.transaction(()=>{
+     let updated=0,skipped=0;
+     const put=db.prepare('INSERT INTO v41_shift_meta(shift_id,confirmed_at) VALUES(?,?) ON CONFLICT(shift_id) DO UPDATE SET confirmed_at=excluded.confirmed_at');
+     for(const row of rows){
+       if((confirmed&&Date.parse(row.ends_at)>now)||(confirmed?!!row.confirmed_at:!row.confirmed_at)){skipped++;continue;}
+       put.run(row.id,confirmed?now:null);updated++;
+     }
+     return {updated,skipped,total:rows.length};
+   })();
+   res.json(result);
+ });
  app.post('/api/v41/confirm/bulk',auth,(req,res)=>{
    const {dates,confirmed}=req.body||{};
-   if(!Array.isArray(dates)||dates.length<1||dates.length>62||new Set(dates).size!==dates.length||dates.some(d=>typeof d!=='string'||!/^20\d{2}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(d)||new Date(d+'T12:00:00Z').toISOString().slice(0,10)!==d)||typeof confirmed!=='boolean')return fail(res,400,'Избери валидни дати и действие.');
+   if(!Array.isArray(dates)||dates.length<1||dates.length>2000||new Set(dates).size!==dates.length||dates.some(d=>typeof d!=='string'||!/^20\d{2}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(d)||new Date(d+'T12:00:00Z').toISOString().slice(0,10)!==d)||typeof confirmed!=='boolean')return fail(res,400,'Избери валидни дати и действие.');
    const find=db.prepare('SELECT s.id,s.ends_at,m.confirmed_at FROM shifts s LEFT JOIN v41_shift_meta m ON m.shift_id=s.id WHERE s.user_id=? AND substr(s.starts_at,1,10)=?');
    const put=db.prepare('INSERT INTO v41_shift_meta(shift_id,confirmed_at) VALUES(?,?) ON CONFLICT(shift_id) DO UPDATE SET confirmed_at=excluded.confirmed_at');
    const result=db.transaction(()=>{let updated=0,skipped=0;const now=Date.now();for(const date of dates){for(const row of find.all(req.userId,date)){if((confirmed&&Date.parse(row.ends_at)>now)||(confirmed?!!row.confirmed_at:!row.confirmed_at)){skipped++;continue;}put.run(row.id,confirmed?now:null);updated++;}}return {updated,skipped}})();
