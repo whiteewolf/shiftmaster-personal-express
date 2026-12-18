@@ -57,6 +57,29 @@ app.put('/api/profile/birthday',auth,(req,res)=>{
  if(typeof visible!=='boolean'||(birthday!==null&&(typeof birthday!=='string'||!/^(19|20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(birthday)||Number.isNaN(Date.parse(birthday))||new Date(birthday).toISOString().slice(0,10)!==birthday)))return fail(res,400,'Невалидна дата.');
  db.prepare('UPDATE users SET birthday=?,birthday_visible=? WHERE id=?').run(birthday,visible?1:0,req.userId);res.json({ok:true});
 });
+
+// v4.2.4: Non-working calendar days. Never turn leave/sick days into paid shifts.
+db.exec(`CREATE TABLE IF NOT EXISTS calendar_absences(user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,date TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('rest','vacation','sick')),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,PRIMARY KEY(user_id,date));`);
+function validBulkDates(dates){return Array.isArray(dates)&&dates.length>0&&dates.length<=62&&new Set(dates).size===dates.length&&dates.every(d=>typeof d==='string'&&/^20\d{2}-(0[1-9]|1[0-2])-([0-2]\d|3[01])$/.test(d)&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d)}
+app.get('/api/absences',auth,(req,res)=>res.json(db.prepare('SELECT date,kind FROM calendar_absences WHERE user_id=? ORDER BY date').all(req.userId)));
+app.post('/api/absences/bulk',auth,(req,res)=>{
+ const {dates,kind,replace=false}=req.body||{};
+ if(!validBulkDates(dates)||!['rest','vacation','sick'].includes(kind)||typeof replace!=='boolean')return fail(res,400,'Избери до 62 валидни дати и вид отсъствие.');
+ const count=db.transaction(()=>{
+  let added=0,skipped=0,removedShifts=0;
+  const existing=db.prepare('SELECT 1 FROM shifts WHERE user_id=? AND substr(starts_at,1,10)=? LIMIT 1');
+  const existingAbs=db.prepare('SELECT 1 FROM calendar_absences WHERE user_id=? AND date=?');
+  const clear=db.prepare('DELETE FROM shifts WHERE user_id=? AND substr(starts_at,1,10)=?');
+  const put=db.prepare('INSERT INTO calendar_absences(user_id,date,kind) VALUES(?,?,?) ON CONFLICT(user_id,date) DO UPDATE SET kind=excluded.kind');
+  for(const date of dates){if(!replace&&(existing.get(req.userId,date)||existingAbs.get(req.userId,date))){skipped++;continue;}if(replace)removedShifts+=clear.run(req.userId,date).changes;put.run(req.userId,date,kind);added++;}
+  return {added,skipped,removedShifts};
+ })();res.json(count);
+});
+app.post('/api/absences/clear',auth,(req,res)=>{
+ const {dates}=req.body||{};if(!validBulkDates(dates))return fail(res,400,'Избери до 62 валидни дати.');
+ const del=db.prepare('DELETE FROM calendar_absences WHERE user_id=? AND date=?');const removed=db.transaction(()=>dates.reduce((total,d)=>total+del.run(req.userId,d).changes,0))();res.json({removed});
+});
+
 app.post('/api/shifts/bulk',auth,(req,res)=>{
  const {dates,preset,replace=false}=req.body||{};
  if(!Array.isArray(dates)||dates.length<1||dates.length>62||new Set(dates).size!==dates.length||!['day','night','regular8','regular9'].includes(preset)||typeof replace!=='boolean')return fail(res,400,'Избери до 62 уникални дати и вид смяна.');
@@ -69,8 +92,10 @@ app.post('/api/shifts/bulk',auth,(req,res)=>{
  }
  const insert=db.prepare('INSERT INTO shifts(user_id,starts_at,ends_at,kind,note) VALUES(?,?,?,?,?)');
  const clear=db.prepare('DELETE FROM shifts WHERE user_id=? AND substr(starts_at,1,10)=?');
+ const clearAbs=db.prepare('DELETE FROM calendar_absences WHERE user_id=? AND date=?');
+ const existingAbs=db.prepare('SELECT 1 FROM calendar_absences WHERE user_id=? AND date=?');
  const existing=db.prepare('SELECT COUNT(*) n FROM shifts WHERE user_id=? AND substr(starts_at,1,10)=?');
- const count=db.transaction(()=>{let added=0,skipped=0;for(const x of shiftsToAdd){if(replace)clear.run(req.userId,x.date);else if(existing.get(req.userId,x.date).n){skipped++;continue;}insert.run(req.userId,x.starts_at,x.ends_at,x.kind,'');added++;}return {added,skipped};})();
+ const count=db.transaction(()=>{let added=0,skipped=0;for(const x of shiftsToAdd){if(replace){clear.run(req.userId,x.date);clearAbs.run(req.userId,x.date);}else if(existing.get(req.userId,x.date).n||existingAbs.get(req.userId,x.date)){skipped++;continue;}insert.run(req.userId,x.starts_at,x.ends_at,x.kind,'');added++;}return {added,skipped};})();
  res.json(count);
 });
 app.get('/api/me',auth,(req,res)=>{const u=db.prepare('SELECT username,avatar,first_name,last_name,position,birthday,birthday_visible FROM users WHERE id=?').get(req.userId);res.json({...u,is_admin:isAdmin(req.userId)})});
@@ -236,5 +261,6 @@ const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,cr
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
 const v41=require('./v41')({app,db,auth,requireAdmin,fail,parseShift,shiftAccounting,isAdmin,cookies,hash,audit,v4,v42});
+require('./v425')({app,db,auth,fail});
 app.use((err,req,res,next)=>{console.error(err);if(res.headersSent)return next(err);res.status(err.status||500).json({error:'Грешка от сървъра.'})});
 app.listen(port,()=>console.log(`ShiftMaster: http://localhost:${port}`));
