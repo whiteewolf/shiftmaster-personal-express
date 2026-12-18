@@ -1,0 +1,1395 @@
+[
+  {
+    "id": "shifts:1",
+    "name": "Първи стъпки I",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:10",
+    "name": "Първи стъпки II",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:25",
+    "name": "Първи стъпки III",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:50",
+    "name": "Първи стъпки IV",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:100",
+    "name": "Първи стъпки V",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:250",
+    "name": "Първи стъпки VI",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:500",
+    "name": "Първи стъпки VII",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:1000",
+    "name": "Първи стъпки VIII",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:2000",
+    "name": "Първи стъпки IX",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "shifts:5000",
+    "name": "Първи стъпки X",
+    "category": "Кариера",
+    "emoji": "🧭",
+    "automatic": true
+  },
+  {
+    "id": "hours:12",
+    "name": "Железен човек I",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:100",
+    "name": "Железен човек II",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:250",
+    "name": "Железен човек III",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:500",
+    "name": "Железен човек IV",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:1000",
+    "name": "Железен човек V",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:2500",
+    "name": "Железен човек VI",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:5000",
+    "name": "Железен човек VII",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:10000",
+    "name": "Железен човек VIII",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:20000",
+    "name": "Железен човек IX",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "hours:40000",
+    "name": "Железен човек X",
+    "category": "Кариера",
+    "emoji": "💎",
+    "automatic": true
+  },
+  {
+    "id": "workdays:1",
+    "name": "Работни дни I",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:10",
+    "name": "Работни дни II",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:30",
+    "name": "Работни дни III",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:60",
+    "name": "Работни дни IV",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:120",
+    "name": "Работни дни V",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:250",
+    "name": "Работни дни VI",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:500",
+    "name": "Работни дни VII",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:1000",
+    "name": "Работни дни VIII",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "workdays:2000",
+    "name": "Работни дни IX",
+    "category": "Кариера",
+    "emoji": "📆",
+    "automatic": true
+  },
+  {
+    "id": "months:1",
+    "name": "Месеци с график I",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:3",
+    "name": "Месеци с график II",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:6",
+    "name": "Месеци с график III",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:12",
+    "name": "Месеци с график IV",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:18",
+    "name": "Месеци с график V",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:24",
+    "name": "Месеци с график VI",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:36",
+    "name": "Месеци с график VII",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:60",
+    "name": "Месеци с график VIII",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:84",
+    "name": "Месеци с график IX",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "months:120",
+    "name": "Месеци с график X",
+    "category": "Кариера",
+    "emoji": "🗓️",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:30",
+    "name": "Годишнина I",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:90",
+    "name": "Годишнина II",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:180",
+    "name": "Годишнина III",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:365",
+    "name": "Годишнина IV",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:730",
+    "name": "Годишнина V",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:1095",
+    "name": "Годишнина VI",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:1825",
+    "name": "Годишнина VII",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:2555",
+    "name": "Годишнина VIII",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "anniversary:3650",
+    "name": "Годишнина IX",
+    "category": "Кариера",
+    "emoji": "🎂",
+    "automatic": true
+  },
+  {
+    "id": "years:1",
+    "name": "Години в графика I",
+    "category": "Кариера",
+    "emoji": "🌍",
+    "automatic": true
+  },
+  {
+    "id": "years:2",
+    "name": "Години в графика II",
+    "category": "Кариера",
+    "emoji": "🌍",
+    "automatic": true
+  },
+  {
+    "id": "years:3",
+    "name": "Години в графика III",
+    "category": "Кариера",
+    "emoji": "🌍",
+    "automatic": true
+  },
+  {
+    "id": "years:5",
+    "name": "Години в графика IV",
+    "category": "Кариера",
+    "emoji": "🌍",
+    "automatic": true
+  },
+  {
+    "id": "years:7",
+    "name": "Години в графика V",
+    "category": "Кариера",
+    "emoji": "🌍",
+    "automatic": true
+  },
+  {
+    "id": "years:10",
+    "name": "Години в графика VI",
+    "category": "Кариера",
+    "emoji": "🌍",
+    "automatic": true
+  },
+  {
+    "id": "nights:1",
+    "name": "Night Legend I",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:10",
+    "name": "Night Legend II",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:25",
+    "name": "Night Legend III",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:50",
+    "name": "Night Legend IV",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:100",
+    "name": "Night Legend V",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:250",
+    "name": "Night Legend VI",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:500",
+    "name": "Night Legend VII",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:1000",
+    "name": "Night Legend VIII",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:2000",
+    "name": "Night Legend IX",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "nights:3500",
+    "name": "Night Legend X",
+    "category": "Смени",
+    "emoji": "🌙",
+    "automatic": true
+  },
+  {
+    "id": "days:1",
+    "name": "Day Warrior I",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:10",
+    "name": "Day Warrior II",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:25",
+    "name": "Day Warrior III",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:50",
+    "name": "Day Warrior IV",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:100",
+    "name": "Day Warrior V",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:250",
+    "name": "Day Warrior VI",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:500",
+    "name": "Day Warrior VII",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:1000",
+    "name": "Day Warrior VIII",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:2000",
+    "name": "Day Warrior IX",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "days:3500",
+    "name": "Day Warrior X",
+    "category": "Смени",
+    "emoji": "☀️",
+    "automatic": true
+  },
+  {
+    "id": "regular:1",
+    "name": "Office Hours I",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "regular:10",
+    "name": "Office Hours II",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "regular:25",
+    "name": "Office Hours III",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "regular:50",
+    "name": "Office Hours IV",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "regular:100",
+    "name": "Office Hours V",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "regular:250",
+    "name": "Office Hours VI",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "regular:500",
+    "name": "Office Hours VII",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "regular:1000",
+    "name": "Office Hours VIII",
+    "category": "Смени",
+    "emoji": "🕘",
+    "automatic": true
+  },
+  {
+    "id": "early:1",
+    "name": "Early Bird I",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "early:10",
+    "name": "Early Bird II",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "early:25",
+    "name": "Early Bird III",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "early:50",
+    "name": "Early Bird IV",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "early:100",
+    "name": "Early Bird V",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "early:250",
+    "name": "Early Bird VI",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "early:500",
+    "name": "Early Bird VII",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "early:1000",
+    "name": "Early Bird VIII",
+    "category": "Смени",
+    "emoji": "🌅",
+    "automatic": true
+  },
+  {
+    "id": "holiday:1",
+    "name": "Holiday Hero I",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "holiday:5",
+    "name": "Holiday Hero II",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "holiday:10",
+    "name": "Holiday Hero III",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "holiday:20",
+    "name": "Holiday Hero IV",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "holiday:50",
+    "name": "Holiday Hero V",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "holiday:100",
+    "name": "Holiday Hero VI",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "holiday:200",
+    "name": "Holiday Hero VII",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "holiday:500",
+    "name": "Holiday Hero VIII",
+    "category": "Смени",
+    "emoji": "🎄",
+    "automatic": true
+  },
+  {
+    "id": "weekend:1",
+    "name": "Weekend Warrior I",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "weekend:10",
+    "name": "Weekend Warrior II",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "weekend:25",
+    "name": "Weekend Warrior III",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "weekend:50",
+    "name": "Weekend Warrior IV",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "weekend:100",
+    "name": "Weekend Warrior V",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "weekend:250",
+    "name": "Weekend Warrior VI",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "weekend:500",
+    "name": "Weekend Warrior VII",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "weekend:1000",
+    "name": "Weekend Warrior VIII",
+    "category": "Смени",
+    "emoji": "📍",
+    "automatic": true
+  },
+  {
+    "id": "streak:2",
+    "name": "Work Streak I",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:3",
+    "name": "Work Streak II",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:4",
+    "name": "Work Streak III",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:5",
+    "name": "Work Streak IV",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:6",
+    "name": "Work Streak V",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:7",
+    "name": "Work Streak VI",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:10",
+    "name": "Work Streak VII",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:14",
+    "name": "Work Streak VIII",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:21",
+    "name": "Work Streak IX",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "streak:30",
+    "name": "Work Streak X",
+    "category": "Постижения",
+    "emoji": "🔥",
+    "automatic": true
+  },
+  {
+    "id": "rest:12",
+    "name": "Freedom I",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:24",
+    "name": "Freedom II",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:48",
+    "name": "Freedom III",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:72",
+    "name": "Freedom IV",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:96",
+    "name": "Freedom V",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:120",
+    "name": "Freedom VI",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:168",
+    "name": "Freedom VII",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:240",
+    "name": "Freedom VIII",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "rest:336",
+    "name": "Freedom IX",
+    "category": "Постижения",
+    "emoji": "☕",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:1",
+    "name": "Verified I",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:10",
+    "name": "Verified II",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:25",
+    "name": "Verified III",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:50",
+    "name": "Verified IV",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:100",
+    "name": "Verified V",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:250",
+    "name": "Verified VI",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:500",
+    "name": "Verified VII",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:1000",
+    "name": "Verified VIII",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "confirmed:2000",
+    "name": "Verified IX",
+    "category": "Постижения",
+    "emoji": "✅",
+    "automatic": true
+  },
+  {
+    "id": "emergency:1",
+    "name": "Emergency Responder I",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "emergency:3",
+    "name": "Emergency Responder II",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "emergency:5",
+    "name": "Emergency Responder III",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "emergency:10",
+    "name": "Emergency Responder IV",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "emergency:25",
+    "name": "Emergency Responder V",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "emergency:50",
+    "name": "Emergency Responder VI",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "emergency:100",
+    "name": "Emergency Responder VII",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "emergency:250",
+    "name": "Emergency Responder VIII",
+    "category": "Постижения",
+    "emoji": "⚡",
+    "automatic": true
+  },
+  {
+    "id": "paid:100",
+    "name": "Money Machine I",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:500",
+    "name": "Money Machine II",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:1000",
+    "name": "Money Machine III",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:2500",
+    "name": "Money Machine IV",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:5000",
+    "name": "Money Machine V",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:10000",
+    "name": "Money Machine VI",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:25000",
+    "name": "Money Machine VII",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:50000",
+    "name": "Money Machine VIII",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:100000",
+    "name": "Money Machine IX",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "paid:250000",
+    "name": "Money Machine X",
+    "category": "Финанси",
+    "emoji": "💰",
+    "automatic": true
+  },
+  {
+    "id": "salaries:1",
+    "name": "Payday Collector I",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:3",
+    "name": "Payday Collector II",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:6",
+    "name": "Payday Collector III",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:12",
+    "name": "Payday Collector IV",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:18",
+    "name": "Payday Collector V",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:24",
+    "name": "Payday Collector VI",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:36",
+    "name": "Payday Collector VII",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:60",
+    "name": "Payday Collector VIII",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "salaries:120",
+    "name": "Payday Collector IX",
+    "category": "Финанси",
+    "emoji": "🧾",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:1",
+    "name": "Shift Reviewer I",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:5",
+    "name": "Shift Reviewer II",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:10",
+    "name": "Shift Reviewer III",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:25",
+    "name": "Shift Reviewer IV",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:50",
+    "name": "Shift Reviewer V",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:100",
+    "name": "Shift Reviewer VI",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:250",
+    "name": "Shift Reviewer VII",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:500",
+    "name": "Shift Reviewer VIII",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "reviewed:1000",
+    "name": "Shift Reviewer IX",
+    "category": "Лични",
+    "emoji": "⭐",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:1",
+    "name": "Five Star I",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:5",
+    "name": "Five Star II",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:10",
+    "name": "Five Star III",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:25",
+    "name": "Five Star IV",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:50",
+    "name": "Five Star V",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:100",
+    "name": "Five Star VI",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:250",
+    "name": "Five Star VII",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "fivestar:500",
+    "name": "Five Star VIII",
+    "category": "Лични",
+    "emoji": "🏆",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:1",
+    "name": "Good Vibes I",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:5",
+    "name": "Good Vibes II",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:10",
+    "name": "Good Vibes III",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:25",
+    "name": "Good Vibes IV",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:50",
+    "name": "Good Vibes V",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:100",
+    "name": "Good Vibes VI",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:250",
+    "name": "Good Vibes VII",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "goodmood:500",
+    "name": "Good Vibes VIII",
+    "category": "Лични",
+    "emoji": "😊",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:1",
+    "name": "Night Reviewer I",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:5",
+    "name": "Night Reviewer II",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:10",
+    "name": "Night Reviewer III",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:25",
+    "name": "Night Reviewer IV",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:50",
+    "name": "Night Reviewer V",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:100",
+    "name": "Night Reviewer VI",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:250",
+    "name": "Night Reviewer VII",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "nightreviews:500",
+    "name": "Night Reviewer VIII",
+    "category": "Лични",
+    "emoji": "🌌",
+    "automatic": true
+  },
+  {
+    "id": "special:founder",
+    "name": "ShiftMaster Founder",
+    "category": "Специални",
+    "emoji": "👑",
+    "automatic": false
+  },
+  {
+    "id": "special:legacy",
+    "name": "Legacy Member",
+    "category": "Специални",
+    "emoji": "💠",
+    "automatic": false
+  },
+  {
+    "id": "special:hero",
+    "name": "Community Hero",
+    "category": "Специални",
+    "emoji": "🛡️",
+    "automatic": false
+  },
+  {
+    "id": "special:elite",
+    "name": "ShiftMaster Elite",
+    "category": "Специални",
+    "emoji": "🏅",
+    "automatic": false
+  },
+  {
+    "id": "special:anniversary",
+    "name": "Anniversary Edition",
+    "category": "Специални",
+    "emoji": "🎖️",
+    "automatic": false
+  }
+]
