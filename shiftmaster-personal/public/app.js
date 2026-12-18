@@ -77,7 +77,7 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js',{update
 function showPage(id){for(const section of ['app','profilePage','adminPage','financePage','insightsPage','livePage','updatesPage'])$(section).hidden=section!==id;window.scrollTo({top:0,behavior:'smooth'});v4PageChanged(id);v41Page(id);}
 const eur=n=>Number(n||0).toFixed(2)+' €';
 function profileAvatar(data){$('avatarPreview').hidden=!data;$('avatarFallback').hidden=!!data;if(data)$('avatarPreview').src=data;else $('avatarPreview').removeAttribute('src');}
-async function openProfile(){const p=await api('/profile');$('profileFullName').textContent=[p.first_name,p.last_name].filter(Boolean).join(' ')||'Без въведено име';$('profileUsername').textContent='@'+p.username;$('profilePosition').textContent=positionLabel(p.position);$('profileFirstName').value=p.first_name||'';$('birthday').value=p.birthday||'';$('birthdayVisible').checked=!!p.birthday_visible;$('profileLastName').value=p.last_name||'';$('profileSince').textContent='Профил от '+new Date(p.created_at+'Z').toLocaleDateString('bg-BG');profileAvatar(p.avatar);$('profileMonthShifts').textContent=p.summary.monthly.shifts;$('profileMonthHours').textContent=p.summary.monthly.hours.toFixed(1);$('profileMonthPay').textContent=eur(p.summary.monthly.estimated_earnings);$('profileAllShifts').textContent=p.summary.total.shifts;$('profileAllHours').textContent=p.summary.total.hours.toFixed(1);$('profileAllPay').textContent=eur(p.summary.total.estimated_earnings);showPage('profilePage');await safe(v4Load);v4ProfileRender();}
+async function openProfile(){const p=await api('/profile');$('profileFullName').textContent=[p.first_name,p.last_name].filter(Boolean).join(' ')||'Без въведено име';$('profileUsername').textContent='@'+p.username;$('profilePosition').textContent=positionLabel(p.position);$('profileFirstName').value=p.first_name||'';$('birthday').value=p.birthday||'';$('birthdayVisible').checked=!!p.birthday_visible;$('profileLastName').value=p.last_name||'';$('profileSince').textContent='Профил от '+new Date(p.created_at+'Z').toLocaleDateString('bg-BG');profileAvatar(p.avatar);$('profileMonthShifts').textContent=p.summary.monthly.shifts;$('profileMonthHours').textContent=p.summary.monthly.hours.toFixed(1);$('profileMonthPay').textContent=eur(p.summary.monthly.estimated_earnings);$('profileAllShifts').textContent=p.summary.total.shifts;$('profileAllHours').textContent=p.summary.total.hours.toFixed(1);$('profileAllPay').textContent=eur(p.summary.total.estimated_earnings);showPage('profilePage');await safe(v4Load);v4ProfileRender();await safe(async()=>{if(typeof smAchievementLoad==='function')await smAchievementLoad();else v41AchievementRender()});}
 $('navProfile').onclick=()=>safe(openProfile);
 $('navCalendar').onclick=()=>showPage('app');
 let adminSelected=null;
@@ -283,6 +283,7 @@ async function v4Admin(){const r=await api('/admin/v4');const root=$('v4Features
 $('v4HealthRefresh').onclick=()=>safe(v4Admin);
 const v4Changelog=[
 ['4.2.4 · Calendar & Bulk Management','Масова почивка, отпуск и болничен; масово потвърждаване/отмяна на приключили смени; отделни записи без фиктивно заплащане.'],
+['4.2.7 · Profile Achievement Showcase','Отключените значки вече се показват в профила като интерактивни неонови емблеми с имена при hover, focus и докосване.'],
 ['4.2.3 · Achievement Manager','Администраторско заключване, скриване, тайни и ограничени значки, периоди на активност, персонално присъждане и 5 специални награди.'],
 ['4.2.2 · Achievements Expansion','Над 190 степени на постижения в 5 категории, дългосрочни цели до 10 години, филтри по категория/статус, търсене и прогрес. Без промени по смени или заплати.'],
 ['4.2 · Horizon & Incident Center','Нов вход, регистрация, App Lock, Remember Me, сила на паролата, Caps Lock, анимации, предходен вход, 5 системни статуса, отделен контрол на достъпа, ръчен прогрес, ETA, планирана профилактика, история и статус известия.'],
@@ -422,6 +423,9 @@ function v41AchievementRender(){
  const allowed=achievements.filter(a=>{const p=manager.policies[a.id];if(!p)return false;return !p.hidden&&(!p.secret||(p.granted||(!p.locked&&!p.manual&&a.value>=a.goal)))});
  const earned=a=>{const p=manager.policies[a.id];return !!p&&!p.hidden&&!p.locked&&(p.granted||(!p.manual&&a.value>=a.goal))};
  const unlocked=allowed.filter(earned).length;
+ // Keep the profile showcase in sync with server-controlled grants and visibility.
+ const earnedForProfile=allowed.filter(earned);
+ smRenderProfileTrophies(earnedForProfile);
  const visible=allowed.filter(a=>(category==='all'||a.category===category)&&(!query||(a.title+' '+a.unit+' '+a.category).toLocaleLowerCase('bg-BG').includes(query))&&(show==='all'||(show==='unlocked'?earned(a):!earned(a))));
  visible.sort((a,b)=>{if(show==='unlocked')return b.level-a.level;const aa=earned(a),bb=earned(b);if(aa!==bb)return aa?1:-1;return (b.value/b.goal)-(a.value/a.goal)});
  const root=$('v41Achievements');root.replaceChildren();const fragment=document.createDocumentFragment();
@@ -436,6 +440,26 @@ function v41AchievementRender(){
  if(!visible.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Няма постижения по тези филтри.';root.append(empty)}
  $('v41AchievementsSummary').textContent=unlocked+' / '+allowed.length+' отключени · '+visible.length+' показани · Нивата се изчисляват от въведените смени, заплати, оценки и трудова годишнина. Не са официален трудов отчет.';
 }
+// Accessible, client-rendered showcase; badges are prefiltered by server policies.
+function smRenderProfileTrophies(badges){
+ const root=$('smProfileTrophyGrid'),count=$('smProfileTrophyCount');
+ if(!root||!count)return;
+ count.textContent=String(badges.length);root.replaceChildren();
+ if(!badges.length){const p=document.createElement('p');p.className='muted';p.textContent='Все още няма отключени постижения. Виж напредъка си в Insights.';root.append(p);return}
+ const frag=document.createDocumentFragment();
+ for(const a of badges){
+  const b=document.createElement('button');b.type='button';b.className='sm-profile-trophy';
+  const title=a.title||a.name||'Постижение';const emoji=a.emoji||'🏅';
+  b.title=title;b.setAttribute('aria-label',title);b.dataset.tooltip=title;
+  const symbol=document.createElement('span');symbol.className='sm-trophy-symbol';symbol.textContent=emoji;
+  const shine=document.createElement('span');shine.className='sm-trophy-shine';shine.setAttribute('aria-hidden','true');
+  b.append(shine,symbol);b.addEventListener('click',()=>{
+   for(const other of root.querySelectorAll('.sm-profile-trophy.is-active'))if(other!==b)other.classList.remove('is-active');
+   b.classList.toggle('is-active');
+  });frag.append(b);
+ }root.append(frag);
+}
+$('smProfileTrophyDetails').onclick=()=>{showPage('insightsPage');$('v41Achievements')?.scrollIntoView({behavior:'smooth',block:'center'})};
 for(const id of ['achCategory','achSearch','achVisibility']){const el=$(id);if(el)el.addEventListener(id==='achSearch'?'input':'change',v41AchievementRender)}
 async function v41BetaLoad(){if(!v41Data.rights.beta)return;const r=await api('/v41/beta');finCards('v41BetaStats',[['Предстоящи смени',r.count],['Отчетни часове',r.hours.toFixed(1)],['Прогнозно',smMoney(r.pay)]])}
 $('v41BetaRefresh').onclick=()=>safe(v41BetaLoad);
