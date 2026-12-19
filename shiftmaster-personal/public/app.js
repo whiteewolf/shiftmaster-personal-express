@@ -275,7 +275,7 @@ $('v4Full').onclick=()=>safe(async()=>{if(document.fullscreenElement)await docum
 $('v4Focus').onclick=()=>{v4Focus=!v4Focus;$('livePage').classList.toggle('focus-clock',v4Focus);$('v4Focus').textContent=v4Focus?'Изход от Focus':'Focus Clock'};
 async function v4Open(id){await v4Status();v4Apply();if(id==='livePage'&&!v4Enabled('live'))return notify('Live Center е изключен.');await v4Load();showPage(id)}
 $('navInsights').onclick=()=>safe(()=>v4Open('insightsPage'));$('navLive').onclick=()=>safe(()=>v4Open('livePage'));$('navUpdates').onclick=()=>showPage('updatesPage');
-function v4PageChanged(id){if(id!=='livePage'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(id==='insightsPage')v4Insights();if(id==='livePage')v4Live();if(id==='profilePage')v4ProfileRender();if(id==='app')v4Refresh()}
+function v4PageChanged(id){if(id!=='livePage'&&document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(id==='insightsPage')v4Insights();if(id==='livePage')v4Live();if(id==='profilePage')v4ProfileRender();if(id==='app')v4Refresh();if(typeof window.v5PageChanged==='function')window.v5PageChanged(id)}
 function v4Search(){const q=$('searchText').value.trim().toLowerCase(),items=[['Календар — график','navCalendar'],['Finance — заплати, бонуси, разходи','navFinance'],['Insights — статистика, отпуск, история, рейтинг','navInsights'],['Live Center — Focus Clock','navLive'],['Профил — теми, личен календар, годишнина','navProfile'],['Update Center — changelog','navUpdates'],['Admin — Feature Manager, System Health','navAdmin']];const root=$('searchResults');root.replaceChildren();for(const [title,id] of items)if(!$(id).hidden&&title.toLowerCase().includes(q))v4Line(root,title,()=>{$('searchDialog').close();$(id).click()},'Отвори');if(q)for(const s of v4Sorted().filter(x=>(x.starts_at+' '+kindName(x.kind)+' '+x.note).toLowerCase().includes(q)).slice(0,15))v4Line(root,v4ShiftText(s),()=>{$('searchDialog').close();view=parseLocal(s.starts_at);view.setDate(1);render();showPage('app')},'Отвори');if(!root.children.length)root.textContent='Няма резултати.'}
 function v4SearchOpen(){if(!v4Me||!$('lockedPage').hidden)return;$('searchDialog').showModal();$('searchText').value='';v4Search();$('searchText').focus()}
 $('navSearch').onclick=v4SearchOpen;$('searchClose').onclick=()=>$('searchDialog').close();$('searchText').oninput=v4Search;document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();v4SearchOpen()}});
@@ -283,7 +283,8 @@ async function v4Admin(){const r=await api('/admin/v4');const root=$('v4Features
 $('v4HealthRefresh').onclick=()=>safe(v4Admin);
 const v4Changelog=[
 ['4.2.4 · Calendar & Bulk Management','Масова почивка, отпуск и болничен; масово потвърждаване/отмяна на приключили смени; отделни записи без фиктивно заплащане.'],
-['4.2.7 · Profile Achievement Showcase','Отключените значки вече се показват в профила като интерактивни неонови емблеми с имена при hover, focus и докосване.'],
+['5.0 · Neon Horizon & Identity Vault','Цялостен футуристичен дизайн, Command Center, преработен профил, Achievement Vault с рядкост, XP и рангове, Year in Review по въведените смени.'],
+ ['4.2.7 · Profile Achievement Showcase','Отключените значки вече се показват в профила като интерактивни неонови емблеми с имена при hover, focus и докосване.'],
 ['4.2.3 · Achievement Manager','Администраторско заключване, скриване, тайни и ограничени значки, периоди на активност, персонално присъждане и 5 специални награди.'],
 ['4.2.2 · Achievements Expansion','Над 190 степени на постижения в 5 категории, дългосрочни цели до 10 години, филтри по категория/статус, търсене и прогрес. Без промени по смени или заплати.'],
 ['4.2 · Horizon & Incident Center','Нов вход, регистрация, App Lock, Remember Me, сила на паролата, Caps Lock, анимации, предходен вход, 5 системни статуса, отделен контрол на достъпа, ръчен прогрес, ETA, планирана профилактика, история и статус известия.'],
@@ -438,6 +439,7 @@ function v41AchievementRender(){
  const cat=document.createElement('span');cat.className='achievement-category';cat.textContent=a.category;
  d.append(cat,e,t,sub,b,status);fragment.append(d)}root.append(fragment);
  if(!visible.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='Няма постижения по тези филтри.';root.append(empty)}
+ if(typeof window.v5BadgeUpdate==='function')window.v5BadgeUpdate(visible,earned,allowed);
  $('v41AchievementsSummary').textContent=unlocked+' / '+allowed.length+' отключени · '+visible.length+' показани · Нивата се изчисляват от въведените смени, заплати, оценки и трудова годишнина. Не са официален трудов отчет.';
 }
 // Accessible, client-rendered showcase; badges are prefiltered by server policies.
