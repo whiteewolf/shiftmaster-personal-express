@@ -21,7 +21,7 @@ async function load(){
  await smLoad();await v4Load();await v41Load();let device=null;try{device=await api('/v42/device')}catch(e){if(!v4Me||v41InMaintenance||!$('lockedPage').hidden)throw e;console.warn('Device:',e.message)}
  if(v41InMaintenance||!$('lockedPage').hidden||!v4Me)return;
  $('v42DeviceInfo').textContent=device?.previous?'Предходен вход: '+v42Date(device.previous.at)+' · '+device.previous.device:'Няма предходен запис за вход.';
- v42Stage(3);$('v42Flow').hidden=true;document.body.classList.remove('v42-public');showApp(me);v4Apply();v4Refresh();v41Apply();v41ConfirmRender();
+ v42Stage(3);$('v42Flow').hidden=true;document.body.classList.remove('v42-public');showApp(me);if(window.v51Start)window.v51Start();v4Apply();v4Refresh();v41Apply();v41ConfirmRender();
  if(v42Welcome){v42Welcome=false;notify('Добре дошъл/дошла, '+(me.first_name||me.username)+'!');$('app').classList.add('v42-welcome');setTimeout(()=>$('app').classList.remove('v42-welcome'),750)}
  }catch(e){if(!v41InMaintenance&&$('lockedPage').hidden&&$('v42FlowTitle').textContent!=='Сесията е изтекла')v42Flow('retry','Зареждането е прекъснато',e.message,()=>safe(load),'Опитай отново');throw e}
 }
@@ -123,7 +123,7 @@ $('removeAvatar').onclick=()=>safe(async()=>{await api('/profile/avatar',{method
 
 $('nameForm').onsubmit=(e)=>{e.preventDefault();safe(async()=>{await api('/profile/name',{method:'PUT',body:JSON.stringify({first_name:$('profileFirstName').value,last_name:$('profileLastName').value})});await openProfile();notify('Името и фамилията са запазени.');})};
 
-function updateBulk(){$('bulkCount').textContent='Избрани: '+selectedBulk.size+' дни';}
+function updateBulk(){$('bulkCount').textContent='Избрани дати: '+selectedBulk.size;}
 $('clearBulk').onclick=()=>{selectedBulk.clear();render()};
 $('selectWeekdays').onclick=()=>{selectedBulk.clear();for(let d=new Date(view.getFullYear(),view.getMonth(),1);d.getMonth()===view.getMonth();d.setDate(d.getDate()+1)){if(d.getDay()!==0&&d.getDay()!==6)selectedBulk.add(localISO(d).slice(0,10));}render()};
 async function saveBulkPreset(chosenPreset){if(!selectedBulk.size){notify('Първо избери датите от календара.');return}const replace=$('bulkReplace').checked;if(replace&&!confirm('Съществуващите смени на избраните дати ще бъдат заменени. Продължаваш ли?'))return;await safe(async()=>{const r=await api('/shifts/bulk',{method:'POST',body:JSON.stringify({dates:[...selectedBulk],preset:chosenPreset,replace})});selectedBulk.clear();await reload();notify(`Добавени: ${r.added}, пропуснати: ${r.skipped}.`)})}
@@ -282,6 +282,9 @@ $('navSearch').onclick=v4SearchOpen;$('searchClose').onclick=()=>$('searchDialog
 async function v4Admin(){const r=await api('/admin/v4');const root=$('v4Features');root.replaceChildren();for(const [k,name] of Object.entries(r.features)){const line=document.createElement('div');line.className='shift';const label=document.createElement('span');label.textContent=name;const b=document.createElement('button');b.type='button';b.textContent=r.flags[k]?'ON':'OFF';b.className=r.flags[k]?'feature-on':'fin-disabled secondary';b.onclick=()=>safe(async()=>{b.disabled=true;try{await finPut('/admin/v4/'+k,{enabled:!r.flags[k]});await v4Status();v4Apply();await v4Admin()}finally{b.disabled=false}});line.append(label,b);root.append(line)}finCards('v4Health',[['Версия',r.health.version],['SQLite',r.health.database?'OK':'Грешка'],['Uptime',Math.floor(r.health.uptime/60)+' мин.'],['Профили',r.health.users],['Смени',r.health.shifts],['Активни сесии',r.health.sessions]])}
 $('v4HealthRefresh').onclick=()=>safe(v4Admin);
 const v4Changelog=[
+['5.1 · Smart Scheduling & Admin Nexus','Автоматичен график по шаблон и предварителен преглед, безопасно копиране, проверка на графика, достъп на потребителите, съобщения, история на действията, здраве на базата и използване на инструментите. Без нови финансови задължения.'],
+['4.2.6 · Mass Confirmation','Един бутон потвърждава всички приключили смени в цялата история, без ръчен избор. Добавена е и масова отмяна.'],
+['4.2.5 · Leave & Sick Pay','Отпуск по 8 часа в делнични дни, ориентировъчни настройки за отпуск и болничен, отделни отчети и баланс на отпуските.'],
 ['4.2.4 · Calendar & Bulk Management','Масова почивка, отпуск и болничен; масово потвърждаване/отмяна на приключили смени; отделни записи без фиктивно заплащане.'],
 ['5.0 · Neon Horizon & Identity Vault','Цялостен футуристичен дизайн, Command Center, преработен профил, Achievement Vault с рядкост, XP и рангове, Year in Review по въведените смени.'],
  ['4.2.7 · Profile Achievement Showcase','Отключените значки вече се показват в профила като интерактивни неонови емблеми с имена при hover, focus и докосване.'],
