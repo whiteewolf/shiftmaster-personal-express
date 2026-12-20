@@ -260,6 +260,8 @@ async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const
 setInterval(()=>sendReminders().catch(console.error),30000).unref();setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
+// Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
+app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
 const v41=require('./v41')({app,db,auth,requireAdmin,fail,parseShift,shiftAccounting,isAdmin,cookies,hash,audit,v4,v42});
 require('./v425')({app,db,auth,fail});
