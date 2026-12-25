@@ -1,0 +1,93 @@
+/* NEXUS Build 9: targeted phone layout patch. Does not replace v6 designs or components. */
+html,body{max-width:100%;overflow-x:clip}
+#v6Page,#v6Root,.v6-shell,.nx-main,#v6Content,#nxIntegratedHost{min-width:0;max-width:100%}
+#nxSalaryHistoryCard{margin:18px 0!important;border:1px solid #6ab9eb50!important;background:linear-gradient(145deg,#132b49,#171932)!important}
+#nxSalaryHistoryCard>h2{color:#c4ebff!important}
+#nxSalaryHistoryCard #smSalaryForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 15px;align-items:end}
+#nxSalaryHistoryCard #smSalaryForm>label{margin:0;min-width:0}
+#nxSalaryHistoryCard #smSalaryForm>button{grid-column:1/-1;min-height:44px;background:linear-gradient(100deg,#096c90,#6354aa)!important}
+.nx-actual-form{align-items:end!important}
+.nx-actual-form label{flex:1 1 190px!important;min-width:0!important}
+.nx-actual-form button{align-self:end;min-height:45px}
+.nx-actual-actions{display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+.nx-actual-list>div{align-items:center;gap:10px}
+.nx-actual-list>div>span:first-child{min-width:0;flex:1;overflow-wrap:anywhere}
+.nx-actual-list .v6-btn{font-size:11px!important;padding:9px!important;min-height:38px}
+@media (max-width:760px){
+ body:has(#v6Page:not([hidden])) .shell{width:100%!important;max-width:100%!important;padding:8px 10px max(34px,env(safe-area-inset-bottom))!important}
+ #v6Page{width:100%!important}
+ .v6-shell{padding:0 0 34px!important}
+ .v6-head{min-height:0!important;display:grid!important;grid-template-columns:48px minmax(0,1fr)!important;align-items:start!important;gap:8px 12px!important;padding:17px!important;border-radius:20px!important}
+ .v6-emblem{grid-column:1!important;grid-row:1!important;font-size:36px!important;letter-spacing:-5px!important;min-width:0!important;line-height:1.15}
+ .v6-emblem span{font-size:14px!important}
+ .v6-brand{grid-column:2!important;grid-row:1!important;min-width:0!important}
+ .v6-brand>span{font-size:9px!important;letter-spacing:.1em!important}
+ .v6-brand h1{font-size:clamp(20px,5.3vw,27px)!important;line-height:1.18!important;margin:4px 0!important;overflow-wrap:break-word}
+ .v6-brand p{font-size:12px!important;line-height:1.45!important}
+ .v6-head-actions{grid-column:1/-1!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin-top:8px!important}
+ .v6-head-actions .v6-btn{min-width:0!important;width:100%!important;padding:9px 5px!important;white-space:normal!important;font-size:11px!important;min-height:42px!important}
+ .nx-workspace{display:block!important;min-width:0!important;width:100%!important;margin-top:11px!important}
+ .v6-tabs{position:sticky!important;top:0!important;z-index:90!important;display:flex!important;flex-direction:row!important;gap:6px!important;max-height:none!important;margin:0 0 12px!important;padding:8px!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch;border-radius:14px!important;background:#0b1c31f2!important;backdrop-filter:blur(16px)}
+ .v6-tabs .v6-tab{flex:0 0 auto!important;width:auto!important;min-height:42px!important;padding:9px 12px!important;font-size:11px!important;line-height:1.1!important;white-space:nowrap!important;scroll-snap-align:start}
+ .v6-tabs .v6-tab span{font-size:15px!important;width:auto!important}
+ .nx-side-title,.nx-sidebar-bottom{display:none!important}
+ .nx-main,#v6Content{width:100%!important;min-width:0!important}
+ .v6-panel{padding:15px!important;margin:0 0 12px!important;border-radius:17px!important;overflow:visible}
+ .v6-panel-head{align-items:flex-start!important;gap:10px!important;margin-bottom:12px!important}
+ .v6-panel h2{font-size:19px!important;line-height:1.22!important}
+ .v6-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .v6-metric{min-height:96px!important;padding:13px 10px!important;min-width:0}
+ .v6-metric strong{font-size:clamp(19px,5.5vw,25px)!important;overflow-wrap:anywhere;letter-spacing:-.03em!important}
+ .v6-metric span,.v6-metric small{font-size:10px!important;line-height:1.4!important}
+ .v6-double,.nx-focus-main{grid-template-columns:minmax(0,1fr)!important}
+ .v6-filter{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:11px!important;align-items:stretch!important}
+ .v6-filter label{min-width:0!important;width:100%!important;max-width:100%!important;margin:0!important}
+ .v6-filter :is(input,select,button){min-width:0!important;width:100%!important;max-width:100%!important;min-height:44px}
+ .v6-filter .v6-btn{justify-self:stretch}
+ .v6-quick,.v6-bubble-row,.v6-focus-actions{flex-wrap:wrap!important}
+ .v6-list>div{display:flex!important;align-items:flex-start!important;flex-wrap:wrap!important;gap:8px!important;min-width:0}
+ .v6-list>div>*{min-width:0!important;overflow-wrap:anywhere}
+ .v6-list>div span{line-height:1.55}
+ .nx-actual-list>div{flex-direction:column!important;align-items:stretch!important}
+ .nx-actual-actions{justify-content:flex-start!important}
+ .v6-calendar,.nx-calendar-grid{width:100%!important;min-width:0!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:3px!important}
+ .v6-day,.nx-calendar-cell{min-width:0!important;min-height:61px!important;padding:5px 3px!important;border-radius:8px!important;overflow:hidden}
+ .v6-day b,.nx-calendar-cell b{font-size:11px!important}
+ .v6-day small,.nx-calendar-cell small{font-size:9px!important;line-height:1.2!important;overflow-wrap:anywhere}
+ .nx-shift-pill{font-size:9px!important;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .nx-integrated-intro{padding:17px!important;border-radius:19px!important}
+ .nx-integrated-intro h2{font-size:clamp(22px,6vw,29px)!important;overflow-wrap:anywhere!important}
+ #nxIntegratedHost .nx-studio-heading{padding:12px!important;gap:10px!important;min-width:0!important}
+ #nxIntegratedHost .nx-studio-heading strong{font-size:16px!important;overflow-wrap:anywhere!important}
+ #nxIntegratedHost .nx-studio-symbol{width:39px;height:39px;min-width:39px;font-size:18px}
+ #nxIntegratedHost .nx-studio-nav{position:relative!important;top:auto!important;display:flex!important;overflow-x:auto!important;padding:7px 0 12px!important;gap:7px!important}
+ #nxIntegratedHost .nx-studio-tab{flex:0 0 auto!important;min-height:42px!important;padding:9px 12px!important;font-size:11px!important}
+ #nxIntegratedHost .nx-studio-workspace,#nxIntegratedHost .nx-studio-sector{width:100%!important;min-width:0!important;display:block!important}
+ #nxIntegratedHost .nx-studio-sector[hidden]{display:none!important}
+ #nxIntegratedHost .nx-studio-sector>*{min-width:0!important;width:100%!important;max-width:100%!important;margin-bottom:11px!important}
+ #nxIntegratedHost .nx-studio-sector>.card,#nxIntegratedHost .nx-studio-sector>details{padding:15px!important;border-radius:16px!important;overflow-wrap:anywhere}
+ #nxIntegratedHost .nx-studio-sector :is(.fin-grid,.personal-grid,.v51-grid,.v52-grid,.v5-grid,.grid){grid-template-columns:minmax(0,1fr)!important;min-width:0!important}
+ #nxIntegratedHost .nx-studio-sector .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #nxIntegratedHost .nx-studio-sector :is(input,select,textarea){min-width:0!important;width:100%!important;max-width:100%!important;font-size:16px!important}
+ #nxIntegratedHost .nx-studio-sector :is(button,summary){max-width:100%;touch-action:manipulation}
+ #nxIntegratedHost .nx-studio-sector :is(.shift,.admin-row){flex-wrap:wrap!important;gap:9px!important}
+ #nxIntegratedHost .nx-studio-sector .buttons{display:flex;flex-wrap:wrap;gap:7px}
+ #nxIntegratedHost .nx-studio-sector .nx-sector-head{display:flex!important;align-items:center!important;gap:9px!important;min-height:0!important}
+ #nxIntegratedHost .nx-studio-sector .nx-sector-head h3{font-size:16px!important;flex:1;min-width:0}
+ #nxSalaryHistoryCard #smSalaryForm{grid-template-columns:1fr!important}
+ #nxSalaryHistoryCard #smSalaryForm>button{grid-column:auto}
+ #nxSalaryHistoryCard .shift{display:flex!important;align-items:flex-start!important;flex-direction:column!important}
+ .nx-release-feature{flex-direction:column!important;align-items:flex-start!important}
+ .nx-chronicle-layout{display:block!important}
+ .nx-chronicle-sidebar{position:static!important;margin-bottom:14px!important}
+ .nx-release-list{padding-left:15px!important;margin-left:10px!important}
+ .nx-release-card summary{flex-wrap:wrap!important;gap:7px!important}
+ .nx-release-card summary strong{white-space:normal!important}
+ .v6-focus,.nx-immersive{min-height:0!important;padding:17px!important}
+ .nx-focus-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .nx-focus-stat{padding:11px!important}
+ .nx-focus-info{padding:16px!important}
+ .v6-ring{width:min(72vw,310px)!important}
+ .v6-foot{font-size:9px!important;line-height:1.6!important;padding:5px}
+}
+@media(max-width:380px){.v6-metric strong{font-size:20px!important}.v6-tabs{padding:5px!important}.v6-tabs .v6-tab{padding:8px!important}.nx-focus-stats{grid-template-columns:minmax(0,1fr)!important}}
