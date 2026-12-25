@@ -140,5 +140,29 @@
       "Историята на получените заплати е преместена във „Финансов център“ без промяна на базата.",
       "Синхронизация с Paycheck Audit и обновен PWA cache за новите файлове."
     ]
+  },
+  {
+    "version": "6.0 — Build 10",
+    "date": "2026-12-25",
+    "title": "Mobile Navigation & Calendar Fix",
+    "items": [
+      "Разделена мобилна навигация в NEXUS, без застъпване при превъртане.",
+      "По-широки календарни клетки за телефон с хоризонтално превъртане.",
+      "Днешната дата се подчертава със златиста рамка и надпис ДНЕС.",
+      "Запазен екранът за реално получената заплата от Build 9."
+    ]
+  },
+  {
+    "version": "6.0 Build 11",
+    "date": "2026-12-26",
+    "title": "Theme Engine 3.0 & Mobile Experience",
+    "items": [
+      "Работещ избор на тема и запазване към потребителски профил",
+      "NEXUS Mobile Dock, мобилно меню без застъпване и свиващ се header",
+      "Календар: месец, седмица, списък; преглед на ден в Bottom Sheet",
+      "Compact / Expanded Dashboard, Layout Presets, Immersive Calendar",
+      "Ambient UI по тип смяна, Gesture Navigation",
+      "NEXUS Weekly Digest и Schedule Integrity Monitor (само преглед)"
+    ]
   }
 ]

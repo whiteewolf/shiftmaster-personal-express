@@ -1,0 +1,5 @@
+const {test}=require('node:test');const a=require('node:assert/strict');const fs=require('node:fs');const path=require('node:path');const read=p=>fs.readFileSync(path.join(__dirname,'..',p),'utf8');
+test('Build 10 preserves NEXUS salary editor and new mobile stylesheet',()=>{a.match(read('public/v6-client.js'),/saveActualSalary/);a.match(read('public/index.html'),/nexus-mobile-build10\.css\?v=6010/);a.match(read('public/index.html'),/v6-client\.js\?v=6011/)});
+test('Only the current day gets Today in real schedule renderer',()=>{const s=read('public/v6-client.js');a.match(s,/const todayStr=/);a.match(s,/c\.date===todayStr\?'is-today'/);a.match(s,/aria-current=/);a.match(s,/nx-today-badge/)});
+test('Mobile calendar scrolls without compressing 7 days',()=>{const css=read('public/nexus-mobile-build10.css');a.match(css,/nx-calendar-scroll/);a.match(css,/width:665px/);a.match(css,/position:relative!important/);a.match(css,/\.nx-calendar-cell\.is-today/)});
+test('Build 10 version and cache are bumped',()=>{a.match(read('package.json'),/6\.0\.0-nexus\.11/);a.match(read('public/sw.js'),/shiftmaster-nexus-b11-theme-dock/)});

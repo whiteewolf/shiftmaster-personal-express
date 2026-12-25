@@ -1,0 +1,36 @@
+/* NEXUS 6.0 Build 10: additive navigation separation and accessible mobile calendar. */
+.nx-calendar-scroll{max-width:100%;min-width:0}
+.nx-calendar-cell.is-today{border:2px solid #ffca64!important;background:linear-gradient(145deg,#24405c,#1c2542)!important;box-shadow:0 0 0 2px #ffc55b25,inset 0 0 28px #fbbf2430,0 0 24px #fbbf2422!important;position:relative}
+.nx-calendar-cell.is-today .nx-calendar-date{color:#ffe0a2!important}
+.nx-today-badge{font-size:9px!important;letter-spacing:.04em;font-style:normal;font-weight:900;padding:3px 5px;border-radius:6px;color:#1b2233!important;background:#ffca64;line-height:1.2}
+.nx-today-legend{color:#ffda8c;font-weight:800}
+.nx-calendar-swipe-hint{display:none;font-size:12px;color:#a8cee6;margin:4px 0 10px}
+@media (max-width:760px){
+ /* Legacy top bar and two sticky NEXUS bars must never overlap. NEXUS supplies its own logout action. */
+ body:has(#v6Page:not([hidden])) .shell>header:first-child{display:none!important}
+ body:has(#v6Page:not([hidden])) .shell{padding-top:max(8px,env(safe-area-inset-top))!important}
+ body:has(#v6Page:not([hidden])) .v6-tabs{position:relative!important;top:auto!important;z-index:2!important;margin-bottom:16px!important;scroll-padding-inline:12px}
+ body:has(#v6Page:not([hidden])) #nxIntegratedHost .nx-studio-nav{position:relative!important;top:auto!important;z-index:1!important;box-shadow:none!important}
+ body:has(#v6Page:not([hidden])) .v6-head-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .nx-calendar-scroll{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch;border-radius:13px;border:1px solid #4b668550;background:#0b182c;padding:8px;touch-action:pan-x pan-y}
+ .nx-calendar-scroll .nx-calendar-grid{width:665px!important;min-width:665px!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:6px!important}
+ .nx-calendar-scroll .nx-calendar-empty{min-height:96px!important}
+ .nx-calendar-scroll .nx-cal-weekday{font-size:12px!important;padding:7px 4px!important}
+ .nx-calendar-scroll .nx-calendar-cell{min-height:98px!important;padding:9px 7px!important;border-radius:12px!important;gap:7px!important}
+ .nx-calendar-scroll .nx-calendar-date{font-size:16px!important;align-items:center!important;gap:3px!important}
+ .nx-calendar-scroll .nx-calendar-pills{gap:4px!important}
+ .nx-calendar-scroll .nx-shift-pill{font-size:11px!important;display:flex!important;flex-direction:column!important;gap:4px!important;line-height:1.25!important;padding:6px!important;white-space:normal!important;text-overflow:clip!important}
+ .nx-calendar-scroll .nx-shift-pill small{font-size:10px!important;display:block!important;line-height:1.3!important}
+ .nx-calendar-scroll .nx-rest-pill{font-size:11px!important;padding:6px!important}
+ .nx-calendar-swipe-hint{display:block}
+ .nx-calendar-toolbar{align-items:stretch!important;gap:9px!important}
+ .nx-calendar-toolbar .nx-month-nav{width:100%;justify-content:space-between;gap:6px}
+ .nx-calendar-toolbar .nx-month-nav strong{font-size:17px;text-align:center}
+ .nx-calendar-toolbar>label{flex:1;min-width:135px}
+ .nx-calendar-toolbar>button{flex:1;min-width:130px}
+ .nx-calendar-legend{gap:7px 12px!important}
+ .nx-calendar-legend span{font-size:11px!important}
+ .nx-day-details{padding:14px!important}
+ .nx-day-details-heading,.nx-day-shift{flex-wrap:wrap!important}
+}
+@media(max-width:390px){body:has(#v6Page:not([hidden])) .v6-head-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

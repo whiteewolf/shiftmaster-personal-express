@@ -1,0 +1,77 @@
+/* ShiftMaster 6.0 NEXUS Build 11 / Layered, additive UI. All selectors scoped to NEXUS. */
+:root{--nx11-highlight:#69dfff;--nx11-rgb:105,223,255}
+:root[data-v6-accent="cyan"]{--nx11-highlight:#69dfff;--nx11-rgb:105,223,255}
+:root[data-v6-accent="violet"]{--nx11-highlight:#ba96ff;--nx11-rgb:186,150,255}
+:root[data-v6-accent="emerald"]{--nx11-highlight:#4de0b0;--nx11-rgb:77,224,176}
+:root[data-v6-accent="crimson"]{--nx11-highlight:#ff879d;--nx11-rgb:255,135,157}
+:root[data-v6-accent="amber"]{--nx11-highlight:#ffcb82;--nx11-rgb:255,203,130}
+#v6Page .v6-brand>span,#v6Page .v6-eyebrow,#v6Page .nx-micro,#v6Page .v6-emblem,#v6Page .v6-tab span{color:var(--nx11-highlight)!important}
+#v6Page .v6-btn.v6-primary,#v6Page .v6-tab.selected,#v6Page .nx-dock-button.selected{border-color:var(--nx11-highlight)!important;background:linear-gradient(125deg,rgba(var(--nx11-rgb),.24),#202d55)!important;color:#fff!important}
+#v6Page .v6-metric,#v6Page .v6-panel,#v6Page .nx-day-sheet{border-color:rgba(var(--nx11-rgb),.27)!important}
+#v6Page input:focus-visible,#v6Page button:focus-visible,#v6Page select:focus-visible{outline:2px solid var(--nx11-highlight)!important;outline-offset:2px}
+#v6Page .v6-head::after{border-color:rgba(var(--nx11-rgb),.28)!important}
+#v6Page .v6-metric strong{color:var(--nx11-highlight)!important}
+#v6Page .nx-mobile-dock{display:none}
+#v6Page .nx-calendar-views{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+#v6Page .nx-calendar-views .is-active{border-color:var(--nx11-highlight)!important;box-shadow:0 0 0 1px var(--nx11-highlight)}
+#v6Page .nx-agenda{display:flex;flex-direction:column;gap:7px}
+#v6Page .nx-agenda-row{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#142945;border:1px solid #41627d;border-radius:12px;padding:13px 15px;color:#f5faff}
+#v6Page .nx-agenda-row strong{min-width:105px}#v6Page .nx-agenda-row span{flex:1;color:#c3d6e8}#v6Page .nx-agenda-row em{font-size:11px;font-style:normal;color:#ffca64}
+#v6Page .nx-agenda-row.is-today{border-color:#ffca64;box-shadow:0 0 0 1px #ffca64}
+#v6Page .nx-sheet-backdrop:not([hidden]){display:block;position:fixed;inset:0;background:#02050dd2;z-index:9996;backdrop-filter:blur(4px)}
+#v6Page .nx-day-sheet:not([hidden]){display:block;position:fixed;z-index:9997;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,95vw);max-height:85dvh;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(155deg,#102440,#151b35);border:1px solid var(--nx11-highlight);border-radius:24px;padding:24px;box-shadow:0 28px 75px #000b;color:#e8f4ff}
+#v6Page .nx-day-sheet .nx-shift-form{margin-top:12px}
+#v6Page .nx-day-sheet>button{display:block;margin-left:auto;margin-bottom:12px}
+body.nx-sheet-open{overflow:hidden}
+:root[data-nx-density="compact"] #v6Page .v6-metric{min-height:75px!important;padding:12px!important}
+:root[data-nx-density="compact"] #v6Page .v6-metric strong{font-size:23px!important}
+:root[data-nx-density="compact"] #v6Page .v6-metrics{grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:7px}
+:root[data-nx-density="compact"] #v6Page .v6-panel{padding:15px!important;margin:10px 0!important}
+:root[data-nx-preset="minimal"] #v6Page .v6-panel,:root[data-nx-preset="minimal"] #v6Page .v6-head,:root[data-nx-preset="minimal"] #v6Page .v6-metric{background:#121c2c!important;box-shadow:none!important;border-radius:12px!important}
+:root[data-nx-preset="glass"] #v6Page .v6-panel,:root[data-nx-preset="glass"] #v6Page .v6-metric{background:rgba(38,56,86,.49)!important;backdrop-filter:blur(18px);box-shadow:0 12px 45px #04091455!important}
+:root[data-nx-preset="contrast"] #v6Page .v6-panel,:root[data-nx-preset="contrast"] #v6Page .v6-metric,:root[data-nx-preset="contrast"] #v6Page .v6-head{background:#07101f!important;border:2px solid var(--nx11-highlight)!important}
+:root[data-nx-ambient="off"] #v6Page .v6-shell::before{display:none}
+:root[data-nx-ambient="on"][data-nx-shift="night"] #v6Page .v6-shell::before{background:radial-gradient(ellipse at 68% 12%,#7d46ed4b,transparent 58%),radial-gradient(ellipse at 20% 65%,#212e7440,transparent 55%)!important}
+:root[data-nx-ambient="on"][data-nx-shift="day"] #v6Page .v6-shell::before{background:radial-gradient(ellipse at 68% 12%,#ff962d38,transparent 55%),radial-gradient(ellipse at 20% 65%,#1788b334,transparent 55%)!important}
+:root[data-nx-ambient="on"][data-nx-shift="rest"] #v6Page .v6-shell::before{background:radial-gradient(ellipse at 68% 12%,#1bd6b039,transparent 58%),radial-gradient(ellipse at 20% 65%,#2346a533,transparent 55%)!important}
+:root[data-nx-immersive="on"] #v6Page #v6Content:has(.nx-calendar-scroll)>.v6-panel:first-child{position:relative;z-index:5}
+:root[data-nx-immersive="on"] #v6Page .nx-calendar-scroll .nx-calendar-grid{min-width:100%!important;width:100%!important}
+@media (max-width:760px){
+ body:has(#v6Page:not([hidden])) #v6Page{padding-bottom:calc(80px + env(safe-area-inset-bottom))!important}
+ #v6Page .nx-mobile-dock{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:max(9px,env(safe-area-inset-bottom));z-index:9000;padding:7px 4px;gap:2px;background:#0b1528f5;border:1px solid #3b5f80;border-radius:20px;box-shadow:0 15px 40px #0009;backdrop-filter:blur(18px);max-width:560px;margin:0 auto}
+ #v6Page .nx-dock-button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:2px;font:inherit;font-weight:650;font-size:12px;color:#bad1e6;background:transparent;border:1px solid transparent;border-radius:13px;padding:6px 2px;min-height:50px}
+ #v6Page .nx-dock-button span{font-size:21px;line-height:1.1}#v6Page .nx-dock-button small{font-size:10px;white-space:nowrap}
+ body:has(#v6Page:not([hidden])) #v6Tabs{display:none!important;position:relative!important;top:auto!important;width:100%!important;max-height:48vh;overflow:auto!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;z-index:10}
+ body:has(#v6Page:not([hidden])) #v6Tabs.nx-mobile-open{display:grid!important}
+ #v6Page #v6Tabs .v6-tab{white-space:normal!important;text-align:left!important;padding:11px!important}
+ #v6Page #v6Tabs .nx-side-title,#v6Page #v6Tabs .nx-sidebar-bottom{grid-column:1/-1}
+ #v6Page .v6-head{padding:14px!important;gap:9px!important;min-height:unset!important}
+ #v6Page .v6-brand h1{font-size:21px!important;line-height:1.1}#v6Page .v6-brand p{font-size:12px!important}
+ #v6Page .v6-emblem{font-size:37px!important}
+ #v6Page .v6-head-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;gap:6px}
+ #v6Page .v6-head-actions .v6-btn{font-size:11px!important;padding:8px 4px!important;min-height:38px}
+ body.nx-scrolled #v6Page .v6-head{padding:8px 12px!important;min-height:unset!important}
+ body.nx-scrolled #v6Page .v6-brand p,body.nx-scrolled #v6Page .v6-head-actions{display:none!important}
+ #v6Page .nx-day-sheet:not([hidden]){top:auto;bottom:0;left:0;right:0;transform:none;width:100%;max-height:86dvh;border-radius:24px 24px 0 0;padding:20px 14px calc(22px + env(safe-area-inset-bottom));animation:nx11sheet .24s ease-out}
+ #v6Page .nx-agenda-row{flex-wrap:wrap}#v6Page .nx-agenda-row strong{min-width:92px}#v6Page .nx-agenda-row span{font-size:12px}
+ #v6Page .nx-calendar-views .v6-btn{padding:8px 10px!important;font-size:12px!important}
+ :root[data-nx-immersive="on"] #v6Page .nx-calendar-scroll{max-height:72dvh;overflow:auto}
+ :root[data-nx-immersive="on"] #v6Page .nx-calendar-scroll .nx-calendar-grid{min-width:665px!important;width:665px!important}
+}
+@keyframes nx11sheet{from{transform:translateY(60px);opacity:.5}to{transform:translateY(0);opacity:1}}
+@media (prefers-reduced-motion:reduce){#v6Page .nx-day-sheet{animation:none!important}#v6Page *{scroll-behavior:auto!important}}
+
+/* Immersive calendar is a real distraction-free viewport, not merely larger cells. */
+:root[data-nx-immersive="on"] #v6Page #v6Content:has(.nx-calendar-views)>.v6-panel:first-child{
+ position:fixed!important;inset:8px!important;z-index:9100!important;overflow-y:auto!important;
+ max-height:calc(100dvh - 16px)!important;margin:0!important;padding:18px!important;
+ background:#091629!important;box-shadow:0 0 0 100vmax #000c,0 30px 90px #000b!important;
+ border:1px solid var(--nx11-highlight)!important;border-radius:20px!important;
+}
+:root[data-nx-immersive="on"] #v6Page .nx-mobile-dock{z-index:9000!important}
+@media (max-width:760px){
+ :root[data-nx-immersive="on"] #v6Page #v6Content:has(.nx-calendar-views)>.v6-panel:first-child{
+ inset:max(5px,env(safe-area-inset-top)) 5px calc(5px + env(safe-area-inset-bottom)) 5px!important;
+ padding:12px!important;max-height:calc(100dvh - 10px)!important;
+ }
+}
