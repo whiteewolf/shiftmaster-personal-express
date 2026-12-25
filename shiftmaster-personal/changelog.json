@@ -164,5 +164,44 @@
       "Ambient UI по тип смяна, Gesture Navigation",
       "NEXUS Weekly Digest и Schedule Integrity Monitor (само преглед)"
     ]
+  },
+  {
+    "version": "6.0 Build 12",
+    "date": "2026-12-26",
+    "title": "NEXUS Interface 4.0 — Complete Redesign",
+    "items": [
+      "Command Deck: персонални widgets за смените, почивките и прогреса",
+      "Notification Hub 2.0: действителни предстоящи смени и история на действията, прочетени и архивирани записи",
+      "Widget Studio: подреждане, избор и размер на панелите с настройки към профила",
+      "Calendar Morph: плавни месечен, седмичен, дневен и списъчен изглед",
+      "Identity Profile: обновено оформление с преки пътища към теми, widgets и Chronicle",
+      "Пълна съвместимост с NEXUS Build 11, без промяна на реалните заплати и графиците"
+    ]
+  },
+  {
+    "version": "6.0 Build 13",
+    "date": "2026-12-26",
+    "title": "BEYOND Experience & Mobile Scroll Fix",
+    "items": [
+      "25 BEYOND функции и модули: Shift Autopilot, Rest Finder, Shift Chain Analyzer, Schedule Locks, Recovery Insights, Work Rhythm, Density Heat, Rest Quality, Shift Readiness, Shift Echo, Shift Pulse, Simulator Pro, Quick Shift Actions, Recently Visited, Safe Undo, Ghost Preview, Smart Bookmarks, Split View, Session Restore, Home Screen Rotation, Time Machine, Smart Month Bridge, Team Presence Wall, Personal Records, Mission Control.",
+      "Поправка на скоковете при мобилно превъртане, премахнато автоматично scrollIntoView при менюто, по-строги жестове.",
+      "Персонални настройки и отметки в SQLite; съществуващите графици и заплати са запазени."
+    ]
+  },
+  {
+    "version": "6.0 NEXUS Build 14",
+    "date": "26.12.2026",
+    "title": "EVOLUTION 2060",
+    "items": [
+      "Надграждане на Build 13.1 — BEYOND Navigation Fix; нов раздел EVOLUTION",
+      "Forecast Timeline, Rest Compliance, Shift Suggestions, Schedule Snapshots, Difference Viewer",
+      "Night Shift Intelligence, Monthly Shift DNA, Pattern Detector, Fatigue Warning 2.0",
+      "Memory Book, Recovery Checkpoints, Work-Life Balance, лични цели и известия",
+      "Focus 2060 с постоянно движещи се орбити, сканиращ фон, жив часовник и fullscreen",
+      "NEXUS Live Island — сгъваем плаващ панел",
+      "Owner Core — диагностика, проверки на данните, лог на настройките, rollout конфигурация и планиране на профилактика",
+      "Потребителски настройки и записи по акаунти; съхранение в нови SQLite таблици",
+      "Съществуващите BEYOND, Profile, Calendar, Finance и реално получени заплати са запазени"
+    ]
   }
 ]

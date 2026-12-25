@@ -1,3 +1,11 @@
+# ShiftMaster 6.0 NEXUS — Build 14 EVOLUTION 2060
+
+Това е **пълен архив**, надграден директно от Build 13.1 BEYOND Navigation Fix. Новите подробности и ограничения са в `README-BUILD14-BG.md`. Съхранявай Railway Volume, `data/` и `.env`.
+
+## ВАЖНО: Последен Build 13 BEYOND
+
+Виж `README-BUILD13-BG.md` за новите функции, мобилния scroll fix, миграциите и безопасен deployment.
+
 # ShiftMaster 6.0 — NEXUS Build 7: Interface Reconstruction
 
 Разархивирайте върху текущата папка с Replace All, без да изтривате `data/`, `.env` или Railway Volume. Архивът **не съдържа .sqlite база**.

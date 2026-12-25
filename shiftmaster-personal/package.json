@@ -1,13 +1,13 @@
 {
   "name": "shiftmaster-nexus-ultra",
-  "version": "6.0.0-nexus.11",
+  "version": "6.0.0-nexus.14.0",
   "private": true,
   "engines": {
     "node": ">=22 <25"
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check v6.js && node --check v6plus.js && node --check public/v6-client.js",
+    "check": "node --check server.js && node --check v6.js && node --check v6plus.js && node --check public/v6-client.js && node --check build12.js && node --check build14.js && node --check public/nexus-build14.js && node --check build13.js && node --check public/nexus-build13.js",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {

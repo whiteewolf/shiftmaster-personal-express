@@ -83,6 +83,8 @@ app.post('/api/absences/clear',auth,(req,res)=>{
 
 function nxMonthLocked(userId,iso){const m=String(iso||'').slice(0,7);return !!db.prepare('SELECT 1 FROM nx_schedule_locks WHERE user_id=? AND month=?').get(userId,m)}
 function nxRestConflict(userId,start,end,excludeId=null){const rows=db.prepare('SELECT id,starts_at,ends_at FROM shifts WHERE user_id=?').all(userId);const st=Date.parse(start),en=Date.parse(end);return rows.find(r=>r.id!==Number(excludeId)&&st<Date.parse(r.ends_at)+12*3600000&&en>Date.parse(r.starts_at)-12*3600000)}
+// BEYOND undo journal must be registered before the shift mutation routes.
+require('./build13').registerUndoJournal(app,db,auth);
 app.post('/api/shifts/bulk',auth,(req,res)=>{
  const {dates,preset,replace=false}=req.body||{};
  if(!Array.isArray(dates)||dates.length<1||dates.length>62||new Set(dates).size!==dates.length||!['day','night','regular8','regular9'].includes(preset)||typeof replace!=='boolean')return fail(res,400,'Избери до 62 уникални дати и вид смяна.');
@@ -263,9 +265,9 @@ async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const
 setInterval(()=>sendReminders().catch(console.error),30000).unref();setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
-app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-nexus.2'})}catch{res.status(503).json({ok:false})}});
+app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-nexus.14'})}catch{res.status(503).json({ok:false})}});
 // Read-only project metadata for the public ILIEFF.ME portal (no personal data).
-app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-nexus.2',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
+app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-nexus.14',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
 // Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
 app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
@@ -275,6 +277,9 @@ require('./v51')({app,db,auth,requireAdmin,fail,isAdmin,audit});
 app.use('/api/v6/simulator/apply',auth,(req,res,next)=>nxMonthLocked(req.userId,req.body?.month)?fail(res,423,'Избраният месец е заключен.'):next());
 require('./v6')({app,db,auth,requireAdmin,fail,isAdmin,dataDir,shiftAccounting});
 require('./v6plus')({app,db,auth,requireAdmin,fail,isAdmin,dataDir});
+require('./build12')({app,db,auth,fail});
+require('./build13')({app,db,auth,fail,isAdmin});
+require('./build14')({app,db,auth,requireAdmin,fail,isAdmin});
 const guard52=require('./v52')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 const guard53=require('./v53')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 featureGuard=(req,res)=>guard52(req,res)&&guard53(req,res);
