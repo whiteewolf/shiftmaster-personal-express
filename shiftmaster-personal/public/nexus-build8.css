@@ -1,0 +1,45 @@
+/* ShiftMaster NEXUS 2050 Build 8 – layout stability and real content presentation */
+#nxIntegratedHost, #nxIntegratedHost * {box-sizing:border-box}
+#nxIntegratedHost {min-width:0;width:100%;overflow:visible}
+#nxIntegratedHost > .nx-integrated-intro, #nxIntegratedHost > .nx-integrated-section {width:100%;min-width:0;max-width:100%}
+#nxIntegratedHost .nx-studio-workspace {display:block!important;min-width:0;width:100%}
+#nxIntegratedHost .nx-studio-sector:not([hidden]) {display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:18px!important;align-content:start;width:100%;min-width:0}
+#nxIntegratedHost .nx-studio-sector[hidden] {display:none!important}
+#nxIntegratedHost .nx-studio-sector > * {grid-column:1/-1!important;min-width:0!important;max-width:100%;overflow-wrap:normal;word-break:normal}
+#nxIntegratedHost .nx-studio-sector > p, #nxIntegratedHost .nx-studio-sector > .muted,
+#nxIntegratedHost .nx-studio-sector > label {max-width:100%!important;width:auto!important;line-height:1.6!important;white-space:normal!important}
+#nxIntegratedHost .nx-studio-sector > .card,
+#nxIntegratedHost .nx-studio-sector > details,
+#nxIntegratedHost .nx-studio-sector > form,
+#nxIntegratedHost .nx-studio-sector > div:not(.nx-sector-head),
+#nxIntegratedHost .nx-studio-sector > section {width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+#nxIntegratedHost .nx-studio-sector .card,
+#nxIntegratedHost .nx-studio-sector details {overflow:visible}
+#nxIntegratedHost .nx-studio-sector :is(form,fieldset,.profile-head,.personal-grid,.v51-grid,.v52-grid,.v5-grid,.grid) {min-width:0;max-width:100%}
+#nxIntegratedHost .nx-studio-sector :is(input,select,textarea) {max-width:100%;min-width:0}
+#nxIntegratedHost .nx-studio-sector :is(p,label,small,.muted) {overflow-wrap:break-word;word-break:normal;white-space:normal}
+#nxIntegratedHost #profilePage .profile-head {display:flex!important;flex-wrap:wrap!important;gap:20px!important;align-items:center!important}
+#nxIntegratedHost #profilePage .profile-head > * {min-width:0;max-width:100%}
+#nxIntegratedHost #profilePage :is(.profile-grid,.profile-fields,.v5-profile-grid) {grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))!important}
+#nxIntegratedHost .nx-sector-head {margin:20px 0 0!important;min-height:58px}
+#nxIntegratedHost .nx-sector-head h3 {font-size:clamp(18px,2.4vw,25px)!important}
+#nxIntegratedHost .nx-studio-nav {position:relative!important;top:auto!important;overflow-x:auto!important;max-width:100%;margin-bottom:10px}
+#nxIntegratedHost .nx-integrated-intro {padding:clamp(20px,3vw,34px)!important}
+#nxIntegratedHost .nx-studio-heading {margin:20px 0!important}
+#nxIntegratedHost .nx-2050-tiles {margin:18px 0!important}
+#nxIntegratedHost .nx-studio-sector > .card,
+#nxIntegratedHost .nx-studio-sector > details {padding:clamp(20px,2.3vw,30px)!important;border-radius:20px!important;box-shadow:0 12px 35px #02081744,inset 0 1px #ffffff12!important}
+#nxIntegratedHost .nx-studio-sector .personal-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+#nxIntegratedHost .nx-core-summary {margin:16px 0!important}
+#nxIntegratedHost .nx-integrated-intro > .nx-core-summary {padding:0!important}
+#nxIntegratedHost .nx-studio-sector .actions {display:flex;flex-wrap:wrap;gap:10px}
+#nxIntegratedHost .nx-studio-sector button {max-width:100%}
+#nxIntegratedHost .nx-studio-sector :is(h2,h3,h4) {overflow-wrap:break-word;line-height:1.2}
+.nx-chronicle-page {min-height:620px}
+.nx-release-card summary:hover {background:#ffffff08}
+.nx-release-card summary:focus-visible {outline:2px solid #67e8f9;outline-offset:3px}
+.nx-chronicle-hero {min-width:0}
+.nx-chronicle-layout {min-width:0}
+.nx-release-card {min-width:0}
+@media (min-width:1350px){#nxIntegratedHost .nx-studio-sector {max-width:1150px;margin:0 auto}#nxIntegratedHost .nx-integrated-intro {max-width:100%}}
+@media(max-width:750px){#nxIntegratedHost .nx-2050-tiles{grid-template-columns:1fr!important}#nxIntegratedHost .nx-studio-heading{padding:16px!important;gap:9px}#nxIntegratedHost .nx-studio-live{display:none!important}#nxIntegratedHost .nx-studio-sector > *{max-width:100%}.nx-chronicle-layout{grid-template-columns:1fr!important}}

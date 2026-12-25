@@ -1,0 +1,4 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const fs=require('node:fs');const dir=__dirname+'/../public/';const client=fs.readFileSync(dir+'v6-client.js','utf8');const app=fs.readFileSync(dir+'app.js','utf8');const html=fs.readFileSync(dir+'index.html','utf8');
+test('all main sections have NEXUS tabs',()=>{for(const t of ['profile','adminfull','financetools','insightstools','worktools','live','updates']) assert.match(client,new RegExp("\\b"+t+"\\b"))});
+test('profile, admin and tools are integrated',()=>{assert.match(client,/function mountIntegrated/);assert.match(client,/function navigateIntegrated/);assert.match(app,/window\.nexusNavigateLegacy/);assert.doesNotMatch(client,/legacyProfile|legacyAdmin|legacyFinance/)});
+test('single shell and styling are shipped',()=>{assert.match(html,/nexus-unified\.css/);assert.match(client,/nxIntegratedHost/);assert.ok(fs.existsSync(dir+'nexus-unified.css'))});

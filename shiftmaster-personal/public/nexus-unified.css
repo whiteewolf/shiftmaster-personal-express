@@ -1,0 +1,31 @@
+/* NEXUS UNIFIED Build 5: one layout/navigation, old DOM handlers retained to protect data and feature behavior. */
+body:has(#v6Page:not([hidden])) .shell>header:first-child{display:none!important}
+#nxIntegratedHost[hidden],#nxIntegratedHost [hidden]{display:none!important}
+.nx-integrated{animation:nx-in .25s ease both}
+@keyframes nx-in{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.nx-integrated-intro{background:radial-gradient(ellipse at 87% 2%,#9679ef26,transparent 58%),linear-gradient(130deg,#142740,#10192e);border:1px solid #61d7f63c;border-radius:22px;padding:clamp(23px,3vw,40px);margin-bottom:20px;box-shadow:0 12px 50px #0004}
+.nx-integrated-intro>span{display:block;color:#78dff8;font-size:10px;font-weight:850;letter-spacing:.24em;text-transform:uppercase}
+.nx-integrated-intro h2{color:#e9e3ff;font-size:clamp(25px,2.4vw,36px);margin:10px 0!important;letter-spacing:-.04em}
+.nx-integrated-intro p{color:#9db5d3;margin:0;font-size:13px}
+#nxIntegratedHost>section.nx-integrated-section,#nxIntegratedHost>div.nx-integrated-section{width:100%!important;max-width:none!important;margin:0!important;background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;}
+#nxIntegratedHost .card,#nxIntegratedHost details,#nxIntegratedHost .v5-card,#nxIntegratedHost .v4-card,#nxIntegratedHost .v41-panel{background:linear-gradient(145deg,#142740f0,#0d1b30f5)!important;border:1px solid #668cac35!important;border-radius:19px!important;box-shadow:0 10px 42px #0003!important;padding:clamp(16px,2vw,25px)!important;margin:0 0 18px!important;max-width:100%}
+#nxIntegratedHost details>summary{cursor:pointer;color:#d4e5f7;font-size:14px;font-weight:700;padding:8px 0;list-style-position:inside}
+#nxIntegratedHost details[open]>summary{margin-bottom:17px;border-bottom:1px solid #ffffff14;padding-bottom:15px}
+#nxIntegratedHost h2{font-size:clamp(21px,2vw,28px)!important;color:#e3e7ff!important;letter-spacing:-.035em;margin:4px 0 18px!important}
+#nxIntegratedHost h3{color:#9cdfff!important;font-size:clamp(16px,1.35vw,20px)!important;margin-top:24px}
+#nxIntegratedHost .muted,#nxIntegratedHost small{color:#99afc9}
+#nxIntegratedHost label{color:#c7d8ed!important}
+#nxIntegratedHost input:not([type=checkbox]):not([type=radio]),#nxIntegratedHost select,#nxIntegratedHost textarea{border:1px solid #6386a460!important;background:#0d1f33!important;border-radius:12px!important;color:#e9f4ff!important;max-width:100%;min-height:40px}
+#nxIntegratedHost input:focus,#nxIntegratedHost textarea:focus,#nxIntegratedHost select:focus{outline:2px solid #61dffa77;outline-offset:1px}
+#nxIntegratedHost button{border-radius:11px!important;min-height:36px;transition:filter .15s,transform .15s;max-width:100%}
+#nxIntegratedHost button:hover{filter:brightness(1.13);transform:translateY(-1px)}
+#nxIntegratedHost .stats,#nxIntegratedHost .personal-grid,#nxIntegratedHost .fin-grid{gap:14px!important}
+#nxIntegratedHost .admin-row,#nxIntegratedHost .v51-user{border:1px solid #547da43c;background:#14283f8c;border-radius:13px;padding:15px;margin-bottom:12px}
+#nxIntegratedHost .profile-head{padding:18px;border:1px solid #5ccdf33b;border-radius:18px;background:linear-gradient(130deg,#122b45,#211e3d);margin:14px 0 22px;gap:19px}
+#nxIntegratedHost #profilePage .avatar{width:76px;height:76px;border-radius:21px;border:1px solid #72d9f86b;box-shadow:0 0 24px #70bdf522}
+#nxIntegratedHost #profilePage>form,#nxIntegratedHost #profilePage>.stats,#nxIntegratedHost #profilePage>section{margin-bottom:18px!important}
+#nxIntegratedHost #adminPage>details{display:block!important}
+#nxIntegratedHost #app>section,#nxIntegratedHost #app>div{max-width:100%}
+#nxIntegratedHost button,#nxIntegratedHost summary{touch-action:manipulation}
+@media (max-width:760px){.nx-integrated-intro{padding:22px}.nx-integrated-intro h2{font-size:24px}#nxIntegratedHost .card,#nxIntegratedHost details{padding:15px!important}#nxIntegratedHost .profile-head{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.nx-integrated{animation:none}}

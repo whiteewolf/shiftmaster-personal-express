@@ -1,7 +1,7 @@
 'use strict';
 process.env.TZ ||= 'Europe/Sofia';
 const express=require('express'),Database=require('better-sqlite3'),crypto=require('crypto'),path=require('path'),fs=require('fs'),webpush=require('web-push');
-const app=express(),port=Number(process.env.PORT||3000),dataDir=path.join(__dirname,'data');fs.mkdirSync(dataDir,{recursive:true});
+const app=express(),port=Number(process.env.PORT||3000),dataDir=process.env.DATA_DIR||path.join(__dirname,'data');fs.mkdirSync(dataDir,{recursive:true});
 const db=new Database(path.join(dataDir,'shiftmaster.sqlite'));db.pragma('journal_mode = WAL');db.pragma('foreign_keys = ON');
 db.exec(`CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,username TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at INTEGER NOT NULL);
@@ -81,10 +81,13 @@ app.post('/api/absences/clear',auth,(req,res)=>{
  const del=db.prepare('DELETE FROM calendar_absences WHERE user_id=? AND date=?');const removed=db.transaction(()=>dates.reduce((total,d)=>total+del.run(req.userId,d).changes,0))();res.json({removed});
 });
 
+function nxMonthLocked(userId,iso){const m=String(iso||'').slice(0,7);return !!db.prepare('SELECT 1 FROM nx_schedule_locks WHERE user_id=? AND month=?').get(userId,m)}
+function nxRestConflict(userId,start,end,excludeId=null){const rows=db.prepare('SELECT id,starts_at,ends_at FROM shifts WHERE user_id=?').all(userId);const st=Date.parse(start),en=Date.parse(end);return rows.find(r=>r.id!==Number(excludeId)&&st<Date.parse(r.ends_at)+12*3600000&&en>Date.parse(r.starts_at)-12*3600000)}
 app.post('/api/shifts/bulk',auth,(req,res)=>{
  const {dates,preset,replace=false}=req.body||{};
  if(!Array.isArray(dates)||dates.length<1||dates.length>62||new Set(dates).size!==dates.length||!['day','night','regular8','regular9'].includes(preset)||typeof replace!=='boolean')return fail(res,400,'Избери до 62 уникални дати и вид смяна.');
  const shiftsToAdd=[];
+ if(dates.some(d=>nxMonthLocked(req.userId,d)))return fail(res,423,'Месецът е заключен от Schedule Lock Periods.');
  for(const date of dates){if(typeof date!=='string'||!/^(20)\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(date)||Number.isNaN(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)return fail(res,400,'Невалидна дата.');
  const next=new Date(date+'T12:00:00Z');next.setUTCDate(next.getUTCDate()+1);
  const start=preset==='night'?'19:00':preset==='day'?'07:00':preset==='regular8'?'08:00':'09:00';
@@ -129,7 +132,7 @@ function shiftAccounting(shift,settings){
   const start=new Date(shift.starts_at),end=new Date(shift.ends_at);
   const elapsed=(end-start)/3600000;
   if(!Number.isFinite(elapsed)||elapsed<=0)return {hours:0,holidayHours:0,pay:0};
-  const hours=shift.kind==='night'?(settings.night_credit??13.5):elapsed;
+  const hours=Number.isInteger(shift.reported_centi)?shift.reported_centi/100:(shift.kind==='night'?(settings.night_credit??13.5):elapsed);
   let holidayElapsed=0,cursor=new Date(start);
   while(cursor<end){const midnight=new Date(cursor);midnight.setHours(24,0,0,0);const boundary=new Date(Math.min(midnight.getTime(),end.getTime()));
     if(isHoliday(`${cursor.getFullYear()}-${String(cursor.getMonth()+1).padStart(2,'0')}-${String(cursor.getDate()).padStart(2,'0')}`))holidayElapsed+=(boundary-cursor)/3600000;
@@ -141,7 +144,7 @@ function shiftAccounting(shift,settings){
   return {hours,holidayHours,pay:hours*rate+bonus};
 }
 function summaryFor(userId) {
-  const entries=db.prepare('SELECT starts_at,ends_at,kind FROM shifts WHERE user_id=?').all(userId);
+  const entries=db.prepare('SELECT starts_at,ends_at,kind,reported_centi FROM shifts WHERE user_id=?').all(userId);
   const config=db.prepare('SELECT hourly_rate,night_credit,holiday_mode,holiday_value FROM settings WHERE user_id=?').get(userId);
   const now=new Date(),currentMonth=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   const calc=(rows)=>{let hours=0,holidayHours=0,pay=0;for(const s of rows){const x=shiftAccounting(s,config);hours+=x.hours;holidayHours+=x.holidayHours;pay+=x.pay;}
@@ -230,9 +233,9 @@ app.put('/api/admin/users/:id/settings',auth,requireAdmin,(req,res)=>{
 app.get('/api/holiday-dates/:year',auth,(req,res)=>{const year=Number(req.params.year);if(!Number.isInteger(year)||year<2000||year>2100)return fail(res,400,'Невалидна година.');res.json([...holidayDates(year)].sort())});
 app.get('/api/shifts',auth,(req,res)=>res.json(db.prepare('SELECT id,starts_at,ends_at,kind,note FROM shifts WHERE user_id=? ORDER BY starts_at').all(req.userId)));
 function parseShift(body){const {starts_at,ends_at,kind,note=''}=body;if(typeof starts_at!=='string'||typeof ends_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(starts_at)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(ends_at)||!['day','night','other'].includes(kind)||typeof note!=='string'||note.length>300)return null;const start=Date.parse(starts_at),end=Date.parse(ends_at);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>24*3600000)return null;return {starts_at,ends_at,kind,note}}
-app.post('/api/shifts',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Провери часовете и данните за смяната.');const r=db.prepare('INSERT INTO shifts(user_id,starts_at,ends_at,kind,note) VALUES(?,?,?,?,?)').run(req.userId,s.starts_at,s.ends_at,s.kind,s.note);res.json({id:r.lastInsertRowid,...s})});
-app.put('/api/shifts/:id',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Невалидна смяна.');const r=db.prepare('UPDATE shifts SET starts_at=?,ends_at=?,kind=?,note=? WHERE id=? AND user_id=?').run(s.starts_at,s.ends_at,s.kind,s.note,req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');db.prepare('DELETE FROM sent_reminders WHERE shift_id=?').run(req.params.id);res.json({ok:true})});
-app.delete('/api/shifts/:id',auth,(req,res)=>{const r=db.prepare('DELETE FROM shifts WHERE id=? AND user_id=?').run(req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');res.json({ok:true})});
+app.post('/api/shifts',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Провери часовете и данните за смяната.');if(nxMonthLocked(req.userId,s.starts_at))return fail(res,423,'Месецът е заключен.');if(nxRestConflict(req.userId,s.starts_at,s.ends_at))return fail(res,409,'Застъпване или почивка под 12 часа с друга смяна.');const r=db.prepare('INSERT INTO shifts(user_id,starts_at,ends_at,kind,note) VALUES(?,?,?,?,?)').run(req.userId,s.starts_at,s.ends_at,s.kind,s.note);res.json({id:r.lastInsertRowid,...s})});
+app.put('/api/shifts/:id',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Невалидна смяна.');const old=db.prepare('SELECT starts_at FROM shifts WHERE id=? AND user_id=?').get(req.params.id,req.userId);if(!old)return fail(res,404,'Смяната липсва.');if(nxMonthLocked(req.userId,s.starts_at)||nxMonthLocked(req.userId,old.starts_at))return fail(res,423,'Месецът е заключен.');if(nxRestConflict(req.userId,s.starts_at,s.ends_at,req.params.id))return fail(res,409,'Застъпване или почивка под 12 часа.');const r=db.prepare('UPDATE shifts SET starts_at=?,ends_at=?,kind=?,note=? WHERE id=? AND user_id=?').run(s.starts_at,s.ends_at,s.kind,s.note,req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');db.prepare('DELETE FROM sent_reminders WHERE shift_id=?').run(req.params.id);res.json({ok:true})});
+app.delete('/api/shifts/:id',auth,(req,res)=>{const old=db.prepare('SELECT starts_at FROM shifts WHERE id=? AND user_id=?').get(req.params.id,req.userId);if(old&&nxMonthLocked(req.userId,old.starts_at))return fail(res,423,'Месецът е заключен.');const r=db.prepare('DELETE FROM shifts WHERE id=? AND user_id=?').run(req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');res.json({ok:true})});
 function validHolidaySettings(mode,value){return ['multiplier','add_hour'].includes(mode)&&typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=10000&&(mode!=='multiplier'||value>=1)}
 // Personal dashboard data, isolated by authenticated user.
 db.exec(`CREATE TABLE IF NOT EXISTS personal_payday(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, day INTEGER NOT NULL CHECK(day BETWEEN 1 AND 31)); CREATE TABLE IF NOT EXISTS personal_salary(user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, month TEXT NOT NULL, cents INTEGER NOT NULL, PRIMARY KEY(user_id,month));`);
@@ -260,12 +263,18 @@ async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const
 setInterval(()=>sendReminders().catch(console.error),30000).unref();setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
+app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-nexus.2'})}catch{res.status(503).json({ok:false})}});
+// Read-only project metadata for the public ILIEFF.ME portal (no personal data).
+app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-nexus.2',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
 // Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
 app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
 const v41=require('./v41')({app,db,auth,requireAdmin,fail,parseShift,shiftAccounting,isAdmin,cookies,hash,audit,v4,v42});
 require('./v425')({app,db,auth,fail});
 require('./v51')({app,db,auth,requireAdmin,fail,isAdmin,audit});
+app.use('/api/v6/simulator/apply',auth,(req,res,next)=>nxMonthLocked(req.userId,req.body?.month)?fail(res,423,'Избраният месец е заключен.'):next());
+require('./v6')({app,db,auth,requireAdmin,fail,isAdmin,dataDir,shiftAccounting});
+require('./v6plus')({app,db,auth,requireAdmin,fail,isAdmin,dataDir});
 const guard52=require('./v52')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 const guard53=require('./v53')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 featureGuard=(req,res)=>guard52(req,res)&&guard53(req,res);
