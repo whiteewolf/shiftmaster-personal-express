@@ -1,5 +1,14 @@
 [
   {
+    "version": "6.0 SHIFTOS Build 17.1",
+    "title": "GALAXY REBORN",
+    "date": "2026-12-26",
+    "changes": [
+      "Пълна преработка на Galaxy Navigation: светещи процедурни сферични планети вместо правоъгълни карти, орбити, мъглявини, starfield, подмодули като луни, drag/pinch/scroll zoom, избор и warp преход, Cinematic/Lite.",
+      "Запазени са всички Build 17 модули, профили, социални данни, графици, заплати и QUANTUM Push."
+    ]
+  },
+  {
     "version": "3.3–3.5",
     "date": "Архивни версии",
     "title": "Профили и достъп",
