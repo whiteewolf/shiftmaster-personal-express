@@ -219,5 +219,20 @@
       "SHIFTOS мобилна тема, начален екран, жест за връщане, персонални настройки към SQLite",
       "Някои аналитични и административни панели са прегледи на съществуващи данни, не автономни системи за управление"
     ]
+  },
+  {
+    "version": "6.0 SHIFTOS Build 16",
+    "date": "26.12.2026",
+    "title": "QUANTUM ULTRA / WEB PUSH",
+    "items": [
+      "Надграждане само върху пълния SHIFTOS Build 15; запазени всички предишни модули",
+      "QUANTUM Home, визуални пространствени карти, radial menu, microinteractions, boot и release reveal",
+      "Anomaly Detector, статистическа прогноза, карта на времето, preview на риск и симулатор без промяна на графика",
+      "Personal Timeline, Mood Universe на реални оценки, Time Travel, личен календар с повтарящи се събития, Life Dashboard",
+      "Handover Checklist с редактор на шаблони за администратори, Incident Reports, лична библиотека и колекции",
+      "Owner Health Monitor, ролев преглед, история на конфигурации, release/theme записки, usage stream, deployment checklist, личен JSON export и Safe Mode",
+      "Quantum Notify: няколко интервала преди смяна, индивидуални настройки, автоматично създадени постоянни VAPID ключове и проверка за дублиране",
+      "Release channels и теми се записват като конфигурация/чернова; не променят production права или deployment автоматично"
+    ]
   }
 ]

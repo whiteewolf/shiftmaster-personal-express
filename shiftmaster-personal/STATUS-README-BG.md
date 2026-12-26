@@ -1,7 +1,3 @@
-# NEXUS Build 14 — EVOLUTION 2060
+# SHIFTOS 6.0 — Build 16 QUANTUM ULTRA
 
-Активен build: **6.0.0-nexus.14.0**. Пълен архив върху Build 13.1.
-
-Нови файлове: `build14.js`, `public/nexus-build14.js`, `public/nexus-build14.css`, `tests/build14.test.js` и `README-BUILD14-BG.md`.
-
-Детайли и ограничения: `README-BUILD14-BG.md`.
+Пълен архив върху Build 15. Стари смени, профили, Finance, Paycheck Audit, BEYOND, EVOLUTION и Identity 2060 са запазени в изходния код. Нови лични таблици q16_* се създават без изтриване на стари. Преди deployment: резервно копие на Railway Volume/SQLite. За тестовете и ограниченията виж README-BUILD16-BG.md.

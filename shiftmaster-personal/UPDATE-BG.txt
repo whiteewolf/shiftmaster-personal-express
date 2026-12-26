@@ -1,5 +1,6 @@
-Разархивирай в досегашната папка, избери Replace All. НЕ изтривай data/, .env, Railway volume. Node 22: npm install; npm test; npm start. Прочети README-BG.md за непълния обхват.
-
-SHIFTOS BUILD 15 / IDENTITY REVOLUTION
-- Пълен архив върху Build 14 EVOLUTION 2060; нови профилни и интерфейсни функции.
-- Подробности и ограничения: README-BUILD15-BG.md
+SHIFTOS 6.0 Build 16 QUANTUM ULTRA — ПЪЛЕН АРХИВ
+База: пълен Build 15 Identity Revolution
+Инсталация: архивирайте проекта и SQLite, Replace All, npm install, git add/commit/push.
+Всички съществуващи модули са запазени. Не трийте DATA_DIR / Railway Volume / .env.
+QUANTUM ULTRA е в NEXUS менюто. За известия: QUANTUM → Push Notify → Активирай на този телефон → Тест.
+Вижте README-BUILD16-BG.md за реализациите, настройките и ограниченията.

@@ -1,3 +1,5 @@
+> Актуална версия: **SHIFTOS 6.0 Build 16 QUANTUM ULTRA**. Прочети [README-BUILD16-BG.md](README-BUILD16-BG.md) преди инсталация.
+
 # ShiftMaster 6.0 NEXUS — Build 14 EVOLUTION 2060
 
 Това е **пълен архив**, надграден директно от Build 13.1 BEYOND Navigation Fix. Новите подробности и ограничения са в `README-BUILD14-BG.md`. Съхранявай Railway Volume, `data/` и `.env`.

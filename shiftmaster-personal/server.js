@@ -1,5 +1,6 @@
 'use strict';
-process.env.TZ ||= 'Europe/Sofia';
+// All stored shift times are Sofia local time without timezone offsets.
+process.env.TZ='Europe/Sofia';
 const express=require('express'),Database=require('better-sqlite3'),crypto=require('crypto'),path=require('path'),fs=require('fs'),webpush=require('web-push');
 const app=express(),port=Number(process.env.PORT||3000),dataDir=process.env.DATA_DIR||path.join(__dirname,'data');fs.mkdirSync(dataDir,{recursive:true});
 const db=new Database(path.join(dataDir,'shiftmaster.sqlite'));db.pragma('journal_mode = WAL');db.pragma('foreign_keys = ON');
@@ -28,8 +29,16 @@ for (const [table, column, ddl] of [
 }
 db.exec(`CREATE TABLE IF NOT EXISTS admins(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, granted_by INTEGER, created_at TEXT DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS audit_log(id INTEGER PRIMARY KEY,actor_id INTEGER,action TEXT NOT NULL,target_id INTEGER,details TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);`);
 app.disable('x-powered-by');app.use(express.json({limit:'512kb'}));app.use(express.static(path.join(__dirname,'public'),{index:'index.html',setHeaders(res,file){if(/\.(html|js|css)$/.test(file))res.setHeader('Cache-Control','no-store')}}));
-const vapidPublic=process.env.VAPID_PUBLIC_KEY||'',vapidPrivate=process.env.VAPID_PRIVATE_KEY||'';
-if(vapidPublic&&vapidPrivate)webpush.setVapidDetails(process.env.VAPID_SUBJECT||'mailto:admin@example.com',vapidPublic,vapidPrivate);
+// Reuse configured VAPID keys, or securely generate once on the persistent Railway Volume.
+const vapidFile=path.join(dataDir,'shiftos-vapid-keys.json');
+let vapidPublic=process.env.VAPID_PUBLIC_KEY||'',vapidPrivate=process.env.VAPID_PRIVATE_KEY||'';
+if(!(vapidPublic&&vapidPrivate)){
+ try{
+  if(fs.existsSync(vapidFile)){const stored=JSON.parse(fs.readFileSync(vapidFile,'utf8'));vapidPublic=stored.publicKey;vapidPrivate=stored.privateKey;}
+  else {const generated=webpush.generateVAPIDKeys();fs.writeFileSync(vapidFile,JSON.stringify(generated),{mode:0o600,flag:'wx'});vapidPublic=generated.publicKey;vapidPrivate=generated.privateKey;}
+ }catch(err){console.error('VAPID setup failed: ',err.message);vapidPublic='';vapidPrivate='';}
+}
+if(vapidPublic&&vapidPrivate)webpush.setVapidDetails(process.env.VAPID_SUBJECT||'https://shift.ilieff.me',vapidPublic,vapidPrivate);
 function fail(res,status,message){return res.status(status).json({error:message})}
 function hash(s){return crypto.createHash('sha256').update(s).digest('hex')}
 function passHash(password){const salt=crypto.randomBytes(16).toString('hex');return salt+':'+crypto.scryptSync(password,salt,64).toString('hex')}
@@ -222,7 +231,7 @@ app.post('/api/admin/users/:id/shifts',auth,requireAdmin,(req,res)=>{
 });
 app.put('/api/admin/users/:id/shifts/:shiftId',auth,requireAdmin,(req,res)=>{
  if(!validId(req.params.id)||!validId(req.params.shiftId))return fail(res,400,'Невалиден ID.');const shift=parseShift(req.body);if(!shift)return fail(res,400,'Невалидна смяна.');
- const r=db.prepare('UPDATE shifts SET starts_at=?,ends_at=?,kind=?,note=? WHERE id=? AND user_id=?').run(shift.starts_at,shift.ends_at,shift.kind,shift.note,req.params.shiftId,req.params.id);if(!r.changes)return fail(res,404,'Смяната липсва.');db.prepare('DELETE FROM sent_reminders WHERE shift_id=?').run(req.params.shiftId);audit(req.userId,'edit_shift',Number(req.params.id),req.params.shiftId);res.json({ok:true});
+ const r=db.prepare('UPDATE shifts SET starts_at=?,ends_at=?,kind=?,note=? WHERE id=? AND user_id=?').run(shift.starts_at,shift.ends_at,shift.kind,shift.note,req.params.shiftId,req.params.id);if(!r.changes)return fail(res,404,'Смяната липсва.');db.prepare('DELETE FROM sent_reminders WHERE shift_id=?').run(req.params.shiftId);db.prepare('DELETE FROM q16_push_sent WHERE shift_id=?').run(req.params.shiftId);audit(req.userId,'edit_shift',Number(req.params.id),req.params.shiftId);res.json({ok:true});
 });
 app.delete('/api/admin/users/:id/shifts/:shiftId',auth,requireAdmin,(req,res)=>{
  if(!validId(req.params.id)||!validId(req.params.shiftId))return fail(res,400,'Невалиден ID.');const r=db.prepare('DELETE FROM shifts WHERE id=? AND user_id=?').run(req.params.shiftId,req.params.id);if(!r.changes)return fail(res,404,'Смяната липсва.');audit(req.userId,'delete_shift',Number(req.params.id),req.params.shiftId);res.json({ok:true});
@@ -236,7 +245,7 @@ app.get('/api/holiday-dates/:year',auth,(req,res)=>{const year=Number(req.params
 app.get('/api/shifts',auth,(req,res)=>res.json(db.prepare('SELECT id,starts_at,ends_at,kind,note FROM shifts WHERE user_id=? ORDER BY starts_at').all(req.userId)));
 function parseShift(body){const {starts_at,ends_at,kind,note=''}=body;if(typeof starts_at!=='string'||typeof ends_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(starts_at)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(ends_at)||!['day','night','other'].includes(kind)||typeof note!=='string'||note.length>300)return null;const start=Date.parse(starts_at),end=Date.parse(ends_at);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>24*3600000)return null;return {starts_at,ends_at,kind,note}}
 app.post('/api/shifts',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Провери часовете и данните за смяната.');if(nxMonthLocked(req.userId,s.starts_at))return fail(res,423,'Месецът е заключен.');if(nxRestConflict(req.userId,s.starts_at,s.ends_at))return fail(res,409,'Застъпване или почивка под 12 часа с друга смяна.');const r=db.prepare('INSERT INTO shifts(user_id,starts_at,ends_at,kind,note) VALUES(?,?,?,?,?)').run(req.userId,s.starts_at,s.ends_at,s.kind,s.note);res.json({id:r.lastInsertRowid,...s})});
-app.put('/api/shifts/:id',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Невалидна смяна.');const old=db.prepare('SELECT starts_at FROM shifts WHERE id=? AND user_id=?').get(req.params.id,req.userId);if(!old)return fail(res,404,'Смяната липсва.');if(nxMonthLocked(req.userId,s.starts_at)||nxMonthLocked(req.userId,old.starts_at))return fail(res,423,'Месецът е заключен.');if(nxRestConflict(req.userId,s.starts_at,s.ends_at,req.params.id))return fail(res,409,'Застъпване или почивка под 12 часа.');const r=db.prepare('UPDATE shifts SET starts_at=?,ends_at=?,kind=?,note=? WHERE id=? AND user_id=?').run(s.starts_at,s.ends_at,s.kind,s.note,req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');db.prepare('DELETE FROM sent_reminders WHERE shift_id=?').run(req.params.id);res.json({ok:true})});
+app.put('/api/shifts/:id',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Невалидна смяна.');const old=db.prepare('SELECT starts_at FROM shifts WHERE id=? AND user_id=?').get(req.params.id,req.userId);if(!old)return fail(res,404,'Смяната липсва.');if(nxMonthLocked(req.userId,s.starts_at)||nxMonthLocked(req.userId,old.starts_at))return fail(res,423,'Месецът е заключен.');if(nxRestConflict(req.userId,s.starts_at,s.ends_at,req.params.id))return fail(res,409,'Застъпване или почивка под 12 часа.');const r=db.prepare('UPDATE shifts SET starts_at=?,ends_at=?,kind=?,note=? WHERE id=? AND user_id=?').run(s.starts_at,s.ends_at,s.kind,s.note,req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');db.prepare('DELETE FROM sent_reminders WHERE shift_id=?').run(req.params.id);db.prepare('DELETE FROM q16_push_sent WHERE shift_id=?').run(req.params.id);res.json({ok:true})});
 app.delete('/api/shifts/:id',auth,(req,res)=>{const old=db.prepare('SELECT starts_at FROM shifts WHERE id=? AND user_id=?').get(req.params.id,req.userId);if(old&&nxMonthLocked(req.userId,old.starts_at))return fail(res,423,'Месецът е заключен.');const r=db.prepare('DELETE FROM shifts WHERE id=? AND user_id=?').run(req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');res.json({ok:true})});
 function validHolidaySettings(mode,value){return ['multiplier','add_hour'].includes(mode)&&typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=10000&&(mode!=='multiplier'||value>=1)}
 // Personal dashboard data, isolated by authenticated user.
@@ -260,14 +269,14 @@ app.get('/api/settings',auth,(req,res)=>res.json(db.prepare('SELECT reminder_min
 app.put('/api/settings',auth,(req,res)=>{const {reminder_minutes,hourly_rate,night_credit=13.5,holiday_mode='multiplier',holiday_value=2}=req.body;if(![0,15,30,60,120,720,1440].includes(reminder_minutes)||typeof hourly_rate!=='number'||!Number.isFinite(hourly_rate)||hourly_rate<0||hourly_rate>10000||typeof night_credit!=='number'||!Number.isFinite(night_credit)||night_credit<0||night_credit>24||!validHolidaySettings(holiday_mode,holiday_value))return fail(res,400,'Невалидни настройки.');db.prepare('UPDATE settings SET reminder_minutes=?,hourly_rate=?,night_credit=?,holiday_mode=?,holiday_value=? WHERE user_id=?').run(reminder_minutes,hourly_rate,night_credit,holiday_mode,holiday_value,req.userId);res.json({ok:true})});
 app.get('/api/push/key',auth,(req,res)=>res.json({publicKey:vapidPublic||null}));
 app.post('/api/push/subscribe',auth,(req,res)=>{if(!vapidPublic)return fail(res,503,'Push не е конфигуриран.');const sub=req.body;if(!sub||typeof sub.endpoint!=='string'||!sub.endpoint.startsWith('https://')||!sub.keys?.auth||!sub.keys?.p256dh)return fail(res,400,'Невалиден абонамент.');db.prepare('INSERT INTO subscriptions(user_id,endpoint,subscription_json) VALUES(?,?,?) ON CONFLICT(endpoint) DO UPDATE SET user_id=excluded.user_id,subscription_json=excluded.subscription_json').run(req.userId,sub.endpoint,JSON.stringify(sub));res.json({ok:true})});
-app.post('/api/push/test',auth,async(req,res)=>{if(!vapidPublic)return fail(res,503,'Push не е конфигуриран.');const subs=db.prepare('SELECT * FROM subscriptions WHERE user_id=?').all(req.userId);if(!subs.length)return fail(res,400,'Активирай известията първо.');await Promise.allSettled(subs.map(s=>webpush.sendNotification(JSON.parse(s.subscription_json),JSON.stringify({title:'ShiftMaster',body:'Тестовото известие работи!'}))));res.json({ok:true})});
+app.post('/api/push/test',auth,async(req,res)=>{if(!vapidPublic)return fail(res,503,'Push не е конфигуриран.');const subs=db.prepare('SELECT * FROM subscriptions WHERE user_id=?').all(req.userId);if(!subs.length)return fail(res,400,'Активирай известията първо.');const results=await Promise.allSettled(subs.map(s=>webpush.sendNotification(JSON.parse(s.subscription_json),JSON.stringify({title:'SHIFTOS Quantum Notify',body:'Тестовото известие работи!',tag:'shiftos-test',url:'/?open=quantum'}))));const delivered=results.filter(x=>x.status==='fulfilled').length;if(!delivered)return fail(res,503,'Push доставката се провали. Провери разрешенията и устройството.');res.json({ok:true,delivered})});
 async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const rows=db.prepare(`SELECT s.id,s.starts_at,s.kind,s.user_id,t.reminder_minutes FROM shifts s JOIN settings t ON t.user_id=s.user_id WHERE t.reminder_minutes>0`).all();for(const row of rows){const start=Date.parse(row.starts_at),due=start-row.reminder_minutes*60000;if(due>now||now-due>60000)continue;const seen=db.prepare('INSERT OR IGNORE INTO sent_reminders(shift_id,minutes) VALUES(?,?)').run(row.id,row.reminder_minutes);if(!seen.changes)continue;const subs=db.prepare('SELECT * FROM subscriptions WHERE user_id=?').all(row.user_id);for(const sub of subs){try{await webpush.sendNotification(JSON.parse(sub.subscription_json),JSON.stringify({title:'Предстояща смяна',body:`Смяната ти започва след ${row.reminder_minutes} минути.`}))}catch(e){if(e.statusCode===404||e.statusCode===410)db.prepare('DELETE FROM subscriptions WHERE id=?').run(sub.id);else console.error('Push failed:',e.message)}}}}
-setInterval(()=>sendReminders().catch(console.error),30000).unref();setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
+/* Legacy single-timer scheduler superseded by Quantum multi-interval scheduler. */setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
-app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-nexus.14'})}catch{res.status(503).json({ok:false})}});
+app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-shiftos.16'})}catch{res.status(503).json({ok:false})}});
 // Read-only project metadata for the public ILIEFF.ME portal (no personal data).
-app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-nexus.14',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
+app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-shiftos.16',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
 // Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
 app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
@@ -281,6 +290,8 @@ require('./build12')({app,db,auth,fail});
 require('./build13')({app,db,auth,fail,isAdmin});
 require('./build14')({app,db,auth,requireAdmin,fail,isAdmin});
 require('./build15')({app,db,auth,requireAdmin,fail});
+const quantum16=require('./quantum16')({app,db,auth,requireAdmin,fail,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate)});
+setInterval(()=>quantum16.sendReminders().catch(console.error),30000).unref();
 const guard52=require('./v52')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 const guard53=require('./v53')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 featureGuard=(req,res)=>guard52(req,res)&&guard53(req,res);
