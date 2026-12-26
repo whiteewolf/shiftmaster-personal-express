@@ -1,1 +1,16 @@
-{"name":"ShiftMaster NEXUS ULTRA","short_name":"ShiftMaster","start_url":"/","display":"standalone","background_color":"#081322","theme_color":"#0b2340","icons":[{"src":"/nexus-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "name": "SHIFTOS — Personal Operating System",
+  "short_name": "SHIFTOS",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#081322",
+  "theme_color": "#0b2340",
+  "icons": [
+    {
+      "src": "/nexus-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

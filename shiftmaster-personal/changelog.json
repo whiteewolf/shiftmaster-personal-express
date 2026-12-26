@@ -203,5 +203,21 @@
       "Потребителски настройки и записи по акаунти; съхранение в нови SQLite таблици",
       "Съществуващите BEYOND, Profile, Calendar, Finance и реално получени заплати са запазени"
     ]
+  },
+  {
+    "version": "6.0 SHIFTOS Build 15",
+    "date": "26.12.2026",
+    "title": "IDENTITY REVOLUTION / INTERFACE 2060",
+    "items": [
+      "Надграждане само на NEXUS Build 14 EVOLUTION 2060; ново име SHIFTOS",
+      "Identity Card 2060, банери, аватарни ефекти, профилни теми, статус и поверителност",
+      "Achievement Gallery с реални проверки за отключени значки, пет отличени значки, годишнини и лично PNG",
+      "Подреждане на профилните карти, Activity Timeline, Work Identity и защитен профилен QR",
+      "Status Orb, My Day 360°, Calendar 2060/Classic в настройки, Day Stories, zoom, слоеве и Time Slider",
+      "Live Core, фази на смяната и тематични режими; Intelligence Home, Recovery, Work Atlas и Timeline Fusion",
+      "Owner Command Center с диагностика, агрегиран преглед на активността, карта на модулите и безопасен преглед на действия",
+      "SHIFTOS мобилна тема, начален екран, жест за връщане, персонални настройки към SQLite",
+      "Някои аналитични и административни панели са прегледи на съществуващи данни, не автономни системи за управление"
+    ]
   }
 ]

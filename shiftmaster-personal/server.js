@@ -280,6 +280,7 @@ require('./v6plus')({app,db,auth,requireAdmin,fail,isAdmin,dataDir});
 require('./build12')({app,db,auth,fail});
 require('./build13')({app,db,auth,fail,isAdmin});
 require('./build14')({app,db,auth,requireAdmin,fail,isAdmin});
+require('./build15')({app,db,auth,requireAdmin,fail});
 const guard52=require('./v52')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 const guard53=require('./v53')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 featureGuard=(req,res)=>guard52(req,res)&&guard53(req,res);
