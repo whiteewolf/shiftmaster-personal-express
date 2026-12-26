@@ -1,3 +1,5 @@
+> Актуална версия: **SHIFTOS 6.0 Build 17 INFINITY GALAXY**. Прочети [README-BUILD17-BG.md](README-BUILD17-BG.md) преди инсталация.
+
 > Актуална версия: **SHIFTOS 6.0 Build 16 QUANTUM ULTRA**. Прочети [README-BUILD16-BG.md](README-BUILD16-BG.md) преди инсталация.
 
 # ShiftMaster 6.0 NEXUS — Build 14 EVOLUTION 2060

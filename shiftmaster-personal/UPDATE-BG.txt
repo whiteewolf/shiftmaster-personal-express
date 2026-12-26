@@ -1,6 +1,1 @@
-SHIFTOS 6.0 Build 16 QUANTUM ULTRA — ПЪЛЕН АРХИВ
-База: пълен Build 15 Identity Revolution
-Инсталация: архивирайте проекта и SQLite, Replace All, npm install, git add/commit/push.
-Всички съществуващи модули са запазени. Не трийте DATA_DIR / Railway Volume / .env.
-QUANTUM ULTRA е в NEXUS менюто. За известия: QUANTUM → Push Notify → Активирай на този телефон → Тест.
-Вижте README-BUILD16-BG.md за реализациите, настройките и ограниченията.
+SHIFTOS 6.0 Build 17 INFINITY GALAXY — пълен архив, изграден върху Build 16. Виж README-BUILD17-BG.md. Запази Railway Volume, data/, .env и VAPID ключовете.

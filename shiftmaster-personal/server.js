@@ -290,6 +290,7 @@ require('./build12')({app,db,auth,fail});
 require('./build13')({app,db,auth,fail,isAdmin});
 require('./build14')({app,db,auth,requireAdmin,fail,isAdmin});
 require('./build15')({app,db,auth,requireAdmin,fail});
+require('./infinity17')({app,db,auth,fail});
 const quantum16=require('./quantum16')({app,db,auth,requireAdmin,fail,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate)});
 setInterval(()=>quantum16.sendReminders().catch(console.error),30000).unref();
 const guard52=require('./v52')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;

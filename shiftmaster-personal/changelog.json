@@ -234,5 +234,23 @@
       "Quantum Notify: няколко интервала преди смяна, индивидуални настройки, автоматично създадени постоянни VAPID ключове и проверка за дублиране",
       "Release channels и теми се записват като конфигурация/чернова; не променят production права или deployment автоматично"
     ]
+  },
+  {
+    "version": "6.0 SHIFTOS Build 17",
+    "date": "26.12.2026",
+    "title": "INFINITY GALAXY / SOCIAL & CREATIVE",
+    "items": [
+      "Надграждане само на пълния SHIFTOS Build 16 QUANTUM ULTRA, без подмяна на старите модули",
+      "Galaxy Navigation със светещи планети към основните SHIFTOS секции; Lite режим за по-леки устройства и Mobile адаптация",
+      "SHIFTOS Radar с реалните предстоящи смени, Portal Transitions и Hologram Showcase с отключване по действително въведен график",
+      "Experience Level, Digital Collectibles и Personal Titles (декоративни, не променят служебните права)",
+      "Colleague Connections с изрично потвърждение, лични съобщения, частни прякори и реакции към смени",
+      "Team Polls с по един глас на потребител, броене на резултати и възможност за промяна на гласа",
+      "SHIFTOS Whiteboard с подвижни лични бележки, Quick Capture, Personal Contact Directory",
+      "Document Scanner с преглед, завъртане, централно изрязване и корекция на контраст; Smart Attachment Viewer",
+      "Share Center за конкретно избрани лични записи само с потвърдени колеги, прекратяване на достъпа при премахване на връзка",
+      "Copy Shift Link води към защитен преглед за собственика или потвърден колега",
+      "Добавени са 9 нови i17_* SQLite таблици, които не засягат старите смени, заплати и профили"
+    ]
   }
 ]
