@@ -2,7 +2,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
 const client=fs.readFileSync(path.join(root,'public/v6-client.js'),'utf8');
-const html=fs.readFileSync(path.join(root,'public/index.html'),'utf8');
+const html=fs.readFileSync(path.join(root,'public/modules.html'),'utf8');
 const sw=fs.readFileSync(path.join(root,'public/sw.js'),'utf8');
 test('BEYOND navigation button has an action handler that calls its view',()=>{
  assert.match(client,/\['beyond','✧','BEYOND'\]/);
@@ -11,7 +11,7 @@ test('BEYOND navigation button has an action handler that calls its view',()=>{
  assert.match(client,/const fn=actions\[b\.dataset\.action\]/);
 });
 test('new JS version is loaded and PWA cache is updated',()=>{
- assert.match(html,/v6-client\.js\?v=6019/);
- assert.match(sw,/v6-client\.js\?v=6019/);
- assert.match(sw,/shiftos-payroll-b19/);
+ assert.match(html,/v6-client\.js\?v=701/);
+ assert.match(sw,/v6-client\.js\?v=701/);
+ assert.match(sw,/shiftos-genesis-701/);
 });

@@ -3,7 +3,7 @@
 process.env.TZ='Europe/Sofia';
 const express=require('express'),Database=require('better-sqlite3'),crypto=require('crypto'),path=require('path'),fs=require('fs'),webpush=require('web-push');
 const app=express(),port=Number(process.env.PORT||3000),dataDir=process.env.DATA_DIR||path.join(__dirname,'data');fs.mkdirSync(dataDir,{recursive:true});
-const db=new Database(path.join(dataDir,'shiftmaster.sqlite'));db.pragma('journal_mode = WAL');db.pragma('foreign_keys = ON');
+const db=new Database(path.join(dataDir,'shiftmaster.sqlite'));const pending7=require('./genesis').prepare(db,dataDir);db.pragma('journal_mode = WAL');db.pragma('foreign_keys = ON');
 db.exec(`CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY,username TEXT NOT NULL UNIQUE,password_hash TEXT NOT NULL,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,expires_at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS shifts(id INTEGER PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,starts_at TEXT NOT NULL,ends_at TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('day','night','other')),note TEXT NOT NULL DEFAULT '',created_at TEXT DEFAULT CURRENT_TIMESTAMP);
@@ -28,6 +28,8 @@ for (const [table, column, ddl] of [
   }
 }
 db.exec(`CREATE TABLE IF NOT EXISTS admins(user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, granted_by INTEGER, created_at TEXT DEFAULT CURRENT_TIMESTAMP); CREATE TABLE IF NOT EXISTS audit_log(id INTEGER PRIMARY KEY,actor_id INTEGER,action TEXT NOT NULL,target_id INTEGER,details TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);`);
+
+app.use((q,r,next)=>{r.on('finish',()=>{if(r.statusCode>=400&&q.originalUrl.startsWith('/api/')){const a=q.originalUrl.split(/[/?]/)[2];try{app.locals.log20?.(r.statusCode,/^[a-z0-9_-]{1,28}$/i.test(a)?a:'api')}catch{}}});next()})
 app.disable('x-powered-by');app.use(express.json({limit:'512kb'}));app.use(express.static(path.join(__dirname,'public'),{index:'index.html',setHeaders(res,file){if(/\.(html|js|css)$/.test(file))res.setHeader('Cache-Control','no-store')}}));
 // Reuse configured VAPID keys, or securely generate once on the persistent Railway Volume.
 const vapidFile=path.join(dataDir,'shiftos-vapid-keys.json');
@@ -274,9 +276,9 @@ async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const
 /* Legacy single-timer scheduler superseded by Quantum multi-interval scheduler. */setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
-app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-shiftos.19.2'})}catch{res.status(503).json({ok:false})}});
+app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'7.0.0-genesis.1'})}catch{res.status(503).json({ok:false})}});
 // Read-only project metadata for the public ILIEFF.ME portal (no personal data).
-app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-shiftos.19.2',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
+app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'SHIFTOS',version:'7.0.0-genesis.1',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
 // Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
 app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
@@ -292,11 +294,12 @@ require('./build14')({app,db,auth,requireAdmin,fail,isAdmin});
 require('./build15')({app,db,auth,requireAdmin,fail});
 require('./infinity17')({app,db,auth,fail});
 require('./omega18')({app,db,auth,fail,requireAdmin,isAdmin,shiftAccounting,holidayDates,checkPass,limit});
-require('./payroll19')({app,db,auth,requireAdmin,fail,audit,express});
+require('./payroll19')({app,db,auth,requireAdmin,fail,audit,express,isAdmin,shiftAccounting});
 const quantum16=require('./quantum16')({app,db,auth,requireAdmin,fail,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate)});
 setInterval(()=>quantum16.sendReminders().catch(console.error),30000).unref();
 const guard52=require('./v52')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 const guard53=require('./v53')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;
 featureGuard=(req,res)=>guard52(req,res)&&guard53(req,res);
 app.use((err,req,res,next)=>{console.error(err);if(res.headersSent)return next(err);res.status(err.status||500).json({error:'Грешка от сървъра.'})});
+require('./genesis').mount({db,app,auth,requireAdmin,isAdmin,fail,pending:pending7});
 app.listen(port,()=>console.log(`ShiftMaster: http://localhost:${port}`));

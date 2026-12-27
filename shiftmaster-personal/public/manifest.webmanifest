@@ -1,5 +1,5 @@
 {
-  "name": "SHIFTOS — Personal Operating System",
+  "name": "SHIFTOS 7 · Genesis",
   "short_name": "SHIFTOS",
   "start_url": "/",
   "display": "standalone",
@@ -7,7 +7,7 @@
   "theme_color": "#0b2340",
   "icons": [
     {
-      "src": "/nexus-icon.svg",
+      "src": "/orbit.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

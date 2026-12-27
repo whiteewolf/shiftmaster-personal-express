@@ -1,0 +1,20 @@
+#a20msg:not(:empty){position:sticky;top:60px;background:#a0f4e3;color:#122142;border-radius:12px;padding:12px;z-index:12}
+.p19 meter,.p19 textarea{width:100%;margin:8px 0}
+.p19 select[multiple]{height:200px}
+.p19 output{display:block;font-size:18px;padding:12px;overflow-wrap:anywhere}
+.id20,.stars20{padding:24px;border-radius:20px;background:radial-gradient(ellipse at 70% 30%,#335b81,#151e44 52%,#090f23);color:white}
+.stars20{position:relative;max-width:660px;aspect-ratio:1;margin:auto}
+.p19 .stars20 button{position:absolute;background:transparent;border:0;transform:translate(-50%,-50%);padding:0;min-height:20px;width:20px;line-height:20px;text-shadow:0 0 8px currentColor}
+#a20island:not([hidden]){position:fixed;top:max(env(safe-area-inset-top),8px);left:50%;transform:translateX(-50%);z-index:99990;display:flex;max-width:96vw;padding:4px;background:#030710;border-radius:32px;box-shadow:0 2px 20px #0007}
+#a20island button{color:#aefff0;background:#101c29;border-radius:28px;border:none;padding:9px;font-size:12px;white-space:nowrap}
+body:has(#a20island:not([hidden])) main{padding-top:60px!important}
+body.privacy20>main{visibility:hidden!important}
+body.privacy20{background:black!important}
+body.oled20,body.oled20 :is(main,.pcard,.pbar,.v6-card,.v6-shell,#v6Page,.nx-workspace,.v6-head){background:#000!important}
+body.ambient20:not(.oled20) :is(.v6-head,.pbar,.pcard){background:linear-gradient(125deg,hsl(var(--h20) 50% 20%),#090e1f)!important}
+body.quiet20 main{filter:brightness(.72)}
+body.quiet20 *{animation:none!important;transition:none!important}
+body.last20 #a20clock{font-size:clamp(28px,6vw,68px);color:#afffe4}
+.party20{position:fixed;inset:30% 5% auto;text-align:center;padding:35px;background:#0d2349;color:#91ffdd;font:700 29px system-ui;border-radius:24px;z-index:100000;animation:party20 2.6s both;pointer-events:none}
+@keyframes party20{0%,100%{opacity:0;transform:translateY(60px)}30%,75%{opacity:1;transform:translateY(0)}}
+@media print{#p19Print article.paper+article.paper{break-before:page}#a20island{display:none!important}}

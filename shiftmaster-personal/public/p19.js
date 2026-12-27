@@ -5,10 +5,10 @@ const api=async(path,body,method='POST')=>{let r=await fetch('/api'+path,body===
 let flags={off:[],modules:{}},me={},month=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Sofia'}).slice(0,7),d,leave,tab,items={},liveTimer,root,search=[],restore={},nav,tabs,closed=[],z=5
 const on=k=>!flags.off.includes(String(k)),key=()=> 'device19:'+me.username+':'+(innerWidth<761?'phone':'desktop'),get=k=>JSON.parse(localStorage.getItem(key()+k)||'{}'),save=(k,v)=>localStorage.setItem(key()+k,JSON.stringify(v))
 const button=(a,t,id='')=>'<button type="button" data-p="'+a+'" data-x="'+E(id)+'">'+E(t)+'</button>',field=(k,l,v='',type='number')=>'<label>'+E(l)+'<input id="p_'+k+'" type="'+type+'" '+(type==='number'?'min="0" step="any"':'')+' value="'+E(v)+'"></label>',v=k=>$('p_'+k)?.value||'',num=k=>Math.max(0,+v(k)||0),box=(t,b)=>'<section class="pcard"><h3>'+E(t)+'</h3>'+b+'</section>',grid=b=>'<div class="pgrid">'+b+'</div>',line=(t,x)=>'<div class="pline"><span>'+E(t)+'</span><b>'+E(x)+'</b></div>',list=(k,action='load')=>(items[k]||[]).map(x=>'<div class="pline">'+button(action,x.name,x.id)+button('del','Изтрий',k+'-'+x.id)+'</div>').join('')||'<p>Няма записи.</p>'
-const menu={pay19:'Фишове',twin19:'Digital Twin',desk19:'Desktop',find19:'Търсене',tools19:'Личен център',manage19:'Модули • 19'}
-const group={pay19:[221,222,223,237,241,242,243,246,247,248,249,250,251,252,253,254],twin19:[311],desk19:[291,292,293],find19:[296],tools19:[276,277,283,302,304,305,307,308,309,310]}
+const menu={absolute20:'✦ ABSOLUTE',pay19:'Фишове',twin19:'Digital Twin',desk19:'Desktop',find19:'Търсене',tools19:'Личен център',manage19:'Модули • 20'}
+const group={absolute20:[316,317,318,322,323,324,325,326,327,328,329,330,331,333,334,339,341,342,343,345,348,349,350,351,352,354,355,356,357,358,359,360,361,362,363,364,365,366,367,368,372,373,374,375],pay19:[221,222,223,237,241,242,243,246,247,248,249,250,251,252,253,254,312],twin19:[311],desk19:[291,292,293],find19:[296],tools19:[276,277,283,302,304,305,307,308,309,310]}
 const enabled=t=>t==='pay19'?on(221):t==='manage19'?me.is_admin:t==='twin19'?on(311)&&!get('twin').off:t==='desk19'?on(291):group[t]?.some(on)
-async function init(go,all){nav=go;tabs=all;[flags,me]=await Promise.all([api('/p19/flags'),api('/me')]);apply()}
+async function init(go,all,seed){nav=go;tabs=all;[flags,me]=seed?[seed.flags,seed.me]:await Promise.all([api('/p19/flags'),api('/me')]);apply();await A20.start({home:seed?.home,nav,api,on,me,E,M,R,box,grid,line,paper,flags})}
 const allowed=(k,x)=>on('view_'+k)&&(!x||on(k+'_'+x))
 function apply(){
 
@@ -20,25 +20,37 @@ const fetchItems=async k=>items[k]=on(k)?await api('/p19/'+k+'/items'):[]
 const write=async(k,name,data)=>{await api('/p19/'+k+'/items',{name,data});await fetchItems(k)}
 let revision=0
 async function open(t){
- const token=++revision
+ if(window.genesisMonth)month=window.genesisMonth;const token=++revision
  clearInterval(liveTimer);tab=t;flags=await api('/p19/flags');if(token!==revision)return;apply()
- const target=$('v6Content');target.innerHTML='<div class="p19"></div>';root=target.firstChild
+ const target=$('v6Content');if(!target)return;target.innerHTML='<div class="p19"></div>';root=target.firstChild
  if(!enabled(t)){root.textContent='Изключено от администратора';return}
  const here=root
+ if(t==='absolute20')return A20.open(root,month,flags)
  if(t!=='manage19'){
  const [home,absence]=await Promise.all([api('/omega18/home?month='+month+(t==='find19'?'&history19=1':'')),t==='pay19'?api('/v425/leave'):null]);if(token!==revision)return;d=home;leave=absence
  items={};await Promise.all(({pay19:[242,243,254],tools19:[254,283,302],find19:[243,254,283,302],desk19:[],twin19:[254]}[t]).map(fetchItems))
  }
  if(token!==revision||here!==root||!here.isConnected)return
- root.innerHTML='<div class="pbar"><small>SHIFTOS / 19</small><h2>'+menu[t]+'</h2>'+Object.keys(menu).filter(enabled).map(k=>button('nav',menu[k],k)).join('')+'</div><div id="pmsg" role="status"></div><div id="pbody"></div>'
+ root.innerHTML='<div class="pbar"><small>SHIFTOS / 20</small><h2>'+menu[t]+'</h2>'+Object.keys(menu).filter(enabled).map(k=>button('nav',menu[k],k)).join('')+'</div><div id="pmsg" role="status"></div><div id="pbody"></div>'
  if(['pay19','twin19','tools19'].includes(t))root.querySelector('.pbar').insertAdjacentHTML('beforeend',field('month','Месец',month,'month'))
  $('pbody').innerHTML=({pay19:pay,twin19:twin,desk19:desktop,tools19:tools,find19:find,manage19:manage}[t])()
- if(t==='pay19')preview()
+ if(t==='pay19'){
+ if(window.genesisMonth){
+ const cards=Array.from($('pbody').children)
+ for(const card of cards){
+ const title=card.querySelector('h3')
+ if(!title||card.querySelector('#p_received,#paper'))continue
+ const fold=document.createElement('details'),label=document.createElement('summary')
+ label.textContent=title.textContent;fold.className='fold7';card.before(fold);fold.append(label,card)
+ }
+ }
+ preview()
+}
  if(t==='find19'){index();$('p_query').focus({preventScroll:true})}
  if(t==='tools19'){tick();liveTimer=setInterval(tick,1000)}
  if(t==='desk19')windowList()
 }
-function manage(){return box('Достъп за всички профили',field('filter','Филтър по име или номер','','search')+Object.entries(flags.modules).map(([k,l])=>'<div class="pline"><span>'+(+k?k+' · ':'')+E(l)+'</span>'+button('flag',on(k)?'Включено ✓':'Спряно',k)+'</div>').join(''))}
+function manage(){return '<button data-absolute="admin">Admin Center · ABSOLUTE</button>'+box('Достъп за всички профили',field('filter','Филтър по име или номер','','search')+Object.entries(flags.modules).map(([k,l])=>'<div class="pline"><span>'+(+k?k+' · ':'')+E(l)+'</span>'+button('flag',!flags.globalOff.includes(k)?'Включено ✓':'Спряно',k)+'</div>').join(''))}
 const taxFields=()=>grid(field('doo','ДОО %',8.38)+field('upf','УПФ %',2.2)+field('health','Здравно %',3.2)+field('tax','ДДФЛ %',10)+field('base','Осигурителна база € · празно = бруто')+field('relief','Облекчение от основата €',0))
 function calc(g){
  const base=v('base')===''?g:num('base'),fees=['doo','upf','health'].map(k=>R(base*num(k)/100)),sum=R(fees.reduce((a,b)=>a+b,0)),taxable=R(Math.max(0,g-sum-num('relief'))),tax=R(taxable*num('tax')/100)
@@ -103,7 +115,7 @@ function pay(){
  (on(237)?grid(field('days','Дни отпуск',days)+field('daily','Брутно за ден отпуск €',leave.settings.vacation_daily_cents/100)):'')+taxFields()+'<p>Примерни проценти за III категория. Провери приложимите прагове и въведи коригираната база при нужда. Всички начисления тук се приемат за облагаеми.</p>')+
  (on(242)?box('Данъчни настройки по период',button('rate','Запази за '+month)+list(242)):'')+
  (on(222)||on(223)?box('Калкулатор в евро',field('convert','Сума',1300)+'<div id="converted"></div>'):'')+
- (on(221)?box('Оформление','<select id="p_style" aria-label="Стил">'+themes.filter(on).map(k=>'<option value="'+k+'">'+flags.modules[k]+'</option>').join('')+'</select>'+(on(252)?'<div id="order">'+parts.map((p,i)=>'<div data-part="'+i+'">'+button('up','↑ '+p,i)+'</div>').join('')+'</div>':'')+(on(254)?button('archive','Запази фиша'):'')+(on(246)?button('print','PDF / Печат'):'')+'<div id="paper"></div>'):'')+
+ (on(221)?box('Оформление','<select id="p_style" aria-label="Стил">'+themes.filter(on).map(k=>'<option value="'+k+'">'+flags.modules[k]+'</option>').join('')+'</select>'+(on(252)?'<div id="order">'+parts.map((p,i)=>'<div data-part="'+i+'">'+button('up','↑ '+p,i)+'</div>').join('')+'</div>':'')+(on(254)?button('archive','Запази фиша'):'')+(on(312)?button('png','Свали PNG'):'')+(on(246)?button('print','PDF / Печат'):'')+'<div id="paper"></div>'):'')+
  (on(254)?box('Архив на фишовете',list(254,'read')+'<div id="oldpaper"></div>'):'')
 }
 const inputs=()=>Object.fromEntries([...root.querySelectorAll('#pbody input')].map(x=>[x.id.slice(2),x.value]))
@@ -120,7 +132,7 @@ function paper(x){
 }
 function preview(){
  const valid=syncNet()
- for(const b of root.querySelectorAll('[data-p=archive],[data-p=print]'))b.disabled=!valid
+ for(const b of root.querySelectorAll('[data-p=archive],[data-p=print],[data-p=png]'))b.disabled=!valid
  if(!valid&&$('paper'))$('paper').replaceChildren()
  const gross=inverse(num('convert'))
  if($('converted'))$('converted').innerHTML=(on(222)?line('Нето',M(calc(num('convert')).net)):'')+(on(223)?line('Приблизително бруто',gross===null?'Провери ставките':M(gross)):'')
@@ -169,7 +181,7 @@ function find(){return box('Търси функция или личен запи
 function index(){
  search=[['App Lock · Заключи приложението · заключване PIN парола пръстов отпечатък',()=>{if(confirm('Заключване на сесията?'))$('navLock').click()}],['Потвърди смяна · потвърждение · confirm shift',()=>chooseShift()],['Масово потвърждаване на смени',()=>jump('worktools',$('confirmAllShifts'))]]
  for(const [k,,l] of tabs)if(allowed(k)&&(!['adminfull','manage19'].includes(k)||me.is_admin))if(!menu[k]||enabled(k))search.push([l+' · '+k,()=>nav(k)])
- for(const [k,l] of Object.entries(flags.modules))if(+k&&on(k)&&enabled(Object.keys(group).find(t=>group[t].includes(+k))))search.push([l+' · '+k,()=>nav(Object.keys(group).find(t=>group[t].includes(+k)))])
+ for(const [k,l] of Object.entries(flags.modules))if(+k&&on(k)&&enabled(Object.keys(group).find(t=>group[t].includes(+k))))search.push([l+' · '+k,()=>+k>=316?A20.jump(+k):nav(Object.keys(group).find(t=>group[t].includes(+k)))])
  for(const [id,k] of Object.entries({app:'worktools',profilePage:'profile',adminPage:'adminfull',financePage:'financetools',insightsPage:'intelligence',livePage:'live'})){
  if(!allowed(k)||id==='adminPage'&&!me.is_admin)continue
  for(const el of $(id).querySelectorAll('h2,h3,h4,summary,button[id],label[for]')){const name=el.textContent.trim();if(name&&name.length<115)search.push([name+' · '+k,()=>jump(k,el)])}}
@@ -188,25 +200,76 @@ function wall(){
  g.textAlign='center';g.fillStyle='#a5ffde';g.font='600 54px sans-serif';g.fillText('S H I F T O S   /   1 9',720,1190);g.fillText(v('caption'),720,1390,1250);g.font='bold 98px sans-serif';g.fillStyle='white';g.fillText(d.next?.starts_at.replace('T','  ')||'Свободно време',720,1600,1270);g.font='50px sans-serif';if(d.next)g.fillText('След '+Math.max(0,Math.floor((Date.parse(d.next.starts_at)-Date.now())/60000))+' минути',720,1770);g.fillText('Към '+new Date().toLocaleString('bg-BG'),720,1920)
  const a=document.createElement('a');a.download='SHIFTOS.png';a.href=c.toDataURL();a.click()
 }
+async function downloadSlip(x){
+ const doc=document.createElement('div')
+ doc.innerHTML=paper(x)
+ const article=doc.firstElementChild
+ const [bg,ink,accent,end]=({
+ t247:['#102f4b','#edf6ff','#7dfade','#10162f'],
+ t249:['#201e1c','#fff7ef','#f4cd82','#121212'],
+ t250:['#472f70','#ffffff','#bbeaff','#115059'],
+ t251:['#ffffff','#161616','#222222','#ffffff']
+ })[article.classList[1]]||['#ffffff','#17263a','#2352b2','#eff5ff']
+ const c=document.createElement('canvas'),g=c.getContext('2d')
+ c.width=1600
+ const font=(size,w=500)=>w+' '+size+'px system-ui, sans-serif'
+ const draw=()=>{
+  let y=96
+  for(const el of article.children){
+   if(el.tagName==='DETAILS')continue
+   const title=el.tagName==='H2',head=el.tagName==='H4'||el.classList.contains('mark'),due=el.classList.contains('due'),row=el.classList.contains('pline')||due
+   const size=title?68:due?44:head?32:el.tagName==='P'?27:34
+   const val=row?el.lastElementChild.textContent:''
+   if(head||due)y+=25
+   g.fillStyle=head||due?accent:ink
+   g.textAlign='right';g.font=font(size,700)
+   const max=1408-(row?Math.min(620,g.measureText(val).width)+55:0)
+   if(row)g.fillText(val,1504,y,620)
+   g.textAlign='left';g.font=font(size,head||title||due?750:500)
+   const label=row?el.firstChild.textContent:el.textContent
+   let line=''
+   for(const char of head?label.toUpperCase():label){
+    if(g.measureText(line+char).width>max){g.fillText(line,96,y);y+=size+10;line=''}
+    line+=char
+   }
+   g.fillText(line,96,y)
+   if(row){g.fillStyle=accent+'45';g.fillRect(96,y+18,1408,2)}
+   y+=size+(row?30:21)
+  }
+  return y+45
+ }
+ const h=draw()
+ if(h>15000)throw Error('Съкрати дългите полета за PNG.')
+ c.height=h
+ const grad=g.createLinearGradient(0,0,1600,h)
+ grad.addColorStop(0,bg);grad.addColorStop(1,end);g.fillStyle=grad;g.fillRect(0,0,1600,h)
+ g.fillStyle=accent;g.fillRect(0,0,1600,12);draw()
+ const blob=await new Promise(resolve=>c.toBlob(resolve,'image/png'))
+ if(!blob)throw Error('Неуспешен PNG експорт')
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob)
+ a.download='SHIFTOS-'+x.month+'.png';document.body.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
 function print(x){$('p19Print')?.remove();const el=document.createElement('div');el.id='p19Print';el.innerHTML=paper(x);document.body.append(el);window.addEventListener('afterprint',()=>el.remove(),{once:true});window.print()}
 function message(s){if($('pmsg'))$('pmsg').textContent=s}
 document.addEventListener('input',e=>{if(!root?.contains(e.target))return;if(tab==='pay19')preview();if(e.target.id==='p_query')results();if(e.target.id==='p_filter')for(const el of root.querySelectorAll('.pline'))el.hidden=!el.textContent.toLowerCase().includes(v('filter').toLowerCase())})
-document.addEventListener('change',e=>{if(e.target.id==='p_month'&&v('month')){month=v('month');open(tab).catch(e=>message(e.message))}})
+document.addEventListener('change',e=>{if(e.target.id==='p_month'&&v('month')){month=v('month');if(window.genesisMonth)window.genesisMonth=month;open(tab).catch(e=>message(e.message))}})
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-p]');if(!b||!root?.contains(b))return
  const {p:a,x}=b.dataset,i=+x;b.disabled=true
  try{
  if(a==='hideTwin'){save('twin',{off:!get('twin').off});apply();return await nav(enabled('tools19')?'tools19':'overview')}
  if(a==='nav')return await nav(x)
- if(a==='flag'){await api('/p19/flags/'+x,{enabled:!on(x)},'PUT');flags=await api('/p19/flags');apply();b.textContent=on(x)?'Включено ✓':'Спряно';b.setAttribute('aria-pressed',String(on(x)));return}
+ if(a==='flag'){await api('/p19/flags/'+x,{enabled:flags.globalOff.includes(x)},'PUT');flags=await api('/p19/flags');apply();b.textContent=!flags.globalOff.includes(x)?'Включено ✓':'Спряно';b.setAttribute('aria-pressed',String(on(x)));return}
  if(a==='result')return await search[i][1]()
  if(a==='confirm'){await api('/v41/confirm/'+i,{confirmed:true},'PUT');b.remove();message('Смяната е потвърдена.');return}
  if(a==='compare')return compare()
  if(a==='up'){const row=b.parentNode;if(row.previousElementSibling)row.parentNode.insertBefore(row,row.previousElementSibling);return preview()}
  if(a==='manualGross'){const area=$('netFields');area.hidden=!area.hidden;b.textContent=area.hidden?'Въведи нетна заплата':'Въведи бруто вместо нето';return preview()}
- if((a==='archive'||a==='print')&&!syncNet())return
+ if((a==='archive'||a==='print'||a==='png')&&!syncNet())return
+ if((a==='png'||a==='oldpng')&&on(312))return await downloadSlip(a==='png'?snapshot():items[254].find(r=>r.id===i).data)
  if(a==='print')return print(snapshot())
- if(a==='read'){const s=items[254].find(r=>r.id===i).data;$('oldpaper').innerHTML=paper(s)+(on(246)?button('oldprint','PDF',i):'');return}
+ if(a==='read'){const s=items[254].find(r=>r.id===i).data;$('oldpaper').innerHTML=paper(s)+(on(312)?button('oldpng','Свали PNG',i):'')+(on(246)?button('oldprint','PDF',i):'');return}
  if(a==='oldprint')return print(items[254].find(r=>r.id===i).data)
  if(a==='profile'||a==='rate'||a==='archive'){
  const k=a==='profile'?243:a==='rate'?242:254,f=inputs(),props=['doo','upf','health','tax','relief','base']
@@ -232,5 +295,5 @@ document.addEventListener('click',async e=>{
  }catch(err){message(err.message)}finally{b.disabled=false}
 })
 function position(from,to){if(from!==to){revision++;clearInterval(liveTimer)}if(!on(308)||get('memory').off||from===to)return null;const p=get('positions');if($('v6Content')?.firstElementChild)p[from]=scrollY;save('positions',p);return p[to]||0}
-window.P19catalog=[["infinity", "Галактика", "[data-i17=\"section\"][data-id=\"galaxy\"]", "galaxy"], ["infinity", "Radar", "[data-i17=\"section\"][data-id=\"radar\"]", "radar"], ["infinity", "Колекция", "[data-i17=\"section\"][data-id=\"identity\"]", "identity"], ["infinity", "Колеги", "[data-i17=\"section\"][data-id=\"colleagues\"]", "colleagues"], ["infinity", "Съобщения", "[data-i17=\"section\"][data-id=\"messages\"]", "messages"], ["infinity", "Анкети", "[data-i17=\"section\"][data-id=\"polls\"]", "polls"], ["infinity", "Whiteboard", "[data-i17=\"section\"][data-id=\"board\"]", "board"], ["infinity", "Скенер", "[data-i17=\"section\"][data-id=\"scanner\"]", "scanner"], ["infinity", "Контакти", "[data-i17=\"section\"][data-id=\"contacts\"]", "contacts"], ["infinity", "Quick Capture", "[data-i17=\"section\"][data-id=\"capture\"]", "capture"], ["infinity", "Споделяне", "[data-i17=\"section\"][data-id=\"shares\"]", "shares"], ["quantum", "Quantum Home", "[data-q16=\"tab\"][data-tab=\"home\"]", "home"], ["quantum", "Intelligence", "[data-q16=\"tab\"][data-tab=\"schedule\"]", "schedule"], ["quantum", "Life Universe", "[data-q16=\"tab\"][data-tab=\"life\"]", "life"], ["quantum", "Private Calendar", "[data-q16=\"tab\"][data-tab=\"calendar\"]", "calendar"], ["quantum", "Knowledge", "[data-q16=\"tab\"][data-tab=\"knowledge\"]", "knowledge"], ["quantum", "Handover", "[data-q16=\"tab\"][data-tab=\"handover\"]", "handover"], ["quantum", "Incidents", "[data-q16=\"tab\"][data-tab=\"incidents\"]", "incidents"], ["quantum", "Push Notify", "[data-q16=\"tab\"][data-tab=\"notify\"]", "notify"], ["quantum", "Owner Core", "[data-q16=\"tab\"][data-tab=\"owner\"]", "owner"], ["evolution", "◷ Времева линия", "[data-nx14=\"tab\"][data-tab=\"forecast\"]", "forecast"], ["evolution", "⬡ Почивки & Защита", "[data-nx14=\"tab\"][data-tab=\"safety\"]", "safety"], ["evolution", "☾ Нощни & Ритъм", "[data-nx14=\"tab\"][data-tab=\"night\"]", "night"], ["evolution", "✧ Лично", "[data-nx14=\"tab\"][data-tab=\"personal\"]", "personal"], ["evolution", "◎ Focus 2060", "[data-nx14=\"tab\"][data-tab=\"focus\"]", "focus"], ["evolution", "▦ Календар", "[data-nx14=\"tab\"][data-tab=\"calendar\"]", "calendar"], ["evolution", "◇ Екип", "[data-nx14=\"tab\"][data-tab=\"team\"]", "team"], ["evolution", "⬡ Owner Core", "[data-nx14=\"tab\"][data-tab=\"owner\"]", "owner"], ["mission18", "◈ Mission Control", "[data-o18=\"tab\"][data-id=\"mission\"]", "mission"], ["mission18", "◷ Live Operations", "[data-o18=\"tab\"][data-id=\"operations\"]", "operations"], ["mission18", "⌛ Time Intelligence", "[data-o18=\"tab\"][data-id=\"time\"]", "time"], ["mission18", "€ Payroll PRO", "[data-o18=\"tab\"][data-id=\"pay\"]", "pay"], ["mission18", "◇ Scenario Engine", "[data-o18=\"tab\"][data-id=\"scenario\"]", "scenario"], ["mission18", "⚡ Automation Studio", "[data-o18=\"tab\"][data-id=\"automation\"]", "automation"], ["mission18", "◎ Security", "[data-o18=\"tab\"][data-id=\"security\"]", "security"], ["beyond", "◎ Начало", "[data-nx13=\"section\"][data-key=\"pulse\"]", "pulse"], ["beyond", "☕ Почивки", "[data-nx13=\"section\"][data-key=\"rest\"]", "rest"], ["beyond", "◫ Анализи", "[data-nx13=\"section\"][data-key=\"analytics\"]", "analytics"], ["beyond", "▦ Календар", "[data-nx13=\"section\"][data-key=\"calendar\"]", "calendar"], ["beyond", "⚡ Инструменти", "[data-nx13=\"section\"][data-key=\"tools\"]", "tools"], ["beyond", "✧ Лично", "[data-nx13=\"section\"][data-key=\"personal\"]", "personal"], ["beyond", "⬡ Control", "[data-nx13=\"section\"][data-key=\"control\"]", "control"], ["shiftos", "IDENTITY 2060", "[data-so15=\"tab\"][data-tab=\"identity\"]", "identity"], ["shiftos", "HOME & STATUS", "[data-so15=\"tab\"][data-tab=\"home\"]", "home"], ["shiftos", "CALENDAR 2060", "[data-so15=\"tab\"][data-tab=\"calendar\"]", "calendar"], ["shiftos", "LIVE CORE", "[data-so15=\"tab\"][data-tab=\"live\"]", "live"], ["shiftos", "INTELLIGENCE", "[data-so15=\"tab\"][data-tab=\"intelligence\"]", "intelligence"], ["shiftos", "OWNER UNIVERSE", "[data-so15=\"tab\"][data-tab=\"owner\"]", "owner"]];window.P19={allowed,apply,init,open,menu,enabled,position}
+window.P19catalog=[["infinity", "Галактика", "[data-i17=\"section\"][data-id=\"galaxy\"]", "galaxy"], ["infinity", "Radar", "[data-i17=\"section\"][data-id=\"radar\"]", "radar"], ["infinity", "Колекция", "[data-i17=\"section\"][data-id=\"identity\"]", "identity"], ["infinity", "Колеги", "[data-i17=\"section\"][data-id=\"colleagues\"]", "colleagues"], ["infinity", "Съобщения", "[data-i17=\"section\"][data-id=\"messages\"]", "messages"], ["infinity", "Анкети", "[data-i17=\"section\"][data-id=\"polls\"]", "polls"], ["infinity", "Whiteboard", "[data-i17=\"section\"][data-id=\"board\"]", "board"], ["infinity", "Скенер", "[data-i17=\"section\"][data-id=\"scanner\"]", "scanner"], ["infinity", "Контакти", "[data-i17=\"section\"][data-id=\"contacts\"]", "contacts"], ["infinity", "Quick Capture", "[data-i17=\"section\"][data-id=\"capture\"]", "capture"], ["infinity", "Споделяне", "[data-i17=\"section\"][data-id=\"shares\"]", "shares"], ["quantum", "Quantum Home", "[data-q16=\"tab\"][data-tab=\"home\"]", "home"], ["quantum", "Intelligence", "[data-q16=\"tab\"][data-tab=\"schedule\"]", "schedule"], ["quantum", "Life Universe", "[data-q16=\"tab\"][data-tab=\"life\"]", "life"], ["quantum", "Private Calendar", "[data-q16=\"tab\"][data-tab=\"calendar\"]", "calendar"], ["quantum", "Knowledge", "[data-q16=\"tab\"][data-tab=\"knowledge\"]", "knowledge"], ["quantum", "Handover", "[data-q16=\"tab\"][data-tab=\"handover\"]", "handover"], ["quantum", "Incidents", "[data-q16=\"tab\"][data-tab=\"incidents\"]", "incidents"], ["quantum", "Push Notify", "[data-q16=\"tab\"][data-tab=\"notify\"]", "notify"], ["quantum", "Owner Core", "[data-q16=\"tab\"][data-tab=\"owner\"]", "owner"], ["evolution", "◷ Времева линия", "[data-nx14=\"tab\"][data-tab=\"forecast\"]", "forecast"], ["evolution", "⬡ Почивки & Защита", "[data-nx14=\"tab\"][data-tab=\"safety\"]", "safety"], ["evolution", "☾ Нощни & Ритъм", "[data-nx14=\"tab\"][data-tab=\"night\"]", "night"], ["evolution", "✧ Лично", "[data-nx14=\"tab\"][data-tab=\"personal\"]", "personal"], ["evolution", "◎ Focus 2060", "[data-nx14=\"tab\"][data-tab=\"focus\"]", "focus"], ["evolution", "▦ Календар", "[data-nx14=\"tab\"][data-tab=\"calendar\"]", "calendar"], ["evolution", "◇ Екип", "[data-nx14=\"tab\"][data-tab=\"team\"]", "team"], ["evolution", "⬡ Owner Core", "[data-nx14=\"tab\"][data-tab=\"owner\"]", "owner"], ["mission18", "◈ Mission Control", "[data-o18=\"tab\"][data-id=\"mission\"]", "mission"], ["mission18", "◷ Live Operations", "[data-o18=\"tab\"][data-id=\"operations\"]", "operations"], ["mission18", "⌛ Time Intelligence", "[data-o18=\"tab\"][data-id=\"time\"]", "time"], ["mission18", "€ Payroll PRO", "[data-o18=\"tab\"][data-id=\"pay\"]", "pay"], ["mission18", "◇ Scenario Engine", "[data-o18=\"tab\"][data-id=\"scenario\"]", "scenario"], ["mission18", "⚡ Automation Studio", "[data-o18=\"tab\"][data-id=\"automation\"]", "automation"], ["mission18", "◎ Security", "[data-o18=\"tab\"][data-id=\"security\"]", "security"], ["beyond", "◎ Начало", "[data-nx13=\"section\"][data-key=\"pulse\"]", "pulse"], ["beyond", "☕ Почивки", "[data-nx13=\"section\"][data-key=\"rest\"]", "rest"], ["beyond", "◫ Анализи", "[data-nx13=\"section\"][data-key=\"analytics\"]", "analytics"], ["beyond", "▦ Календар", "[data-nx13=\"section\"][data-key=\"calendar\"]", "calendar"], ["beyond", "⚡ Инструменти", "[data-nx13=\"section\"][data-key=\"tools\"]", "tools"], ["beyond", "✧ Лично", "[data-nx13=\"section\"][data-key=\"personal\"]", "personal"], ["beyond", "⬡ Control", "[data-nx13=\"section\"][data-key=\"control\"]", "control"], ["shiftos", "IDENTITY 2060", "[data-so15=\"tab\"][data-tab=\"identity\"]", "identity"], ["shiftos", "HOME & STATUS", "[data-so15=\"tab\"][data-tab=\"home\"]", "home"], ["shiftos", "CALENDAR 2060", "[data-so15=\"tab\"][data-tab=\"calendar\"]", "calendar"], ["shiftos", "LIVE CORE", "[data-so15=\"tab\"][data-tab=\"live\"]", "live"], ["shiftos", "INTELLIGENCE", "[data-so15=\"tab\"][data-tab=\"intelligence\"]", "intelligence"], ["shiftos", "OWNER UNIVERSE", "[data-so15=\"tab\"][data-tab=\"owner\"]", "owner"]];window.P19={sync(f,u){flags=f;me=u},allowed,apply,init,open,menu,enabled,position}
 })()

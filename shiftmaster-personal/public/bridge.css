@@ -1,0 +1,8 @@
+body.guest7 :is(.v6-head,#v6Tabs,.nx-mobile-dock,.o18-top,.nx-sidebar-bottom,.v6-footer,.nx-ambient,.nx-side-title,#a20island){display:none!important}
+body.guest7 :is(.shell,#v6Page,#v6Root,.v6-shell,.nx-workspace,#v6Content){display:block!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important;min-height:0!important;grid-template-columns:1fr!important}
+body.guest7 [hidden]{display:none!important}
+body.guest7,body.guest7 #v6Page,body.guest7 .shell,body.guest7 .v6-shell{background:#0b0f16!important}
+body.guest7 :is(button,input,select,textarea){max-width:100%;border-radius:13px!important}
+body.guest7 button{min-height:42px}
+body.guest7 :is(.v6-card,.nx-studio-intro,.nx-studio-sector,.card){background:#111821!important;box-shadow:none!important;border-color:#26333e!important;border-radius:20px!important}
+body.guest7.privacy20>main{visibility:visible!important}

@@ -42,3 +42,13 @@ body #p19Print{display:block!important;position:static!important}
 }
 .p19 .pline[hidden]{display:none!important}
 .p19 label[hidden],.p19 #netFields[hidden]{display:none!important}
+@page slip19{size:A4 portrait;margin:10mm}
+@media print{
+ body:has(#p19Print){page:slip19;min-height:0!important;height:auto!important}
+ #p19Print .paper{break-inside:avoid;padding:6mm!important;font-size:10pt!important;line-height:1.16!important;max-width:180mm}
+ #p19Print .paper .pline{padding:2.4px 0!important;flex-wrap:nowrap}
+ #p19Print .paper h4{margin:8px 0 3px!important;font-size:9pt!important}
+ #p19Print .paper p,#p19Print .paper .mark{margin:4px 0!important;font-size:9pt!important}
+ #p19Print .paper h2{margin:5px 0!important;font-size:17pt!important}
+ #p19Print .paper .due{padding:8px 0!important;margin-top:8px!important}
+}

@@ -1,3 +1,13 @@
+# SHIFTOS 7.0 ECLIPSE · Build 01
+
+[Отвори ръководството за GENESIS](README-GENESIS-BG.md)
+
+## Архивни ръководства
+
+# SHIFTOS 6.0 Build 20 · [Ръководство](README-BUILD20-BG.md) · [Finance](FINANCE-BRIDGE.md)
+
+## Предишни версии
+
 # SHIFTOS 6.0 Build 19 · [Текущо ръководство](README-BUILD19-BG.md)
 
 ## Архив на предишните инструкции

@@ -70,6 +70,7 @@ module.exports=function({app,db,auth,fail,requireAdmin,isAdmin,shiftAccounting,h
  const owns=(u,id)=>db.prepare('SELECT * FROM shifts WHERE user_id=? AND id=?').get(u,id);
  const rules=u=>db.prepare('SELECT * FROM o18_rules WHERE user_id=? ORDER BY id DESC').all(u).map(r=>({...r, ...JSON.parse(r.data)}));
  const payRules=u=>db.prepare('SELECT r.id,r.effective_from,r.hourly_cents,r.night_credit_centi,e.night_rate,e.holiday_mode,e.holiday_value FROM nx_salary_rules r LEFT JOIN o18_rate_extras e ON e.rule_id=r.id WHERE r.user_id=? ORDER BY r.effective_from DESC,r.id DESC').all(u);
+ app.locals.shiftCalculator20=u=>{const p=pref(u),rules=payRules(u);return s=>accounting(s,p,rules)}
  function accounting(s,p,rs){const rule=rs.find(r=>r.effective_from<=s.starts_at.slice(0,10));const cfg={...p.base};if(rule){cfg.hourly_rate=s.kind==='night'&&rule.night_rate!==null?rule.night_rate:rule.hourly_cents/100;cfg.night_credit=rule.night_credit_centi/100;if(rule.holiday_mode){cfg.holiday_mode=rule.holiday_mode;cfg.holiday_value=rule.holiday_value}}return shiftAccounting(s,cfg)}
  function runFor(u,now=Date.now()){
   const sh=getShifts(u),recent=sh.filter(s=>Date.parse(s.ends_at)<=now&&Date.parse(s.ends_at)>now-24*H);
