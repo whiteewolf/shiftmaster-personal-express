@@ -152,7 +152,7 @@ function shiftAccounting(shift,settings){
   const holidayHours=hours*holidayElapsed/elapsed;
   const rate=settings.hourly_rate||0,mode=settings.holiday_mode||'multiplier',value=settings.holiday_value??2;
   const bonus=mode==='multiplier'?holidayHours*rate*(value-1):mode==='add_hour'?holidayHours*value:holidayHours*value;
-  return {hours,holidayHours,pay:hours*rate+bonus};
+  return {hours,holidayHours,holidayBonus:bonus,pay:hours*rate+bonus};
 }
 function summaryFor(userId) {
   const entries=db.prepare('SELECT starts_at,ends_at,kind,reported_centi FROM shifts WHERE user_id=?').all(userId);
@@ -274,9 +274,9 @@ async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const
 /* Legacy single-timer scheduler superseded by Quantum multi-interval scheduler. */setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
-app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-shiftos.18'})}catch{res.status(503).json({ok:false})}});
+app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'6.0.0-shiftos.19.2'})}catch{res.status(503).json({ok:false})}});
 // Read-only project metadata for the public ILIEFF.ME portal (no personal data).
-app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-shiftos.18',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
+app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'ShiftMaster',version:'6.0.0-shiftos.19.2',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
 // Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
 app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
@@ -292,6 +292,7 @@ require('./build14')({app,db,auth,requireAdmin,fail,isAdmin});
 require('./build15')({app,db,auth,requireAdmin,fail});
 require('./infinity17')({app,db,auth,fail});
 require('./omega18')({app,db,auth,fail,requireAdmin,isAdmin,shiftAccounting,holidayDates,checkPass,limit});
+require('./payroll19')({app,db,auth,requireAdmin,fail,audit,express});
 const quantum16=require('./quantum16')({app,db,auth,requireAdmin,fail,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate)});
 setInterval(()=>quantum16.sendReminders().catch(console.error),30000).unref();
 const guard52=require('./v52')({app,db,auth,requireAdmin,fail,isAdmin,audit}).guard;

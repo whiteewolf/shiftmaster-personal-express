@@ -83,7 +83,7 @@ body.nx-scrolled:has(#v6Page:not([hidden])) .o18-top{display:grid;place-items:ce
    All other top actions remain reachable from the bottom "Още" menu. */
 @media(max-width:760px){
  #v6Page .v6-head-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #v6Page .v6-head-actions>button:not([data-action="mission18"]):not([data-action="notifications"]):not([data-action="profile"]):not([data-action="logout"]){display:none!important}
+ #v6Page .v6-head-actions>button:not([data-action="mission18"]):not([data-action="find19"]):not([data-action="pay19"]):not([data-action="notifications"]):not([data-action="profile"]):not([data-action="logout"]){display:none!important}
  #v6Page .v6-head-actions{margin-top:2px!important}
  #v6Page .v6-brand p{display:none!important}
  body.nx-scrolled #v6Page .v6-brand p{display:none!important}
