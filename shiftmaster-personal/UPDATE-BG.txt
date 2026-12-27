@@ -1,1 +1,1 @@
-SHIFTOS 6.0 Build 17 INFINITY GALAXY — пълен архив, изграден върху Build 16. Виж README-BUILD17-BG.md. Запази Railway Volume, data/, .env и VAPID ключовете.
+SHIFTOS 6.0 Build 18 OMEGA INFINITY — пълен архив, изграден върху Build 17.1 GALAXY REBORN. Виж README-BUILD18-BG.md. Запази Railway Volume, data/, .env и VAPID ключовете.

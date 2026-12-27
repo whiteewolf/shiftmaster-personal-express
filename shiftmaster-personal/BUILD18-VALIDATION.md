@@ -1,0 +1,8 @@
+# Build 18 validation
+- Node syntax check: passed.
+- Node suite: 94 tests passed, zero failed. Historical current-build/cache assertions refreshed; original module coverage retained.
+- Real local HTTP service and temporary SQLite: user isolation, rates/history, tasks, personal and global scanner switches, automation creation and duplicate rejection, actual event actions and replay protection, WebAuthn challenge/signature checks.
+- Upgrade smoke: created a test user, shift and actual salary with original Build 17.1; started Build 18 on the same Volume directory and verified all three plus OMEGA actual salary fallback. No production data was accessed or changed.
+- Local OCR on generated English sample: all four labeled fields recognized. Dockerfile installs Bulgarian and English OCR packages for deployment. OCR accuracy depends on the scan.
+- Chromium mobile viewport tests: 320, 360, 393 and 430 CSS px; 768 and 1280 desktop checks. Calendar contained 31 date buttons and all seven columns; no horizontal page overflow. Opened day detail. In 393 CSS px tested Mission, Operations, Time, Payroll, Scenario, Automation, Security plus existing Overview, Schedule, Work Tools, Quantum, Infinity/Galaxy, SHIFTOS, Profile, Intelligence, Earnings, Evolution, Beyond. No JS page errors on the completed test. Menu scroll position remained 600 px before/after opening. Real WebAuthn registration/unlock passed with Chrome virtual platform authenticator.
+- Not deployed on the user's Railway service; actual S26+ hardware/passkey behavior and real Bulgarian payslip should still be checked after deployment. The existing production database was not available.
