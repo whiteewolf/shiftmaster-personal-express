@@ -276,9 +276,9 @@ async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const
 /* Legacy single-timer scheduler superseded by Quantum multi-interval scheduler. */setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
-app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'7.0.0-genesis.1'})}catch{res.status(503).json({ok:false})}});
+app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'7.0.0-intelligence.2'})}catch{res.status(503).json({ok:false})}});
 // Read-only project metadata for the public ILIEFF.ME portal (no personal data).
-app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'SHIFTOS',version:'7.0.0-genesis.1',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
+app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'SHIFTOS',version:'7.0.0-intelligence.2',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
 // Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
 app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
@@ -302,4 +302,5 @@ const guard53=require('./v53')({app,db,auth,requireAdmin,fail,isAdmin,audit}).gu
 featureGuard=(req,res)=>guard52(req,res)&&guard53(req,res);
 app.use((err,req,res,next)=>{console.error(err);if(res.headersSent)return next(err);res.status(err.status||500).json({error:'Грешка от сървъра.'})});
 require('./genesis').mount({db,app,auth,requireAdmin,isAdmin,fail,pending:pending7});
+require('./intelligence')({app,db,auth,adminId,nxMonthLocked,nxRestConflict,fail})
 app.listen(port,()=>console.log(`ShiftMaster: http://localhost:${port}`));

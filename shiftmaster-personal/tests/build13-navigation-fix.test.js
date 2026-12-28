@@ -11,7 +11,7 @@ test('BEYOND navigation button has an action handler that calls its view',()=>{
  assert.match(client,/const fn=actions\[b\.dataset\.action\]/);
 });
 test('new JS version is loaded and PWA cache is updated',()=>{
- assert.match(html,/v6-client\.js\?v=701/);
- assert.match(sw,/v6-client\.js\?v=701/);
- assert.match(sw,/shiftos-genesis-701/);
+ assert.match(html,/v6-client\.js\?v=702/);
+ assert.match(sw,/v6-client\.js\?v=702/);
+ assert.match(sw,/shiftos-intelligence-702/);
 });

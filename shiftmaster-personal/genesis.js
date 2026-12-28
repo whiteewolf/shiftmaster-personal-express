@@ -32,7 +32,7 @@ exports.mount=({db,app,auth,requireAdmin,isAdmin,fail,pending})=>{
  })()
  const layout=db.prepare('SELECT data FROM genesis_layout WHERE user_id=?')
  const upsert=db.prepare('INSERT OR REPLACE INTO genesis_layout VALUES(?,?)')
- const profile=db.prepare('SELECT username,first_name,last_name,avatar,position FROM users WHERE id=?')
+ const profile=db.prepare('SELECT id,username,first_name,last_name,avatar,position FROM users WHERE id=?')
  app.get('/api/g7/migration',auth,requireAdmin,(q,r)=>{
  const {stamp,report}=db.prepare('SELECT * FROM genesis_migrations WHERE version=7').get()
  r.set('Cache-Control','private,no-store').json({stamp,...JSON.parse(report)})})
@@ -47,6 +47,6 @@ exports.mount=({db,app,auth,requireAdmin,isAdmin,fail,pending})=>{
  app.get('/api/g7/context',auth,(q,r)=>{
  const m=q.query.month,u=q.userId
  if(typeof m!=='string'||!/^20\d\d-(0[1-9]|1[0-2])$/.test(m))return fail(r,400,'Невалиден период')
- r.set('Cache-Control','private,no-store').json({me:{...profile.get(u),is_admin:isAdmin(u)},layout:JSON.parse(layout.get(u)?.data||'null'),confirmed:confirmed.all(u,m).map(x=>x.shift_id),days:days.all(u,m),week:week.all(u,u),upcoming:upcoming.all(u),rates:db.prepare('SELECT hourly_rate,night_credit,holiday_mode,holiday_value,reminder_minutes FROM settings WHERE user_id=?').get(u),salaries:db.prepare('SELECT month,cents FROM personal_salary WHERE user_id=? ORDER BY month DESC').all(u)})
+ r.set('Cache-Control','private,no-store').json({me:{...profile.get(u),is_owner:u===Number(process.env.ADMIN_USER_ID),is_admin:isAdmin(u)},layout:JSON.parse(layout.get(u)?.data||'null'),confirmed:confirmed.all(u,m).map(x=>x.shift_id),days:days.all(u,m),week:week.all(u,u),upcoming:upcoming.all(u),rates:db.prepare('SELECT hourly_rate,night_credit,holiday_mode,holiday_value,reminder_minutes FROM settings WHERE user_id=?').get(u),salaries:db.prepare('SELECT month,cents FROM personal_salary WHERE user_id=? ORDER BY month DESC').all(u)})
  })
 }

@@ -7,6 +7,7 @@ module.exports=({app,db,auth,requireAdmin,isAdmin,fail,modules,shiftAccounting})
  339:'OLED Black',341:'Поверителен екран',342:'Потвърди сега',343:'Издърпай за обновяване',345:'Асистент',348:'Дублирани смени',349:'Пропуснати смени',350:'Приключване на месец',351:'Лични наблюдения',352:'Умни бележки',354:'График от снимка',
  355:'Admin God Mode',356:'Индивидуален достъп',357:'График на модулите',358:'Преглед на роли',359:'Структура на базата',360:'Отмяна',361:'Групи модули',362:'Възстановяване',363:'Грешки',364:'Зависимости',
  365:'Dynamic Island',366:'Ambient',367:'Ден за заплата',368:'Профилна карта',372:'Годишен обзор',373:'Карти на постиженията',374:'Лична вселена',375:'SHIFTOS Finance'}
+ Object.assign(add,{"401": "Симона · отчет и команди", "402": "Eclipse · орбита", "403": "Календар Pro", "404": "Нощен дневник", "405": "С една ръка", "406": "Колеги и чат", "407": "Нива и цели", "408": "Собственик", "409": "Защита и сесии", "410": "Диагностика"})
  Object.assign(modules,add)
  db.exec(`CREATE TABLE IF NOT EXISTS abs20(uid INTEGER,k TEXT,v TEXT,PRIMARY KEY(uid,k));
  CREATE TABLE IF NOT EXISTS history20(id INTEGER PRIMARY KEY,stamp INTEGER,label TEXT,data TEXT);
@@ -32,6 +33,7 @@ module.exports=({app,db,auth,requireAdmin,isAdmin,fail,modules,shiftAccounting})
   return [...off]
  }
  const allowed=(u,k)=>!policy(u).includes(String(k))
+ app.locals.allowIQ=allowed
  const snapshot=()=>({switches:db.prepare('SELECT * FROM p19_switch ORDER BY k').all(),rules:read(0,'rules',{}),groups:read(0,'groups',{})})
  const backup=label=>{db.prepare('INSERT INTO history20(stamp,label,data) VALUES(?,?,?)').run(Date.now(),label,JSON.stringify(snapshot()));db.exec('DELETE FROM history20 WHERE id NOT IN (SELECT id FROM history20 ORDER BY id DESC LIMIT 50)')}
  const set=(k,e)=>db.prepare('INSERT OR REPLACE INTO p19_switch VALUES(?,?)').run(k,+e)

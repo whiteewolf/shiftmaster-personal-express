@@ -129,3 +129,34 @@ iframe{width:100%;height:calc(100dvh - 220px);min-height:440px;border:0;margin-t
 #v6Content .p19 .pbar:has([data-absolute=page]) h2{flex-basis:100%}
 @media(max-width:600px){.confirmHome{font-size:11px;right:55px;bottom:14px;padding:4px 8px;gap:4px;min-height:35px}.confirmHome svg{width:14px}.heroInfo h2{font-size:25px}.heroInfo p{max-width:75%}}
 @media(max-width:360px){.confirmHome{right:11px}.hero:has(.confirmHome) .round{display:none}}
+.hero button.iqplanet{position:absolute;z-index:2;right:5%;top:18%;width:32%;height:64%;padding:0;border:0;border-radius:50%;background:transparent}
+.iqplanet:hover,.iqplanet:focus-visible{box-shadow:0 0 42px #70e7ff21}
+.iq .panel{min-width:0;overflow-wrap:anywhere}
+.iq .chips{flex-wrap:wrap;overflow:visible;margin-block:14px}
+.iq :is(input,textarea,select),#msgIQ{margin:6px 0;width:100%;max-width:100%;min-width:0;background:var(--bg);color:inherit;border:1px solid var(--border);border-radius:15px;padding:13px;font:inherit}
+.iq button[data-g=iq],#sheet button[data-g=iq]{min-height:44px;padding:10px 14px;border:1px solid var(--border);border-radius:16px}
+.iq button.sel,.iq button.day{background:var(--soft);color:var(--a);border-color:var(--a)}
+.iq progress{width:100%;accent-color:var(--a)}
+.iq .iqgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;touch-action:pan-y}
+.iq .iqgrid button[data-g]{padding:6px 0;border-radius:12px;background-color:#ffffff08;font-variant-numeric:tabular-nums}
+.iqgrid button small{display:block;font-size:10px;margin-top:3px;color:inherit}
+.iqgrid button.night{color:#c6abff;border-color:#967cfb;background:#967cfb25}
+.iqgrid button:disabled{opacity:.42}
+.iqgrid button.day{border-color:var(--a)}
+.iq hr{border:0;border-top:1px solid var(--border);margin:24px 0}
+.iqthread{max-height:42dvh;overflow:auto;overflow-wrap:anywhere}
+.iqthread b{color:var(--a)}
+button.iqdock{position:fixed;bottom:calc(100px + env(safe-area-inset-bottom));right:16px;border-radius:50%;padding:14px;background:var(--a);color:var(--bg);z-index:9;box-shadow:var(--shadow)}
+.iqdock.left{right:auto;left:16px}
+.iqbig :is(.chips,.panel) button{min-height:50px}
+.iq [hidden]{display:none}
+@media(max-width:600px){.hero button.iqplanet{width:28%;right:1%}.title:has(+.iq){flex-wrap:wrap;gap:12px}.iq .panel{padding:16px}.iq .pair{gap:10px}.iq .pair b{max-width:52%}.iq .split{display:grid;grid-template-columns:minmax(0,1fr)}}
+.iq .iqgrid.draw{touch-action:none;user-select:none;-webkit-user-select:none}.iq .iqgrid.draw button{touch-action:none}
+.iq .chips button.primary,#sheet button.primary{background:var(--a);color:#05221d}.iq .iqgrid button[data-g]{display:flex;flex-direction:column;align-items:center;gap:0;justify-content:center}.iq .iqgrid button[data-g].night{background:#967cfb25}.iq .iqgrid button[data-g].day{background:var(--soft)}
+/* The sheet stays narrow even on desktop. */
+#sheet .library{grid-template-columns:minmax(0,1fr);gap:7px;margin:12px 0}
+#sheet .library .tile{min-width:0;min-height:50px;padding:8px 12px;gap:12px;border-radius:15px;text-align:left;align-items:center}
+#sheet .library .tile em{width:34px;height:34px;border-radius:11px}
+#sheet .library .tile span{min-width:0;line-height:1.32;white-space:normal;word-break:normal;overflow-wrap:break-word;text-align:left}
+#sheet .library .tile>svg{flex:none}
+#sheet .library+.library{border-top:1px solid var(--border);padding-top:12px}
