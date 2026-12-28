@@ -8,7 +8,7 @@ module.exports=({app,db,auth,requireAdmin,fail,isAdmin})=>{
  const keys=Object.keys(defs); const insert=db.prepare("INSERT OR IGNORE INTO v52_features(key,state) VALUES(?,'on')");keys.forEach(k=>insert.run(k));
  const status=k=>db.prepare('SELECT state FROM v52_features WHERE key=?').get(k)?.state||'on';
  const get=()=>Object.fromEntries(db.prepare('SELECT key,state FROM v52_features').all().map(x=>[x.key,x.state]));
- const category=p=>p.startsWith('/api/v51/rotation')||p.startsWith('/api/v51/clone')?'planner':p.startsWith('/api/finance')?'finance':p.startsWith('/api/absences')||p.startsWith('/api/v425')?'absence':p.startsWith('/api/shifts/confirm')||p.startsWith('/api/shifts/bulk')?'bulk':p.startsWith('/api/shifts')?'calendar':p.startsWith('/api/settings')?'personal':null;
+ const category=p=>p==='/api/ultra'?'calendar':p.startsWith('/api/v51/rotation')||p.startsWith('/api/v51/clone')?'planner':p.startsWith('/api/finance')?'finance':p.startsWith('/api/absences')||p.startsWith('/api/v425')?'absence':p.startsWith('/api/shifts/confirm')||p.startsWith('/api/shifts/bulk')?'bulk':p.startsWith('/api/shifts')?'calendar':p.startsWith('/api/settings')?'personal':null;
  const guard=(req,res)=>{if(isAdmin(req.userId)||!['POST','PUT','PATCH','DELETE'].includes(req.method))return true;const k=category(req.path);if(k&&status(k)!=='on'){fail(res,403,'Тази функция е временно недостъпна.');return false}
  if(['calendar','bulk','absence'].includes(k)){
  const dates=Array.isArray(req.body?.dates)?req.body.dates:req.body?.starts_at?[String(req.body.starts_at).slice(0,10)]:[];

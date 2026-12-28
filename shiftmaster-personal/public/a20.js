@@ -51,7 +51,7 @@ function render(){
  const tabs=Object.keys(groups).filter(g=>(g!=='admin'||me.is_admin)&&groups[g].slice(1).some(on))
  if(!tabs.includes(page))page=tabs[0]
  if(!page){el.textContent='Изключено';return}
- el.innerHTML='<div class="pbar"><small>SHIFTOS / 20</small><h2>ABSOLUTE</h2>'+tabs.map(g=>btn('page',groups[g][0],g)).join('')+field('month','Период',month,'month')+'</div><div role="status" id="a20msg"></div>'+({money,night:nightView,plan,look,story,admin:adminView}[page])()
+ el.innerHTML='<div class="pbar"><small>SHIFTOS / 7</small><h2>'+groups[page][0]+'</h2>'+tabs.map(g=>btn('page',groups[g][0],g)).join('')+field('month','Период',month,'month')+'</div><div role="status" id="a20msg"></div>'+({money,night:nightView,plan,look,story,admin:adminView}[page])()
  clock();calculate();rights()
  if(focus){$('m'+focus)?.scrollIntoView({block:'start'});focus=null}
 }

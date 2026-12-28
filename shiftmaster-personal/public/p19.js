@@ -31,11 +31,22 @@ async function open(t){
  items={};await Promise.all(({pay19:[242,243,254],tools19:[254,283,302],find19:[243,254,283,302],desk19:[],twin19:[254]}[t]).map(fetchItems))
  }
  if(token!==revision||here!==root||!here.isConnected)return
- root.innerHTML='<div class="pbar"><small>SHIFTOS / 20</small><h2>'+menu[t]+'</h2>'+Object.keys(menu).filter(enabled).map(k=>button('nav',menu[k],k)).join('')+'</div><div id="pmsg" role="status"></div><div id="pbody"></div>'
+ root.innerHTML='<div class="pbar"><small>SHIFTOS / 7</small><h2>'+menu[t]+'</h2>'+Object.keys(menu).filter(enabled).map(k=>button('nav',menu[k],k)).join('')+'</div><div id="pmsg" role="status"></div><div id="pbody"></div>'
  if(['pay19','twin19','tools19'].includes(t))root.querySelector('.pbar').insertAdjacentHTML('beforeend',field('month','Месец',month,'month'))
  $('pbody').innerHTML=({pay19:pay,twin19:twin,desk19:desktop,tools19:tools,find19:find,manage19:manage}[t])()
  if(t==='pay19'){
  if(window.genesisMonth){
+ root.classList.add('studio73')
+ const toolbar=document.createElement('div')
+ toolbar.className='chips strip7'
+ for(const [id,label] of [['netFields','Нетна сума'],['p_salary','Разчет'],['paper','Преглед'],['oldpaper','Архив']]){
+ const el=$(id);if(!el)continue
+ const btn=document.createElement('button');btn.type='button';btn.textContent=label
+ btn.onclick=()=>{const parent=el.closest('details');if(parent)parent.open=true;el.scrollIntoView({block:'center'})}
+ toolbar.append(btn)
+ }
+ root.querySelector('.pbar').after(toolbar)
+
  const cards=Array.from($('pbody').children)
  for(const card of cards){
  const title=card.querySelector('h3')
@@ -181,7 +192,7 @@ function find(){return box('Търси функция или личен запи
 function index(){
  search=[['App Lock · Заключи приложението · заключване PIN парола пръстов отпечатък',()=>{if(confirm('Заключване на сесията?'))$('navLock').click()}],['Потвърди смяна · потвърждение · confirm shift',()=>chooseShift()],['Масово потвърждаване на смени',()=>jump('worktools',$('confirmAllShifts'))]]
  for(const [k,,l] of tabs)if(allowed(k)&&(!['adminfull','manage19'].includes(k)||me.is_admin))if(!menu[k]||enabled(k))search.push([l+' · '+k,()=>nav(k)])
- for(const [k,l] of Object.entries(flags.modules))if(+k&&on(k)&&enabled(Object.keys(group).find(t=>group[t].includes(+k))))search.push([l+' · '+k,()=>+k>=316?A20.jump(+k):nav(Object.keys(group).find(t=>group[t].includes(+k)))])
+ for(const [k,l] of Object.entries(flags.modules))if(+k&&+k<401&&on(k)&&enabled(Object.keys(group).find(t=>group[t].includes(+k))))search.push([l+' · '+k,()=>+k>=316?A20.jump(+k):nav(Object.keys(group).find(t=>group[t].includes(+k)))])
  for(const [id,k] of Object.entries({app:'worktools',profilePage:'profile',adminPage:'adminfull',financePage:'financetools',insightsPage:'intelligence',livePage:'live'})){
  if(!allowed(k)||id==='adminPage'&&!me.is_admin)continue
  for(const el of $(id).querySelectorAll('h2,h3,h4,summary,button[id],label[for]')){const name=el.textContent.trim();if(name&&name.length<115)search.push([name+' · '+k,()=>jump(k,el)])}}
