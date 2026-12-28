@@ -17,7 +17,7 @@
  const v=id=>$(id)?.value??'',n=id=>Number(v(id)),nullable=id=>v(id)===''?null:n(id);
  function notice(t,bad=false){const e=$('o18Notice');if(e){e.textContent=t;e.classList.toggle('bad',bad)}}
  async function refresh(scroll=true){const id=++seq,y=window.scrollY,el=host;const result=await req('/home?month='+encodeURIComponent(month));if(id!==seq||!el?.isConnected||el!==host)return;data=result;render();if(scroll)requestAnimationFrame(()=>{if(host===el&&el.isConnected)window.scrollTo(0,y)})}
- async function open(id='mission',target){const next=target||$('v6Content');if(next===host&&host.querySelector('.o18')){await refresh();return}section=id;host=next;host.innerHTML='<div class="o18-loading">Синхронизиране на OMEGA INFINITY…</div>';await refresh(false)}
+ async function open(id='mission',target){const next=target||$('v6Content');if(next===host&&host.querySelector('.o18')){await refresh();return}if(window.genesisMonth)month=window.genesisMonth;section=id;host=next;host.innerHTML='<div class="o18-loading">Синхронизиране на OMEGA INFINITY…</div>';await refresh(false)}
  function render(){if(window.P19&&!window.P19.allowed('mission18',section)){const alt=window.P19catalog.find(([k,l,s,x])=>k==='mission18'&&x!=='owner'&&window.P19.allowed(k,x));if(!alt){document.getElementById('v6Content').textContent='Разделите са спрени от администратора.';return}section=alt[3]}
   const d=data,p=d.pay,t=d.time,c=d.current;
   host.innerHTML='<div class="o18"><header class="o18-hero"><div><p>SHIFTOS 6.0 · BUILD 18</p><h2>OMEGA <em>INFINITY</em></h2><p>'+esc(sections.find(z=>z[0]===section)?.[1]||'Mission Control')+'</p></div><div class="o18-orbit" aria-hidden="true">Ω</div></header><nav class="o18-tabs" aria-label="OMEGA модули">'+sections.map(([key,label])=>btn(label,'tab','data-id="'+key+'" aria-current="'+(section===key?'page':'false')+'"')).join('')+'</nav><div class="o18-toolbar">'+lab('Отчетен месец',input('o18Month','month',month)) + btn('Този месец','today')+btn('Обнови','refresh')+'</div><p id="o18Notice" role="status" aria-live="polite"></p><div id="o18View"></div></div>';
@@ -147,7 +147,7 @@
    case 'goSchedule':window.SHIFTOS?.navigate?.('schedule');return false;
    case 'adjustEnd':{const d=new Date(v('o18End'));if(!Number.isFinite(+d))throw Error('Избери валиден край.');d.setMinutes(d.getMinutes()+Number(b.dataset.min));$('o18End').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');return false}
    case 'done':await req('/records/'+b.dataset.id,{done:b.dataset.done==='true'},'PATCH');break;
-   case 'deleteRecord':if(!confirm('Да изтрия записа?'))return false;await req('/records/'+b.dataset.id,{},'DELETE');break;
+   case 'deleteRecord':if(!await (window.confirm74||confirm)('Да изтрия записа?'))return false;await req('/records/'+b.dataset.id,{},'DELETE');break;
    case 'checkpoints':if(!data.current)return false;for(const x of [25,50,75,100]){const title=x+'% от смяната · '+new Date(Date.parse(data.current.starts_at)+(Date.parse(data.current.ends_at)-Date.parse(data.current.starts_at))*x/100).toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'});if(!data.records.some(r=>r.shift_id===data.current.id&&r.title===title))await req('/records',{shiftId:data.current.id,kind:'checkpoint',title,value:x})}break;
    case 'prepNext':if(!data.next)return false;for(const title of ['Преглед на графика','Подготви работните принадлежности','Провери предстоящите задачи'])if(!data.records.some(r=>r.shift_id===data.next.id&&r.title===title))await req('/records',{shiftId:data.next.id,kind:'prep',title});break;
    case 'removeEntry':{const k=b.dataset.id,ix=Number(b.dataset.index);await req('/prefs',{month,[k]:data.config[k].filter((_,i)=>i!==ix)},'PUT');break}
@@ -160,8 +160,8 @@
    case 'addAction':if(ruleActions.length<5){ruleActions.push({kind:'task',title:''});renderActions()}return false;
    case 'removeAction':if(ruleActions.length>1){ruleActions.splice(Number(b.dataset.index),1);renderActions()}return false;
    case 'toggleRule':await req('/rules/'+b.dataset.id,{enabled:b.dataset.enabled==='true'},'PATCH');break;
-   case 'deleteRule':if(!confirm('Да изтрия правилото и историята му?'))return false;await req('/rules/'+b.dataset.id,{},'DELETE');break;
-   case 'removeCredential':if(!confirm('Да премахна този ключ?'))return false;await req('/biometric/'+encodeURIComponent(b.dataset.id),{},'DELETE');break;
+   case 'deleteRule':if(!await (window.confirm74||confirm)('Да изтрия правилото и историята му?'))return false;await req('/rules/'+b.dataset.id,{},'DELETE');break;
+   case 'removeCredential':if(!await (window.confirm74||confirm)('Да премахна този ключ?'))return false;await req('/biometric/'+encodeURIComponent(b.dataset.id),{},'DELETE');break;
    case 'lock':await req('/v4/lock',{},'POST','/api');location.reload();return false;
    default:return false;
   }return true

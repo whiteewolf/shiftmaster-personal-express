@@ -7,11 +7,18 @@ const paths={
  time:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 6v6l4 2',pay19:'M5 3h14v18l-3-2-4 2-4-2-3 2zM9 8h6m-6 4h6',admin:'M12 2 3 6v5q1 7 9 11 8-4 9-11V6zM8 12l3 3 5-6',check:'m4 12 5 5L20 6',exit:'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',spark:'M10 3Q9 11 2 12q7 1 8 9 2-8 9-9-7-1-9-9ZM19 2v6m-3-3h6',graph:'M4 20v-6m6 6V7m6 13V4m5 16v-9',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',edit:'m4 16 13-13 4 4-13 13-5 1ZM14 6l4 4',other:'M3 12h18M12 3v18',team:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 20q1-6 7-6t7 6M17 5q6 4 0 7m1 3q4 1 4 5',tune:'M3 7h5m5 0h8M3 17h10m5 0h3M8 5h5v4H8zM13 15h5v4h-5z'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+(paths[k]||paths.spark)+'"/></svg>'
 const nav={home:'Начало',schedule:'График',earnings:'Заплати',apps:'Приложения',profile:'Профил'}
+const catalog74={
+"201":"Автоматизации","202":"Кога да стана","203":"Следващите 72 часа","204":"Рутини","205":"Радар на графика","206":"Заключен екран","207":"Dynamic Island","208":"Стартова анимация","209":"Настолен часовник","210":"Сцени","211":"Начало и край на работа","212":"Бързи бележки","213":"Лична хронология","214":"Преди работа","215":"Броячи","216":"Labs","217":"Подредба на таблото","218":"Личен архив","219":"Wrapped Live","220":"GOD MODE","221":"Sentinel",
+"226":"Баланс на времето","227":"Точност на смените","230":"Кога съм свободен","233":"Карта на обекта","238":"Температура по часове","240":"Отчет след смяна","242":"Spotlight","243":"Последни приложения","248":"Моите файлове","250":"Устройства","252":"Работен профил","257":"Годишен постер","258":"Сравни периоди","259":"Следващ рекорд","261":"Личен API","272":"Black Box","273":"Преди път","276":"Chronos",
+"280":"Eclipse · Визуализации","281":"Симона 2.0","282":"Нощен режим","283":"Собственически център","284":"Universe","285":"Лабораторен преглед"
+}
+const routes74=Object.fromEntries(Object.entries(catalog74).map(([k,t])=>['au'+k,t]))
 const iqKeys=["sim7", "orbit7", "paint7", "watch7", "hand7", "team7", "rank7", "owner7", "safe7", "diag7"]
-const names={...{"sim7": "Симона · отчет и команди", "orbit7": "Eclipse · орбита", "paint7": "Календар Pro", "watch7": "Нощен дневник", "hand7": "С една ръка", "team7": "Колеги и чат", "rank7": "Нива и цели", "owner7": "Собственик", "safe7": "Защита и сесии", "diag7": "Диагностика"},...nav,users7:'Потребители',identity7:'Лични настройки',notifications:'Известия',pay19:'Фишове',admin:'Администрация',manage19:'Контрол на модулите',adminfull:'Системни настройки',twin19:'Digital Twin',desk19:'Работен плот',tools19:'Личен център',absolute20:'Absolute',worktools:'Работни инструменти',financetools:'Финансови инструменти',intelligence:'Статистика и отличия',mission18:'Операции',infinity:'Общност',quantum:'Личен календар и екип',shiftos:'Идентичност',evolution:'Планиране',beyond:'Анализи',focus:'Фокус',myspace:'Моето пространство',live:'На смяна',recovery:'Възстановяване',year:'Годишен отчет',studio:'Студио за уиджети',customize:'Теми на инструментите',chronicle:'Версии',migration:'Миграция',preferences:'Външен вид',account:'Данни за профила',advanced:'Разширен график',night7:'Нощен център',assist7:'Асистент',story7:'Моята година',phone7:'Режими',rights7:'Права и групи',finance7:'SHIFTOS Finance',more:'Лаборатория',find19:'Търсене'}
+const extensions74={quantum74:'quantum',infinity74:'infinity',mission74:'mission18'}
+const names={quantum74:'Quantum · Знания и предаване',infinity74:'Infinity · Споделяне и екип',mission74:'Mission Control · Операции',aurora:"Aurora",...routes74,...{"sim7": "Симона · отчет и команди", "orbit7": "Eclipse · орбита", "paint7": "Календар Pro", "watch7": "Нощен дневник", "hand7": "С една ръка", "team7": "Колеги и чат", "rank7": "Нива и цели", "owner7": "Собственик", "safe7": "Защита и сесии", "diag7": "Диагностика"},...nav,users7:'Потребители',identity7:'Лични настройки',notifications:'Известия',pay19:'Фишове',admin:'Администрация',manage19:'Контрол на модулите',adminfull:'Системни настройки',twin19:'Digital Twin',desk19:'Работен плот',tools19:'Личен център',absolute20:'Absolute',worktools:'Работни инструменти',financetools:'Финансови инструменти',intelligence:'Статистика и отличия',mission18:'Операции',infinity:'Общност',quantum:'Личен календар и екип',shiftos:'Идентичност',evolution:'Планиране',beyond:'Анализи',focus:'Фокус',myspace:'Моето пространство',live:'На смяна',recovery:'Възстановяване',year:'Годишен отчет',studio:'Студио за уиджети',customize:'Теми на инструментите',chronicle:'Версии',migration:'Миграция',preferences:'Външен вид',account:'Данни за профила',advanced:'Разширен график',night7:'Нощен център',assist7:'Асистент',story7:'Моята година',phone7:'Режими',rights7:'Права и групи',finance7:'SHIFTOS Finance',more:'Лаборатория',find19:'Търсене'}
 const jumps={night7:325,assist7:345,story7:372,phone7:339,rights7:355,finance7:375}
-const groups={Intelligence:iqKeys,'Работа':['night7','assist7','worktools','advanced','live','focus','mission18'],'Финанси':['pay19','twin19','financetools','year','finance7'],'Лични':['notifications','tools19','story7','phone7','recovery','myspace','desk19'],'Екип и анализи':['infinity','quantum','intelligence','absolute20'],'Още инструменти':['beyond','evolution','shiftos','studio','customize','chronicle','more']}
-const icons={notifications:'bell',adminfull:'admin',manage19:'tune',rights7:'admin',night7:'night',identity7:'profile',phone7:'tune',preferences:'tune',finance7:'earnings',infinity:'team',quantum:'team',year:'graph',intelligence:'graph',advanced:'schedule',live:'time',financetools:'earnings'}
+const groups={Aurora:['aurora','au211','au281','au282','au242','au243'],Intelligence:iqKeys,'Работа':['night7','assist7','worktools','advanced','live','focus','mission18'],'Финанси':['pay19','twin19','financetools','year','finance7'],'Лични':['notifications','tools19','story7','phone7','recovery','myspace','desk19'],'Екип и анализи':['quantum74','infinity74','mission74','infinity','quantum','intelligence','absolute20'],'Още инструменти':['beyond','evolution','shiftos','studio','customize','chronicle','more']}
+const icons={aurora:'spark',au211:'time',au282:'night',au242:'search',au243:'apps',au233:'apps',au238:'day',au201:'tune',au206:'lock',au209:'time',au252:'profile',au258:'graph',au216:'admin',au283:'admin',au250:'lock',au217:'edit',au240:'check',notifications:'bell',adminfull:'admin',manage19:'tune',rights7:'admin',night7:'night',identity7:'profile',phone7:'tune',preferences:'tune',finance7:'earnings',infinity:'team',quantum:'team',year:'graph',intelligence:'graph',advanced:'schedule',live:'time',financetools:'earnings'}
 const types={night:'Нощна',day:'Дневна',other:'Редовна',rest:'Почивка',vacation:'Отпуск',sick:'Болничен'}
 const fmt=(x,options)=>new Intl.DateTimeFormat('bg-BG',{...options,timeZone:'Europe/Sofia'}).format(new Date(x)),iso=x=>new Date(x).toLocaleDateString('sv-SE',{timeZone:'Europe/Sofia'}),today=()=>iso(Date.now()),pad=x=>String(x).padStart(2,'0'),cap=s=>s[0].toUpperCase()+s.slice(1),dateTitle=x=>cap(fmt(x+'T12:00',{weekday:'long',day:'numeric',month:'long'})),money=x=>Number(x).toLocaleString('bg-BG',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'
 const plus=(day,n)=>iso(Date.parse(day+'T12:00Z')+n*86400000),monthTitle=m=>cap(fmt(m+'-01T12:00',{month:'long',year:'numeric'})).replace(' г.','')
@@ -20,6 +27,9 @@ const logo='<div class="brand"><img src="/orbit.svg" alt="">SHIFT<span>OS</span>
 let requestId=0,ctx,d,F,me,layout,notices=[],m=today().slice(0,7),route='home',serial=0,hero,gate,ready=false,timeout,restore={},lastBase='home',authMode='login',showAll=false,selectedCat='',first=true
 const on=k=>!F.off.includes(String(k))
 function allowed(k){
+ if(Object.hasOwn(extensions74,k))return allowed(extensions74[k])
+ if(k==='aurora')return true
+ if(Object.hasOwn(routes74,k))return AU.can(+k.slice(2))
  if(iqKeys.includes(k))return on(401+iqKeys.indexOf(k))&&(k!=='owner7'||me.is_owner)&&(k!=='paint7'||allowed('schedule'))&&(!['rank7','team7'].includes(k)||allowed('infinity'))
  if(['users7','rights7','admin','adminfull','manage19','migration'].includes(k)&&!me.is_admin)return false
  if(jumps[k])return on(jumps[k])
@@ -40,16 +50,16 @@ function formField(k,title,value='',type='text',extra=''){return '<label>'+title
 const choice=(k,title,options,value)=>'<label>'+title+'<select name="'+k+'">'+Object.entries(options).map(([v,t])=>'<option value="'+v+'" '+(String(value)===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'
 function auth(mode='login'){
  authMode=mode;const reg=mode==='register',lock=mode==='unlock',maint=mode==='maintenance'
- root.innerHTML='<section class="welcome"><div class="sky"><canvas id="eclipse"></canvas>'+logo+'<div class="tag"><small>SHIFTOS 7.0 / SINGULARITY</small><h1>Твоето време.<br>Твоят ритъм.</h1></div></div><div class="entry"><form id="auth7"><small>SHIFTOS ID</small><h2>'+(maint?'Поддръжка':lock?'Отключване':reg?'Нов профил':'Добре дошъл')+'</h2>'+(maint?'<p>'+escape(gate.message)+'</p>'+button('reload','Провери отново','','primary')+button('auth','Вход за администратор','login'):((lock?'':formField('username','Потребителско име','','text','required maxlength="32" autocomplete="username"'))+formField('password','Парола','','password','required autocomplete="'+(reg?'new-password':'current-password')+'"')+(reg?choice('position','Длъжност',{forecourt:'Външен служител',cashier:'Касиер'},'forecourt'):'')+'<button class="primary">'+(lock?'Отключи':reg?'Регистрация':'Вход')+icon('next')+'</button>'+(lock?button('logout','Изход'):button('auth',reg?'Имам профил':'Създай профил',reg?'login':'register','link'))))+'<p id="error7" role="alert"></p></form></div></section>'
+ root.innerHTML='<section class="welcome"><div class="sky"><canvas id="eclipse"></canvas>'+logo+'<div class="tag"><small>SHIFTOS 7.0 / AURORA</small><h1>Твоето време.<br>Твоят ритъм.</h1></div></div><div class="entry"><form id="auth7"><small>SHIFTOS ID</small><h2>'+(maint?'Поддръжка':lock?'Отключване':reg?'Нов профил':'Добре дошъл')+'</h2>'+(maint?'<p>'+escape(gate.message)+'</p>'+button('reload','Провери отново','','primary')+button('auth','Вход за администратор','login'):((lock?'':formField('username','Потребителско име','','text','required maxlength="32" autocomplete="username"'))+(lock?'<b id="lock74"></b>'+formField('pin','PIN · ако е настроен','','password','inputmode="numeric" maxlength="10"'):'')+formField('password',lock?'Или парола':'Парола','','password',(lock?'':'required ')+'autocomplete="'+(reg?'new-password':'current-password')+'"')+(reg?choice('position','Длъжност',{forecourt:'Външен служител',cashier:'Касиер'},'forecourt'):'')+'<button class="primary">'+(lock?'Отключи':reg?'Регистрация':'Вход')+icon('next')+'</button>'+(lock?button('logout','Изход'):button('auth',reg?'Имам профил':'Създай профил',reg?'login':'register','link'))))+'<p id="error7" role="alert"></p></form></div></section>'
  orbit($('eclipse'))
 }
 async function load(period=m){
  const request=++requestId
  const [a,b,f,q]=await Promise.all([api('g7/context?month='+period),api('omega18/home?month='+period),api('p19/flags'),api('v6/interface12/notifications').catch(()=>({items:[]}))])
  if(period!==m||request!==requestId)return false
- ctx=a;me=a.me;d=b;F=f;notices=q.items.filter(x=>x.state!=='archived')
+ ctx=a;me=a.me;d=b;F=f;await AU.context();if(period!==m||request!==requestId)return false;notices=q.items.filter(x=>x.state!=='archived')
  layout=a.layout||{hidden:[],accent:'mint',oled:false,reduce:false,shortcuts:['pay19','night7','assist7','tools19']}
- theme();P19.sync?.(F,me);return true
+ theme();AU.automate();P19.sync?.(F,me);return true
 }
 function theme(){
  const html=document.documentElement;html.dataset.accent=layout.accent;html.classList.toggle('oled',layout.oled);html.classList.toggle('still',layout.reduce)
@@ -59,7 +69,7 @@ function avatar(){
 }
 function header(){
  const base=nav[route]?route:lastBase
- return '<header class="top">'+go('home',logo,'logoBtn')+'<nav class="tabs">'+Object.entries(nav).filter(([k])=>allowed(k)).map(([k,t])=>go(k,icon(k)+'<span>'+t+'</span>',base===k?'active':'')).join('')+'</nav><div class="row">'+(on(296)?ico('search','search','Търсене'):'')+(allowed('notifications')?button('go',icon('bell')+(notices.some(x=>x.state==='new')?'<i></i>':''),'notifications','icon','Известия'):'')+go(allowed('profile')?'profile':me.is_admin?'admin':'account',avatar(),'avatarBtn')+'</div></header>'
+ return '<header class="top">'+go('home',logo,'logoBtn')+'<nav class="tabs">'+Object.entries(nav).filter(([k])=>allowed(k)).map(([k,t])=>go(k,icon(k)+'<span>'+t+'</span>',base===k?'active':'')).join('')+'</nav><div class="row">'+(AU.can(212)?ico('au','edit','Бърза бележка','quick'):'')+(on(296)?ico('search','search','Търсене'):'')+(allowed('notifications')?button('go',icon('bell')+(notices.some(x=>x.state==='new')?'<i></i>':''),'notifications','icon','Известия'):'')+go(allowed('profile')?'profile':me.is_admin?'admin':'account',avatar(),'avatarBtn')+'</div></header>'
 }
 const tile=(k,t=names[k],a='go')=>button(a,'<em>'+icon(icons[k]||k)+'</em><span>'+escape(t)+'</span>'+icon('next'),k,'tile')
 const h=(title,extra='')=>'<div class="between"><h2>'+title+'</h2>'+extra+'</div>'
@@ -84,7 +94,7 @@ function home(){
  const total=d.pay.actual??d.pay.expected
  return '<div class="intro"><div><p>'+escape(dateTitle(t))+'</p><h1>'+heading+'<span>.</span></h1></div>'+plusButton()+'</div>'+
  (gate.banner?'<aside>'+escape(gate.banner)+'</aside>':'')+
- quickIQ()+'<div class="dashboard"><section class="hero"><canvas id="eclipse" style="filter:hue-rotate('+tintIQ()+'deg)"></canvas>'+(on(402)?button('iq','','open','iqplanet','Команден център'):'')+'<div class="heroInfo"><small><i class="pulse"></i>'+(d.current?'В МОМЕНТА':s?'СЛЕДВАЩА СМЯНА':'ГРАФИК')+'</small><h2>'+(s?types[s.kind]+' смяна':'Свободно време')+'</h2><p>'+(s?(y===t?'Днес':y===plus(t,1)?'Утре':y===plus(t,-1)?'Вчера':fmt(y+'T12:00',{day:'numeric',month:'short'}))+' · '+s.starts_at.slice(11,16)+' – '+s.ends_at.slice(11,16):'Нямаш предстоящи смени.')+'</p>'+(s?'<div class="count"><span>'+(d.current?'До края':'До началото')+'</span><strong id="counter"></strong></div>':go('schedule','Към графика '+icon('arrow'),'ghost'))+'</div>'+(s?button('day',icon('arrow'),y,'round','Виж смяната')+(d.current&&on(342)&&!ctx.confirmed.includes(s.id)?button('confirm',icon('check')+' Потвърди',s.id,'confirmHome'):''):'')+'</section>'+
+ AU.controls()+quickIQ()+'<div class="dashboard"><section class="hero"><canvas id="eclipse" style="filter:hue-rotate('+tintIQ()+'deg)"></canvas>'+(on(402)?button('iq','','open','iqplanet','Команден център'):'')+'<div class="heroInfo"><small><i class="pulse"></i>'+(d.current?'В МОМЕНТА':s?'СЛЕДВАЩА СМЯНА':'ГРАФИК')+'</small><h2>'+(s?types[s.kind]+' смяна':'Свободно време')+'</h2><p>'+(s?(y===t?'Днес':y===plus(t,1)?'Утре':y===plus(t,-1)?'Вчера':fmt(y+'T12:00',{day:'numeric',month:'short'}))+' · '+s.starts_at.slice(11,16)+' – '+s.ends_at.slice(11,16):'Нямаш предстоящи смени.')+'</p>'+(s?'<div class="count"><span>'+(d.current?'До края':'До началото')+'</span><strong id="counter"></strong></div>':go('schedule','Към графика '+icon('arrow'),'ghost'))+'</div>'+(s?button('day',icon('arrow'),y,'round','Виж смяната')+(d.current&&on(342)&&!ctx.confirmed.includes(s.id)?button('confirm',icon('check')+' Потвърди',s.id,'confirmHome'):''):'')+'</section>'+
  (!(on(409)&&prefs().mask)&&!layout.hidden.includes('income')&&allowed('earnings')?'<section class="panel income">'+h('Доходи',go('earnings',icon('arrow'),'icon'))+'<p>'+monthTitle(m)+'</p><strong>'+money(total)+'</strong><span>'+(d.pay.actual!=null?'Получена заплата':'Прогноза по график')+'</span>'+chart()+'<div class="between"><b>'+d.shifts.length+' смени</b><b>'+d.pay.hours+' ч</b></div></section>':'')+
  (!layout.hidden.includes('week')&&allowed('schedule')?'<section class="panel weekly">'+h('Тази седмица',go('schedule','График '+icon('next'),'link'))+'<div class="week">'+weekdays.map((_,i)=>dayButton(plus(week,i),i,true)).join('')+'</div></section>':'')+
  (!layout.hidden.includes('quick')?section('Бърз достъп','<div class="quick">'+layout.shortcuts.filter(allowed).map(k=>tile(k)).join('')+button('go',icon('tune')+' Подреди','preferences','link')):'')+
@@ -153,6 +163,7 @@ function search(q){
  if(match('потвърди смяна confirm shift'))rows.unshift(tile('check','Потвърди смяна','choose'))
  if(q.trim())for(const [k,t] of Object.entries(F.modules)){
  if(!on(k)||!match(k+' '+t))continue
+ if(+k>=500)continue
  if(+k===411){if(on(411)&&allowed('schedule'))rows.push(tile('schedule','Календар Ultra'));continue}
  if(+k>=401&&+k<=410){if(allowed(iqKeys[k-401]))rows.push(tile(iqKeys[k-401]));continue}
  if(+k>=316)rows.push(button('jump',escape(k+' · '+t),k,'result'))
@@ -164,7 +175,7 @@ function search(q){
 }
 async function admin(){
  const data=await api('absolute20/admin')
- return title('Admin Center')+'<div class="split">'+section('Управление',links73(['owner7','diag7'])+[tile('users7'),tile('manage19','Модули · '+Object.keys(F.modules).length),tile('rights7','Права, групи и графици'),tile('adminfull','Системни инструменти'),tile('migration')].join(''))+section('Състояние',pair('Профили',data.users.length)+pair('Спрени модули',data.global.length)+pair('Групи',Object.keys(data.groups).length)+pair('Копия на настройки',data.history.length)+pair('HTTP грешки в дневника',data.errors.length))+'</div>'
+ return title('Admin Center')+'<div class="split">'+section('Управление',links73(['au216','au283','au220','au221','owner7','diag7'])+[tile('users7'),tile('manage19','Модули · '+Object.keys(F.modules).length),tile('rights7','Права, групи и графици'),tile('adminfull','Системни инструменти'),tile('migration')].join(''))+section('Състояние',pair('Профили',data.users.length)+pair('Спрени модули',data.global.length)+pair('Групи',Object.keys(data.groups).length)+pair('Копия на настройки',data.history.length)+pair('HTTP грешки в дневника',data.errors.length))+'</div>'
 }
 async function migration(){
  const x=await api('g7/migration')
@@ -173,11 +184,11 @@ async function migration(){
 function controls(){
  let category=selectedCat||'Всички'
  const q=$('modQ')?.value?.trim().toLowerCase()||''
- return Object.entries(F.modules).filter(([k,t])=>(k+' '+t).toLowerCase().includes(q)).filter(([k])=>category==='Всички'||category===(+k>=401?'Intelligence':+k>=355&&+k<=364?'Админ':+k>=316?'Absolute':+k?'Фишове и лични':'Основни')).map(([k,t])=>button('flag','<span>'+escape(t)+'<small>'+escape(k)+'</small></span><i class="switch '+(F.globalOff.includes(k)?'':'yes')+'"></i>',k,'flag')).join('')||'<p>Няма съвпадения.</p>'
+ return Object.entries(F.modules).filter(([k,t])=>(k+' '+t).toLowerCase().includes(q)).filter(([k])=>category==='Всички'||category===(+k>=500?'Aurora':+k>=401?'Intelligence':+k>=355&&+k<=364?'Админ':+k>=316?'Absolute':+k?'Фишове и лични':'Основни')).map(([k,t])=>button('flag','<span>'+escape(t)+'<small>'+escape(k)+'</small></span><i class="switch '+(F.globalOff.includes(k)?'':'yes')+'"></i>',k,'flag')).join('')||'<p>Няма съвпадения.</p>'
 }
 function manager(){
- if(!['Основни','Фишове и лични','Absolute','Intelligence','Админ'].includes(selectedCat))selectedCat=''
- return title('Модули')+'<div class="panel"><input type="search" class="query" placeholder="Име или номер" id="modQ"><div class="chips">'+['','Основни','Фишове и лични','Absolute','Intelligence','Админ'].map(k=>button('modcat',k||'Всички',k,selectedCat===k?'sel':'')).join('')+'</div><p>Глобален режим · личните ограничения и планираните промени се управляват отделно.</p><div id="controls">'+controls()+'</div></div>'
+ if(!['Основни','Фишове и лични','Absolute','Intelligence','Aurora','Админ'].includes(selectedCat))selectedCat=''
+ return title('Модули')+'<div class="panel"><input type="search" class="query" placeholder="Име или номер" id="modQ"><div class="chips">'+['','Основни','Фишове и лични','Absolute','Intelligence','Aurora','Админ'].map(k=>button('modcat',k||'Всички',k,selectedCat===k?'sel':'')).join('')+'</div><p>Глобален режим · личните ограничения и планираните промени се управляват отделно.</p><div id="controls">'+controls()+'</div></div>'
 }
 function oldNotices(){
  return title('Известия',button('read','Прочети всички','','link'))+section('Последни събития',notices.map(x=>'<article class="note '+(x.state==='new'?'new':'')+'"><b>'+escape(x.title)+'</b><p>'+escape(x.body)+'</p></article>').join('')||'<p>Няма нови известия.</p>')
@@ -205,7 +216,7 @@ function openDate73(y){
  editor(y,list[0])
 }
 function modalSearch(){
- panel('Търсене','<input class="query" id="query7" placeholder="Модул, смяна, действие…"><div id="results7">'+search('')+'</div>'+go('find19','Разширено търсене','link'));$('query7').focus()
+ panel('Търсене',(AU.can(242)?go('au242','Spotlight · файлове и бележки','link'):'')+'<input class="query" id="query7" placeholder="Модул, смяна, действие…"><div id="results7">'+search('')+'</div>'+go('find19','Разширено търсене','link'));$('query7').focus()
 }
 const iqBtn=(k,t,c='')=>button('iq',t,k,c),iqList=keys=>'<div class="library">'+keys.filter(k=>allowed(k)&&!layout.hidden.includes(k)).map(k=>tile(k)).join('')+'</div>'
 let strokeIQ=null
@@ -303,7 +314,7 @@ async function hub(k){
 }
 async function iqAction(k,b){
  const p=prefs(),v=k.split('-').slice(1).join('-'),value=id=>$(id).value.trim()
- if(k==='open')return panel('Eclipse · 02',iqList(iqKeys)+iqList(['schedule','notifications','preferences']))
+ if(k==='open')return panel('Eclipse · 04',iqList(['aurora','au211','au281','au233','au282','au284'])+iqList(iqKeys)+iqList(['schedule','notifications','preferences']))
  if(k.startsWith('toggle-'))saveIQ({[v]:!p[v]})
  else if(k==='rule'){saveIQ({rule:value('ruleIQ'),target:value('targetIQ')});toast('Запазено')}
  else if(k==='voice'){
@@ -776,9 +787,9 @@ async function native73(k){
  const map={
  worktools:['schedule','paint7','advanced','live','focus','watch7','recovery','sim7'],advanced:['schedule','paint7','evolution','quantum','recovery'],evolution:['schedule','paint7','sim7','recovery'],financetools:['earnings','pay19','mission18','twin19','year'],beyond:['year','story7','sim7','intelligence'],more:['apps','diag7','studio','chronicle'],customize:['preferences','orbit7','hand7','phone7'],shiftos:['account','profile','preferences','rank7','safe7'],identity7:['account','preferences','hand7','safe7','notifications','customize'],myspace:['profile','tools19','quantum','desk19','rank7','studio'],recovery:['watch7','night7','schedule']}
  if(k==='identity7'){
- const menu=[['Профил и достъп',['account','safe7','infinity']],['Екран и управление',['preferences','hand7','orbit7','phone7','studio']],['Работа и напомняния',['profile','mission18','notifications','watch7']],['Система',['diag7','chronicle','admin','manage19']]]
+ const menu=[['Aurora',['aurora','au211','au206','au217','au250','au280']],['Профил и достъп',['account','safe7','infinity']],['Екран и управление',['preferences','hand7','orbit7','phone7','studio']],['Работа и напомняния',['profile','mission18','notifications','watch7']],['Система',['diag7','chronicle','admin','manage19']]]
  body='<input class="query" id="settings73" type="search" placeholder="Търси настройка…"><div id="settingsList73">'+menu.map(([t,keys])=>section(t,links73(keys))).join('')+'</div><p id="settingsNone73" hidden>Няма съвпадения.</p>'
- }else if(k==='infinity')body=await social73()
+ }else if(k==='infinity')body=await social73()+links73(['au230','au233','team7'])
  else if(k==='intelligence'){
  const a=await api('v6/infinity/home')
  body=split73(section('Ниво '+a.level,pair('Опит',a.xp+' XP')+pair('Смени',a.shiftCount)+pair('Колекция',a.collectibles.filter(x=>x.earned).length+' / '+a.collectibles.length)+go('rank7','Месечни цели','link')),section('Отличия',a.collectibles.map(x=>pair(x.title,x.earned?x.icon+' Отключено':'Заключено')).join('')))+links73(['story7','rank7','profile'])+await badges73()
@@ -788,10 +799,10 @@ async function native73(k){
  }else if(k==='adminfull'){body=await system73()
  }else if(k==='mission18'){
  const rates=await api('nexus/payroll/rules')
- body=split73(section('Нова ставка',field73('effective73','От дата',today(),'date')+field73('hour73','€/час',ctx.rates.hourly_rate,'number','step=".01" min="0"')+field73('credit73','Часове за нощна',ctx.rates.night_credit,'number','step=".01" min="0" max="24"')+nb('rate','Запази','primary')),section('По периоди',rates.map(x=>pair(x.effective_from,money(x.hourly_cents/100)+' · '+x.night_credit_centi/100+' ч')).join('')||empty7('Използва се основната ставка от профила.')))+links73(['earnings','pay19','watch7','assist7'])
+ body=split73(section('Нова ставка',field73('effective73','От дата',today(),'date')+field73('hour73','€/час',ctx.rates.hourly_rate,'number','step=".01" min="0"')+field73('credit73','Часове за нощна',ctx.rates.night_credit,'number','step=".01" min="0" max="24"')+nb('rate','Запази','primary')),section('По периоди',rates.map(x=>pair(x.effective_from,money(x.hourly_cents/100)+' · '+x.night_credit_centi/100+' ч')).join('')||empty7('Използва се основната ставка от профила.')))+links73(['earnings','pay19','watch7','assist7','au211','au240','au233','au248'])
  }else if(k==='quantum'){
  const a=await api('v4/data')
- body=split73(section('Личен календар',field73('when73','Дата',today(),'date')+field73('event73','Събитие','','text','maxlength="100"')+nb('event','Добави','primary')),section('Събития',a.events.map(x=>pair(x.date,x.title)+nb('erase:'+x.id,'Премахни','link')).join('')||empty7('Добави първото си събитие.')))+links73(['infinity','schedule'])
+ body=split73(section('Личен календар',field73('when73','Дата',today(),'date')+field73('event73','Събитие','','text','maxlength="100"')+nb('event','Добави','primary')),section('Събития',a.events.map(x=>pair(x.date,x.title)+nb('erase:'+x.id,'Премахни','link')).join('')||empty7('Добави първото си събитие.')))+links73(['infinity','schedule','au212','au215','au213','au276'])
  }else if(k==='studio'){
  widget73=(await api('v6/interface12/layout')).widgets
  body='<div id="widgets73">'+widgets73()+'</div>'+links73(['preferences','desk19'])
@@ -803,6 +814,7 @@ async function native73(k){
  body=section(a?types[a.kind]+' смяна':'Свободно време',(a?line7(a):empty7('Няма предстояща смяна.'))+'<strong id="clock73" class="clock73"></strong>'+strip7(nb('timer:15','15 мин')+nb('timer:30','30 мин')+nb('timer:60','60 мин')+nb('timer:0','Нулирай')))+links73(['watch7','night7','schedule'])
  }else if(map[k])body=links73(map[k])+(['beyond','worktools','recovery','evolution','advanced'].includes(k)?split73(work,resting):'')
  if(k==='advanced'&&on(411))body=section('Календар Ultra',nb('openTools','Планирай следващия месец','primary'))+body
+ if(['quantum','infinity','mission18'].includes(k))return top+links73([({quantum:'quantum74',infinity:'infinity74',mission18:'mission74'})[k]])+body
  const old=({advanced:'schedule',more:'overview',identity7:'profile'})[k]||k
  return top+body+'<details class="fold7"><summary>Допълнителни инструменти</summary><a class="link" href="/modules.html?open='+encodeURIComponent(old)+'">Отвори пълната предишна версия на раздела</a></details>'
 }
@@ -850,13 +862,616 @@ async function nativeAction73(k){
  await refresh();toast('Запазено')
 }
 
-const formRoutes={...Object.fromEntries(iqKeys.map(k=>[k,()=>hub(k)])),account,users7,home,schedule,earnings,apps:library,profile,notifications:feed73,admin,migration,manage19:manager,preferences}
+const AU=(()=>{
+let state={prefs:{},grants:[]},all=[],holiday=[],station,clocks=[],files=[],eventList=[],recent=[],delta=0,mode='day',scene,year,comparison,focusDay,clockWindow,viewId=0
+const ids=Object.keys(catalog74).map(Number),key=n=>'au'+n,can=n=>on(300+Number(n))&&(![220,283].includes(+n)||me.is_owner)&&(+n!==216||me.is_admin)&&(![233,285].includes(+n)||state.grants.includes(+n))
+const p=n=>state.prefs[n]||{},now=()=>Date.now()+delta
+const dateOf=t=>new Date(t).toLocaleDateString('sv-SE',{timeZone:'Europe/Sofia'})
+const clock=t=>fmt(t,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}),stamp=t=>dateOf(t)+' · '+clock(t),local=t=>dateOf(t)+'T'+clock(t)
+const timeCache=new Map()
+const time=t=>{if(timeCache.has(t))return timeCache.get(t);const [date,hour]=t.split('T');const n=Date.parse(t+'Z');if(!Number.isFinite(n))throw Error('Провери датата и часа.');for(const off of [2,3]){const ms=n-off*3600000;if(local(ms)===date+'T'+hour.slice(0,5)){timeCache.set(t,ms);return ms}}throw Error('Невалиден час в София.')}
+const hours=(t,signed=false)=>{const a=Math.round(t/60000);return (a<0?'−':signed&&a>0?'+':'')+Math.floor(Math.abs(a)/60)+' ч '+pad(Math.abs(a)%60)+' мин'}
+const timer=t=>{const a=Math.max(0,Math.floor(t/1000));return [Math.floor(a/3600),Math.floor(a/60)%60,a%60].map(pad).join(':')}
+const btn=(a,t,c='')=>button('au',t,a,c),row=strip7,card=section,field=(id,t,v='',type='text',extra='')=>field73('au'+id,t,v,type,extra)
+const val=id=>$('au'+id)?.value.trim()||'',yes=id=>$('au'+id)?.checked===true
+const sel=(id,t,obj,v)=>'<label>'+t+'<select id="au'+id+'">'+optsIQ(obj,String(v))+'</select></label>'
+const check=(id,t,v)=>tick73('au'+id,t,v)
+const area=(id,t,v='',max=3000)=>'<label>'+t+'<textarea id="au'+id+'" maxlength="'+max+'">'+escape(v)+'</textarea></label>'
+const empty=empty7,save=(title='Запази')=>btn('save',title,'primary'),links=list=>links73(list.map(key)),message=x=>'<p>'+escape(x)+'</p>'
+const read=(obj,k,def=[])=>{try{const a=JSON.parse(obj[k]);return Array.isArray(a)?a:def}catch{return def}}
+const call=(path,b)=>api('au/'+path,b)
+const set=async(n,v)=>{await call('prefs/'+n,v);state.prefs[n]=v}
+const patch=(n,x)=>set(n,{...p(n),...x})
+const type=s=>types[s.kind]||'Друга',ts=s=>time(s.starts_at),te=s=>time(s.ends_at)
+const describe=s=>s?type(s)+' · '+s.starts_at.replace('T',' ')+' – '+s.ends_at.slice(11):'Извън графика'
+const done=()=>all.filter(s=>te(s)<=now()),current=()=>all.find(x=>ts(x)<=now()&&te(x)>now()),next=()=>all.find(x=>ts(x)>now())
+const tally=a=>({count:a.length,night:a.filter(s=>s.kind==='night').length,day:a.filter(s=>s.kind==='day').length,work:a.reduce((sum,s)=>sum+te(s)-ts(s),0)})
+const planOf=x=>typeof x?.plan==='string'?JSON.parse(x.plan):x?.plan
+const duration=x=>(x.finish||x.paused||now())-x.start-x.rest,planned=x=>planOf(x)?te(planOf(x))-ts(planOf(x)):0
+const listTime=a=>a.map(x=>'<article class="entry74">'+pair(stamp(x.start),hours(duration(x)))+message(describe(planOf(x)))+row(btn('edit:'+x.id,'Коригирай')+(can(240)?btn('report:'+x.id,'Отчет'):''))+'</article>').join('')||empty('Няма приключени записи за този месец.')
+const download=(file,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+const json=(data,name)=>download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),name+'.json')
+const activeId=()=>Number(route.slice(2))
+const recentKey=()=>iqKey()+':recent'
+async function context(){
+ const data=await call('context');state=data;delta=state.now-Date.now()
+ try{recent=JSON.parse(localStorage.getItem(recentKey())||'[]')}catch{recent=[]}
+}
+async function loadAll(){
+ const a=await api('omega18/home?month='+m+'&history19=1');all=a.all19||[]
+}
+const groups74=[['Днес',[211,281,282,209,203,202,273,238,240]],['Екип и обект',[233,230,204,214,212,215,205]],['Моето време',[226,227,213,272,276,252,257,258,259,219,284]],['Изглед и управление',[280,210,217,201,206,207,208,242,243]],['Данни и достъп',[248,250,218,261,221,216,285,283,220]]]
+function directory(){return title('Aurora',ico('go','search','Търсене','au242'))+groups74.map(([t,ns])=>ns.some(can)?'<h2>'+t+'</h2>'+links(ns):'').join('')}
+function controls(){
+ const active=state.active
+ if(!p(211).enabled||!can(211))return ''
+ return '<div class="punch74">'+(active?'<b data-clock74>'+timer(duration(active))+'</b>'+btn(active.paused?'resume':'pause',active.paused?'Продължи':'Почивка')+btn('finish','Приключи работа','primary'):btn('start',icon('time')+' Започни работа','primary'))+'</div>'
+}
+function timeSummary(n){
+ const month=clockWindow||m
+ const items=clocks.filter(x=>x.finish&&dateOf(x.start).startsWith(month)),a=items.filter(x=>x.plan)
+ const sum=a.reduce((s,x)=>s+duration(x)-planned(x),0)
+ const avg=f=>a.length?hours(a.reduce((s,x)=>s+f(x),0)/a.length,true):'—'
+ const average=field=>{if(!a.length)return '—';const mins=a.map(x=>{const [h,m]=clock(x[field]).split(':').map(Number);return (h*60+m)*Math.PI/720});const angle=Math.atan2(mins.reduce((s,r)=>s+Math.sin(r),0),mins.reduce((s,r)=>s+Math.cos(r),0));const t=Math.round(angle*720/Math.PI+1440)%1440;return pad(Math.floor(t/60))+':'+pad(t%60)}
+ return card('Реални часове',field('clockMonth','Месец',month,'month')+pair('Изработени',hours(items.reduce((s,x)=>s+duration(x),0)))+pair('Почивки',hours(items.reduce((s,x)=>s+x.rest,0)))+pair('Сравними смени',a.length+' / '+items.length)+pair('Баланс · месец',hours(sum,true))+pair('Баланс · година',hours(clocks.filter(x=>x.finish&&x.plan&&dateOf(x.start).slice(0,4)===month.slice(0,4)).reduce((s,x)=>s+duration(x)-planned(x),0),true))+(n===227?pair('Средно начало',average('start'))+pair('Среден край',average('finish'))+pair('Средна продължителност',a.length?hours(a.reduce((s,x)=>s+duration(x),0)/a.length):'—')+pair('Ранно застъпване',a.filter(x=>x.start<ts(x.plan)).length)+pair('Отклонение в началото',avg(x=>x.start-ts(x.plan)))+pair('Отклонение в края',avg(x=>x.finish-te(x.plan))):'')+message('Балансът сравнява реалното време без почивките с продължителността по график. Извънредните записи без план се броят само в общите часове.'))+card('Записи',n===211?listTime(items):items.map(x=>pair(stamp(x.start),x.plan?hours(duration(x)-planned(x),true):hours(duration(x)))).join('')||empty('Няма отчетени смени.'))
+}
+function clockPage(){
+ const x=state.active
+ return card(p(211).enabled?'Отчитането е активно':'Отчитането е изключено',message('Реалните часове се пазят отделно от графика, фишовете и заплатата.')+(x?pair('Начало',stamp(x.start))+message(describe(planOf(x)))+((planOf(x)&&te(planOf(x))<now()||now()-x.start>46800000)?message('Провери дали си приключил работа. Можеш да зададеш реалния край.'):''):'')+controls()+row((x?btn('edit:'+x.id,'Задай реален край'):btn('enable',p(211).enabled?'Изключи':'Активирай Time Clock','primary'))+(p(211).enabled?btn('manual','Минала смяна'):'')))+links([226,227,240])+(p(211).enabled?timeSummary(211):'')
+}
+function timeEditor(id){
+ const x=clocks.find(a=>a.id===id),s=planOf(x)
+ const end=x?.finish||(s&&te(s)<now()&&te(s)>x.start?te(s):now())
+ panel(x?'Реални часове':'Добави минала смяна',(x?message(describe(s)):sel('shift','По график',{'0':'Извън графика',...Object.fromEntries(done().reverse().map(s=>[s.id,describe(s)]))},0))+field('start','Начало · София',local(x?.start||end-43200000),'datetime-local')+field('end','Край · София',local(end),'datetime-local')+field('rest','Почивки в минути',Math.max(0,Math.round(((x?.rest||0)+(x?.paused?Math.max(0,end-x.paused):0))/60000)),'number','min="0"')+btn('timeSave:'+(x?.id||0),'Запази часовете','primary'))
+}
+let reportId=0
+function report(){
+ const x=clocks.find(s=>s.id===reportId)||clocks[0],s=x?.plan||done().at(-1)
+ if(!s&&!x)return empty('Няма приключили смени.')
+ const day=x?dateOf(x.start):y7(s)
+ const text=[describe(s),x?'Реално · '+stamp(x.start)+' – '+stamp(x.finish):'Липсва реален запис',x?'След почивки · '+hours(duration(x)):'',x&&s?'Баланс · '+hours(duration(x)-planned(x),true):'',s?.note||'',...read(p(282),'log').filter(y=>y.day===day).map(y=>y.text),p(240)[day]||''].filter(Boolean).join('\n')
+ return card('Предаване · '+day,(clocks.length?sel('report','Приключена смяна',Object.fromEntries(clocks.map(x=>[x.id,stamp(x.start)])),x.id):'')+'<pre id="report74">'+escape(text)+'</pre>'+area('note','Бележка за предаване',p(240)[day]||'')+row(btn('handover:'+day,'Запази')+btn('copyReport','Копирай')+btn('downloadReport','Свали TXT')))
+}
+function radar(){
+ const gaps=all.slice(1).map((s,i)=>({s,gap:ts(s)-te(all[i])})).filter(x=>x.gap<43200000)
+ const periods=all.filter(s=>te(s)>now()&&ts(s)<now()+604800000)
+ return card('Следващите 7 дни',pair('Планирани смени',periods.length)+pair('Часове по цели смени',hours(tally(periods).work))+pair('Нощни',tally(periods).night)+check('watch','Сигнал за промени, докато сайтът е отворен',p(205).watch)+save())+card('Почивки под 12 часа',gaps.slice(-25).reverse().map(x=>pair(describe(x.s),hours(x.gap))).join('')||empty('Няма засечени конфликти.'))+links([272,230])
+}
+const status74={idle:'За проверка',ok:'Проверена',clean:'Почистена',issue:'Проблем'}
+function mapPage(){
+ const cells=Array.from({length:station.count},(_,i)=>{const x=station.cells[i+1]||{status:'idle'};return btn('cell:'+(i+1),'<small>КОЛОНКА</small><b>'+pad(i+1)+'</b><span>'+status74[x.status]+'</span>','pump74 '+x.status)}).join('')
+ return card('Площадка · '+station.count,message('Обща карта за разрешените профили. Избери колонка за проверка.')+'<div class="pumps74">'+cells+'</div>'+row(btn('refresh','Обнови')+(me.is_owner?btn('count:'+(station.count===6?12:6),'Покажи '+(station.count===6?12:6)+' колонки')+go('au216','Достъп'):'')))+card('Отворени проблеми',Object.entries(station.cells).filter(([id,x])=>+id<=station.count&&x.status==='issue').map(([id,x])=>pair('№ '+id,x.note||'Проверка')).join('')||empty('Няма отбелязани проблеми.'))
+}
+const modes74={day:'Дневна',night:'Нощна',free:'Почивка'}
+function checklist(n){
+ const r=p(n),k=n===204?mode:'bag',items=(r[k]??(n===214?'Телефон\nЗарядно\nВода\nКлючове':'')).split('\n').filter(Boolean)
+ const y=current()?y7(current()):today()
+ return card(n===204?'Моят ритъм':'Преди тръгване',(n===204?sel('routine','Рутина',modes74,mode):'')+items.map((s,i)=>check('list'+i,s,r[k+'Date']===y&&read(r,k+'Done').includes(i))).join('')+row(btn('checklist:'+k,'Запази отметките'))+fold73('Редактирай списъка',area('items','По един ред на задача',items.join('\n'))+btn('listSave:'+k,'Обнови списъка','primary')))
+}
+function cloudDates(n){
+ const a=read(p(n),'list').sort((x,y)=>n===215?x.date.localeCompare(y.date):y.id-x.id)
+ return card(n===215?'Нов брояч':'Нова бележка',area('text',n===215?'Събитие':'Бележка','',500)+field('when','Дата',today(),'date')+btn('addMemo:'+n,'Добави','primary'))+card('Запазени',a.map(x=>'<article class="entry74">'+pair(x.date,n===215?Math.round((Date.parse(x.date)-Date.parse(today()))/86400000)+' дни':'')+message(x.text)+btn('delMemo:'+x.id,'Премахни','link')+'</article>').join('')||empty('Няма записи.'))
+}
+function availability(){
+ const q=p(230),day=focusDay||today()
+ return card('Лична наличност',field('availability','Дата',day,'date')+sel('avail','Мога да поема',{'':'Без предпочитание',day:'Дневна',night:'Нощна',off:'Не съм на разположение',both:'Дневна или нощна'},q[day])+save()+message('Отбелязването е лично. Графикът се запазва без промени.'))+card('Дати',Object.entries(q).sort().map(([d,v])=>pair(d,({...modes74,off:'Зает',both:'Всяка смяна'})[v])).join('')||empty('Избери ден от календара.'))
+}
+function awake(n){
+ const q=p(n),s=next(),trip=Number(q.trip??30),prep=Number(q.prep??45)
+ return card(n===202?'Подготовка':'Преди да потеглиш',message(describe(s))+(s?(n===202?pair('Ставане',stamp(ts(s)-(trip+prep)*60000)):'')+pair('Тръгване',stamp(ts(s)-trip*60000))+pair('При тръгване сега',stamp(now()+trip*60000)):'')+field('trip','Път · минути',trip,'number','min="0" max="480"')+(n===202?field('prep','Подготовка · минути',prep,'number','min="0" max="480"'):'')+row(save()+(n===273?btn('speakDrive','Чуй преди път'):''))+message(n===273?'Времето за път е по твоя оценка. Използвай екрана само докато си паркирал.':'Разчет по следващата смяна. Не задава системна аларма.'))
+}
+function timeline72(){
+ const begin=now(),end=begin+72*3600000,list=[]
+ let last=begin
+ for(const s of all.filter(s=>te(s)>begin&&ts(s)<end)){
+ if(ts(s)>last)list.push([last,ts(s),'Свободно'])
+ list.push([Math.max(begin,ts(s)),Math.min(end,te(s)),type(s)]);last=Math.max(last,te(s))
+ }
+ if(last<end)list.push([last,end,'Свободно'])
+ return card('От сега до '+stamp(end),list.map(([a,b,t])=>'<article class="entry74">'+pair(t,hours(b-a))+message(stamp(a)+' — '+stamp(b))+'<progress max="72" value="'+(b-a)/3600000+'"></progress></article>').join(''))
+}
+const yearField=()=>sel('year','Година',Object.fromEntries([...new Set([today().slice(0,4),...all.map(s=>y7(s).slice(0,4))])].map(y=>[y,y])),year)
+const facts=a=>{const t=tally(a);return pair('Смени',t.count)+pair('Дневни',t.day)+pair('Нощни',t.night)+pair('Планирана продължителност',hours(t.work))}
+const months74=a=>Array.from({length:12},(_,i)=>a.filter(s=>+s.starts_at.slice(5,7)===i+1))
+function reports(n){
+ const a=done(),t=tally(a),y=a.filter(s=>s.starts_at.startsWith(year)),x=tally(y)
+ if(n===252)return card('Моят профил',h(!a.length?'Без история':t.night>t.count*.55?'Нощна птица':t.day>t.count*.55?'Ранобуден':'Смесен ритъм')+message('По приключили смени. Над 55% от един вид определят водещия ритъм.')+facts(a)+pair('Дял нощни',Math.round(100*t.night/Math.max(1,t.count))+'%'))
+ if(n===258){
+ const b=comparison||offset7(m,-12),compare=z=>card(monthTitle(z),facts(a.filter(s=>s.starts_at.startsWith(z))))
+ return card('Приключили смени',field('first','Първи период',m,'month')+field('second','Втори период',b,'month'))+split73(compare(m),compare(b))+card('Разлика в часовете',hours(tally(a.filter(s=>s.starts_at.startsWith(m))).work-tally(a.filter(s=>s.starts_at.startsWith(b))).work,true))
+ }
+ if(n===259){
+ const past=a.filter(s=>ts(s)>=now()-90*86400000),v=tally(past),days=Math.max(1,Math.min(90,Math.ceil((now()-ts(a[0]||{starts_at:today()+'T00:00'}))/86400000)))
+ const goal=(name,count,step,recent)=>{const target=(Math.floor(count/step)+1)*step,wait=recent?Math.ceil((target-count)*days/recent):0
+ return card(name+' · '+target,pair('Постигнати',Math.floor(count))+'<progress max="'+target+'" value="'+count+'"></progress>'+pair('Прогноза',wait&&wait<36500?plus(today(),wait):'Недостатъчно данни'))}
+ return message('Линейна оценка по последните до 90 дни.')+goal('Смени',t.count,100,v.count)+goal('Нощни',t.night,50,v.night)+goal('Часове по график',t.work/3600000,1000,v.work/3600000)
+ }
+ if(n===276||n===213){
+ const e=[...y.map(s=>({d:y7(s),t:describe(s),id:s.id})),...historyDays.filter(s=>s.date.startsWith(year)).map(x=>({d:x.date,t:types[x.kind]})),...read(p(215),'list').filter(x=>x.date.startsWith(year)).map(x=>({d:x.date,t:x.text})),...read(p(212),'list').filter(x=>x.date.startsWith(year)).map(x=>({d:x.date,t:x.text}))].sort((a,b)=>a.d.localeCompare(b.d))
+ return card('Моята история',yearField()+(n===276?'<input type="range" id="auzoom" min="0" max="2" value="'+zoom+'" aria-label="Година, месец или ден">'+row(['Година','Месеци','Дати'].map((l,i)=>btn('zoom:'+i,l,zoom===i?'sel':'')).join('')):'')+facts(y))+(n===276&&zoom===0?card('Съзвездия на месеците',months74(y).map((a,i)=>btn('zoomMonth:'+pad(i+1),pair(monthTitle(year+'-'+pad(i+1)),a.length+' смени'),'result')).join('')):Array.from({length:12},(_,i)=>{const mon=year+'-'+pad(i+1),a=e.filter(x=>x.d.startsWith(mon));if(!a.length)return ''
+ const content='<div class="trail74">'+a.map(x=>x.id?btn('shift:'+x.id,escape(x.t),'result'):pair(x.d,x.t)).join('')+'</div>'
+ return n===276&&zoom===1?fold73(monthTitle(mon)+' · '+a.length,content):card(monthTitle(mon),content)}).join('')||empty('Няма събития.'))
+ }
+ if(n===284)return card('Моята галактика',yearField()+'<canvas id="stars74" aria-label="Избери звезда за смяна"></canvas>'+message('Дневни в златно, нощни във виолетово, празници в червено. Докосни звезда за подробности.')+links([276]))
+ return card('SHIFTOS · '+year,yearField()+facts(y)+pair('Най-натоварен месец',x.count?monthTitle(year+'-'+pad(1+months74(y).map(z=>z.length).indexOf(Math.max(...months74(y).map(z=>z.length))))):'—')+'<canvas id="poster74" width="1080" height="1440"></canvas>'+btn('poster','Свали PNG','primary'))
+}
+let zoom=1,historyDays=[],starDots=[]
+function poster(c){
+ const g=c.getContext('2d'),a=done().filter(s=>s.starts_at.startsWith(year)),t=tally(a)
+ const bg=g.createRadialGradient(910,290,0,910,290,1200);bg.addColorStop(0,'#274b63');bg.addColorStop(.55,'#132038');bg.addColorStop(1,'#080d19');g.fillStyle=bg;g.fillRect(0,0,1080,1440)
+ function text(t,x,y,size,color='#e6f4ff'){g.fillStyle=color;g.font='600 '+size+'px system-ui';g.fillText(t,x,y,935)}
+ for(let i=0;i<350;i++){g.fillStyle='#ceeaff55';g.fillRect(i*757%1080,i*i*9%550,2,2)}
+ const orb=g.createRadialGradient(680,380,10,755,286,225);orb.addColorStop(0,'#0a1422');orb.addColorStop(.83,'#0e2032');orb.addColorStop(1,'#7bfade');g.fillStyle=orb;g.beginPath();g.arc(755,286,225,0,Math.PI*2);g.fill();g.strokeStyle='#8effef99';g.lineWidth=3;g.beginPath();g.ellipse(755,286,320,66,-.42,0,Math.PI*2);g.stroke()
+ text('SHIFTOS   /   AURORA',70,100,32,'#7bfade');text(year,65,315,144);text('Моята година',70,405,48)
+ text(t.count+' смени',70,620,74);text(t.night+' нощни    ·    '+hours(t.work)+' по график',70,698,38,'#91f7d8')
+ months74(a).forEach((list,i)=>{const x=75+i%3*320,y=840+Math.floor(i/3)*130;text(monthTitle(year+'-'+pad(i+1)).split(' ')[0],x,y,29);text(list.length,x+205,y,29,'#7bfade')
+ list.forEach((s,j)=>{g.fillStyle=s.kind==='night'?'#bea5fc':'#f9d999';g.fillRect(x+j%31*8,y+28+Math.floor(j/31)*16,5,12)})})
+ text('@'+me.username+'    /    '+today(),70,1360,30,'#a8b7ce')
+}
+function galaxy(c){
+ const a=done().filter(s=>s.starts_at.startsWith(year)),g=c.getContext('2d'),w=c.width=900,h=c.height=1200
+ starDots=[]
+ for(const [i,group] of months74(a).entries()){
+ const cx=150+300*(i%3),cy=145+300*Math.floor(i/3)
+ g.fillStyle='#adc4db';g.font='24px system-ui';g.textAlign='center';g.fillText(monthTitle(year+'-'+pad(i+1)).split(' ')[0],cx,cy+134)
+ group.forEach((s,j)=>{const radius=19*Math.sqrt(j),ang=j*2.4+i;starDots.push({x:cx+Math.cos(ang)*radius,y:cy+Math.sin(ang)*radius,s,color:holiday.includes(y7(s))?'#ff646f':s.kind==='night'?'#bf93ff':'#ffda82'})})
+ }
+ const background=g.getImageData(0,0,w,h)
+ function frame(t){
+ if(!c.isConnected)return
+ if(!document.hidden){g.putImageData(background,0,0)
+ starDots.forEach(({x,y,color},i)=>{g.shadowColor=color;g.shadowBlur=15;g.fillStyle=color;g.beginPath();g.arc(x,y,6+Math.sin(i+t/950),0,Math.PI*2);g.fill()})}
+ if(!layout.reduce&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setTimeout(()=>requestAnimationFrame(frame),90)
+ }
+ frame(0)
+ c.onclick=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*w/r.width,y=(e.clientY-r.top)*h/r.height,a=starDots.map(v=>({...v,d:Math.hypot(x-v.x,y-v.y)})).sort((a,b)=>a.d-b.d)[0];if(a?.d<32)action('shift:'+a.s.id).catch(error)}
+}
+function eventPage(){
+ return card('Дневник на смените',message('От инсталирането на AURORA. Възстановяването минава през проверките на Ultra.')+(eventList.map((x,i)=>'<article class="entry74">'+pair(({INSERT:'Добавяне',UPDATE:'Редакция',DELETE:'Изтриване'})[x.op],stamp(x.stamp))+[x.old,x.fresh].filter(Boolean).map(s=>message(describe(s)+' · '+s.note)).join('')+btn('asof:'+x.id,'Преди промяната')+(on(411)&&allowed('schedule')?btn('reverse:'+i,'Преглед на връщането','link'):'')+'</article>').join('')||empty('Няма нови промени.'))+(eventList.length>=100?btn('older','По-стари'):''))+links([276])
+}
+function devices74(a){
+ return card('Активни сесии',a.map(x=>'<article class="entry74">'+pair(x.current?'Тук':x.locked?'Заключено':'Друга сесия',x.last?stamp(x.last):'Преди AURORA')+message(x.agent||'Отвори сайта от това устройство за повече информация.')+pair('Изтича',stamp(x.expires_at))+(!x.current&&x.id?btn('revoke:'+x.id,'Прекрати','danger'):'')+'</article>').join(''))+go('safe7','Прекрати всички останали сесии','link')
+}
+function filePage(){
+ return card('Лични файлове',message('До 5 MB на файл · общо '+(files.reduce((s,x)=>s+x.size,0)/1048576).toFixed(2)+' / 50 MB. Файловете се пазят в базата на приложението.')+field('file','Избери файл','','file')+btn('upload','Качи','primary'))+card('Библиотека',field('fileQuery','Филтър','','search')+'<div id="auFiles">'+fileRows('')+'</div>')+links73(['pay19','au257','au218'])
+}
+const fileRows=q=>files.filter(x=>matches(x.name,q)).map(x=>'<article class="entry74">'+pair(x.name,Math.ceil(x.size/1024)+' KB')+row('<a class="link" href="/api/au/file/'+x.id+'" download>Свали</a>'+btn('delFile:'+x.id,'Изтрий','danger'))+'</article>').join('')||empty('Няма файлове.')
+function spotlight(q){
+ if(!q)return links([243,211,233,281,218])
+ const test=s=>q.toLowerCase().split(/\s+/).every(w=>matches(s,w))
+ return search(q)+files.filter(x=>test(x.name)).map(x=>'<a class="result" href="/api/au/file/'+x.id+'" download>'+escape(x.name)+'</a>').join('')+read(p(212),'list').filter(x=>test(x.text+x.date)).map(x=>go('au212',escape(x.date+' '+x.text),'result')).join('')+all.filter(s=>!y7(s).startsWith(m)&&test(describe(s)+' '+s.note)).slice(-40).map(s=>btn('shift:'+s.id,escape(describe(s)),'result')).join('')
+}
+function apiPage(x){
+ return card('Само за четене',message('Срок 30 дни. Издаването заменя стария ключ. Показва само обобщения за приключили смени, включително продължителност по график.')+(x.expires?pair('Валиден до',stamp(x.expires))+pair('Права',x.scope):'')+sel('scope','Какво да споделям',{counts:'Брой смени и нощни',hours:'Часове по график',all:'Двете обобщения'},'counts')+row(btn('key','Издай ключ','primary')+(x.expires?btn('removeKey','Отмени ключа','danger'):''))+'<pre>GET '+escape(location.origin)+'/api/aurora/stats\nAuthorization: Bearer TOKEN</pre>')
+}
+function backups74(a){
+ return card('Личен архив',message('В базата се пазят последните 10 версии. Включват смени, реални часове, отсъствия, заплати, етикети, ставки и настройки на Aurora. Свали JSON за независимо копие. Файловете и паролите не се включват.')+btn('backup','Създай копие','primary'))+card('Облачни версии',a.map(x=>pair(stamp(x.stamp),Math.ceil(x.size/1024)+' KB')+row(btn('getBackup:'+x.id,'Свали JSON')+btn('restore:'+x.id,'Преглед преди връщане'))).join('')||empty('Няма копия.'))
+}
+function nightPage(){
+ const x=current()||next(),a=p(282),day=x?y7(x):today(),log=read(a,'log').filter(y=>y.day===day)
+ return card('Нощно табло','<div class="night74"><small>'+escape(describe(x))+'</small><strong id="auTime"></strong><p id="auLeft"></p><progress id="auProg" max="100"></progress><p id="auSun"></p></div>'+row(btn('ambient','Цял екран')+go('night7','Изгрев и задачи'))+check('solo','Сам на обекта',a.solo)+field('interval','Интервал за обход · минути',a.interval||60,'number','min="5" max="360"')+save()+'<p id="auPatrol"></p>')+card('Дневник',area('note','Събитие или бележка')+row(btn('log:Обход','Обход')+btn('log:Инцидент','Инцидент')+btn('log:Предаване','Предаване'))+log.map(x=>message(x.text)).join(''))+links([204,233,238,240])
+}
+function speak(t){
+ if(!window.speechSynthesis)throw Error('Липсва синтез на реч.')
+ const s=new SpeechSynthesisUtterance(t);s.lang='bg-BG';speechSynthesis.cancel();speechSynthesis.speak(s)
+}
+function assistant(){
+ return card('Симона · на български',message('Локални команди, включително на шльокавица. Гласът може да се обработва от браузъра.')+'<div id="auChat">'+chats()+'</div>'+field('ask','Попитай или въведи команда','','text','placeholder="Добави нощна на 15"')+row(btn('ask','Изпрати','primary')+btn('mic','Глас')+btn('say','Прочети')+btn('forget','Изчисти'))+row(['Следваща смяна','Колко часа','Кога почивам','Добави дневна утре'].map((x,i)=>btn('hint:'+i,x)).join(''))+'<div id="auSuggestion"></div>')+links73(['sim7','au242','au201'])
+}
+const chats=()=>read(p(281),'chat').slice(-12).map(x=>'<article class="entry74"><b>'+escape(x.q)+'</b>'+message(x.a)+'</article>').join('')
+let suggested
+async function ask(){
+ const q=val('ask').slice(0,400),s=latin(q),x=next()
+ if(!q)return
+ let a='',suggest=''
+ suggested=null
+ if(/dobavi|slozhi|zapis|iskam|oshte/.test(s)&&/nosht|dnev/.test(s)){
+ const date=q.match(/20\d\d-\d\d-\d\d/)?.[0]||(/utre/.test(s)?plus(today(),1):/dnes/.test(s)?today():m+'-'+pad(Number(q.match(/\d{1,2}/)?.[0]||0)))
+ if(!/^20\d\d-\d\d-\d\d$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('Уточни датата във формат ГГГГ-ММ-ДД.')
+ suggested=preset7(date,/nosht/.test(s)?'night':'day')
+ a='Предложение · '+describe(suggested)+'. 12 ч по график. Не е записано.'
+ if(on(411)&&allowed('schedule'))suggest=btn('proposal','Провери и прегледай','primary')
+ }else if(/pochiv|svobod/.test(s))a='Свободни дати през '+m+' · '+briefIQ().free.join(', ')
+ else if(/chas|kolko/.test(s))a=iqText()
+ else if(/sledva|koga|smena|smyana/.test(s))a=x?describe(x):'Нямаш предстояща смяна.'
+ else if(/nosht/.test(s))a=describe(all.find(x=>x.kind==='night'&&ts(x)>now()))
+ else {a='Намерих следните действия.';suggest=spotlight(q)}
+ await patch(281,{chat:JSON.stringify([...read(p(281),'chat'),{q,a}].slice(-30))})
+ $('auChat').innerHTML=chats();$('auChat').scrollTop=$('auChat').scrollHeight;$('auask').value='';$('auSuggestion').innerHTML=suggest
+}
+const themes={original:'Eclipse',earth:'Нощна планета',aurora:'Северно сияние',hole:'Черна дупка'}
+const blocks=['hero','income','weekly','quick','future'],blockTitles=['Планета','Доходи','Седмица','Бързи действия','График']
+function configPage(n){
+ const q=p(n)
+ if(n===217){
+ const order=read(q,'order',blocks).filter(x=>blocks.includes(x))
+ return card('Начален екран',message('Влачи картите или използвай стрелките. Видимостта се настройва от „Външен вид“.')+'<div id="auOrder">'+order.map((x,i)=>'<div draggable="true" data-block="'+x+'" class="block74">'+icon('apps')+'<b>'+blockTitles[blocks.indexOf(x)]+'</b>'+btn('up:'+i,'↑')+btn('wide:'+i,q[x]?'Стандарт':'Широка')+'</div>').join('')+'</div>'+row(btn('default','По подразбиране')+go('preferences')))}
+ if(n===280||n===210||n===285)return card('Визуален профил',sel('theme','Сцена',themes,q.theme||'original')+sel('fps','Движение',{0:'Статично',8:'Eco',20:'Balanced',30:'Ultra'},q.fps??20)+sel('accent','Акцент',{auto:'По подразбиране',mint:'Мента',ice:'Лед',gold:'Злато',iris:'Ирис'},q.accent)+check('ring','Прогрес на смяната',q.ring)+check('compact','Компактни карти',q.compact)+(n===210?field('scene','Име на сцена'):'')+save(n===210?'Запази сцена':n===285?'Преглед':'Приложи')+(n===210?read(q,'scenes').map((x,i)=>row(btn('apply:'+i,escape(x.name))+btn('removeScene:'+i,'Изтрий'))).join(''):'')+(n===285?'<canvas id="scene74"></canvas>':''))
+ if(n===201)return card('Правила при отваряне',message('Правилата се изпълняват, когато сайтът е отворен. Първото съвпадение избира екран.')+Object.entries(modes74).map(([k,t])=>sel(k,t,{'':'Без действие',...Object.fromEntries([209,282,204,214,273,240].filter(can).map(x=>[x,catalog74[x]]))},q[k])).join('')+check('oled','Автоматичен OLED при нощна',q.oled)+save())
+ if(n===206)return card('PIN на приложението',message('Използвай 6–10 цифри. За премахване остави PIN празен. Можеш винаги да отключиш с паролата.')+field('password','Текуща парола','','password','autocomplete="current-password"')+field('pin','Нов PIN','','password','inputmode="numeric" autocomplete="new-password"')+row(btn('pin','Запази','primary')+button('lock','Заключи сега')))
+ return card(catalog74[n],check('enabled',n===207?'Показвай капсулата над навигацията':'Пускай при зареждане на сайта',q.enabled)+save())
+}
+function sentinelView(x){
+ return card('Проверка на системата',pair('SQLite',x.integrity?'OK':'Нужна е проверка')+pair('Еднакво начало',x.duplicates)+pair('Невалидни часове',x.invalid)+pair('Личен архив',x.backup?stamp(x.backup):'Липсва')+pair('Активна работа',x.orphan?'Провери края на смяната':x.clock?'Да':'Не')+pair('Достъпни модули',ids.filter(can).length+' / '+x.modules)+pair('Интерфейс',document.querySelector('.workspace')?'Зареден':'Провери')+row(btn('refresh','Провери пак')+btn('diag','Свали доклад')))+links([218,205,211,272])
+}
+function weatherPage(){
+ return card('София · прогноза по смяна',message('Избери смяна за следващите 7 дни. При заявка браузърът се свързва с Open-Meteo с координатите на София.')+sel('weather','Период',{'0':'Следващите 12 часа',...Object.fromEntries(all.filter(x=>te(x)>now()&&ts(x)<now()+604800000).map(x=>[x.id,describe(x)]))},p(238).shift)+btn('forecast','Покажи прогнозата','primary')+'<div id="auWeather"></div><a class="link" href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo</a>')
+}
+async function weather(){
+ const s=all.find(x=>x.id===+val('weather')),start=s?ts(s):now(),end=s?te(s):start+43200000
+ const target=$('auWeather');target.textContent='Зареждане…'
+ try{
+ const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=42.6977&longitude=23.3219&hourly=temperature_2m,apparent_temperature&forecast_days=9&past_days=1&timeformat=unixtime',{signal:AbortSignal.timeout(9000),referrerPolicy:'no-referrer'})
+ const a=(await r.json()).hourly,z=a.time.map((t,i)=>({t:t*1000,c:a.temperature_2m[i],f:a.apparent_temperature[i]})).filter(x=>x.t>=Math.floor(start/3600000)*3600000&&x.t<end&&Number.isFinite(x.c))
+ if(!z.length)throw Error()
+ const min=Math.min(...z.map(x=>x.c)),max=Math.max(...z.map(x=>x.c))
+ target.innerHTML=pair('Температура',min+'° до '+max+'°')+z.map(x=>'<div class="temp74"><small>'+clock(x.t)+'</small><progress max="'+(max-min+1)+'" value="'+(x.c-min+1)+'"></progress><b>'+x.c+'°</b><span>'+escape(x.f)+'°</span></div>').join('')+message('Последната колона е усещането за температура.')
+ }catch{target.textContent='Не успях да заредя прогнозата. Провери връзката и опитай отново.'}
+}
+async function page(n){
+ const token=++viewId;let body=''
+ year=year||m.slice(0,4)
+ if([202,203,204,205,209,211,213,238,240,242,252,257,258,259,272,273,276,281,282,284,219].includes(n))await loadAll()
+ if([211,226,227,240].includes(n))clocks=await call(n===211?'clock':'time/'+n)
+ if([242,248].includes(n))files=can(248)?await call('files'):[]
+ if(n===211)body=clockPage()
+ if([226,227].includes(n))body=timeSummary(n)
+ if(n===240)body=report()
+ if(n===230)body=availability()
+ if(n===233){station=await call('station');body=mapPage()}
+ if(n===238)body=weatherPage()
+ if(n===242)body=card('Търси във всичко',field('spot','Функция, дата, файл или бележка','','search')+'<div id="auResults">'+spotlight('')+'</div>')
+ if(n===243)body=card('Последно отваряни',recent.filter(x=>x!==route&&Object.hasOwn(names,x)&&allowed(x)).map(x=>tile(x)).join('')||empty('Отвори приложение, за да го видиш тук.'))+btn('clearRecent','Изчисти историята')
+ if(n===248)body=filePage()
+ if(n===250)body=devices74(await call('devices'))
+ if(n===261)body=apiPage(await call('keys'))
+ if(n===218)body=backups74(await call('backups'))
+ if(n===221)body=sentinelView(await call('sentinel'))
+ if(n===272){eventList=await call('events');body=eventPage()}
+ if(n===205)body=radar()
+ if(n===216)body=card('Достъп по профили',message('Картата е споделена между избраните потребители. Labs дава преглед на експерименталните сцени. Глобалното изключване има предимство.')+(await call('labs')).map(x=>'<article class="entry74"><b>'+escape(x.username)+'</b>'+(!x.owner?row(btn('acl:'+x.id+':233:'+Number(!x.station),'Карта · '+(x.station?'Вкл':'Изкл'),x.station?'sel':'')+btn('acl:'+x.id+':285:'+Number(!x.beta),'Labs · '+(x.beta?'Вкл':'Изкл'),x.beta?'sel':'')):message('Собственик'))+'</article>').join(''))
+ if([202,273].includes(n))body=awake(n)
+ if(n===203)body=timeline72()
+ if([204,214].includes(n)){mode=current()?.kind==='night'?'night':current()?'day':'free';body=checklist(n)}
+ if([212,215].includes(n))body=cloudDates(n)
+ if([201,206,207,208,210,217,280,285].includes(n))body=configPage(n)
+ if([213,276].includes(n))historyDays=await api('absences')
+ if(n===284)holiday=await api('holiday-dates/'+year)
+ if([213,219,252,257,258,259,276,284].includes(n))body=reports(n)
+ if(n===281)body=assistant()
+ if(n===282)body=nightPage()
+ if(n===209)body='<div class="night74"><strong id="auTime"></strong><p id="auLeft"></p><progress id="auProg" max="100"></progress><p id="auSun"></p>'+btn('ambient','Цял екран')+'</div>'
+ if(n===283){
+ const a=await call('owner')
+ body=card('Последните пет минути',pair('Активни сесии',a.active)+pair('Профили',a.users)+pair('Памет',a.memory+' MB')+pair('Сървър',timer(a.uptime*1000)))+links73(['adminfull','manage19','users7','au216','au221','au220','au218'])+card('Последни промени в графиците',a.events.map(x=>pair(x.op,stamp(x.stamp))).join('')||empty('Няма промени.'))
+ }
+ if(n===220){
+ const x=await call('god')
+ body='<div class="god74"><canvas id="scene74"></canvas><small>FOUNDER · '+escape(me.username)+'</small>'+pair('Профили',x.counts.users)+pair('Смени',x.counts.shifts)+pair('На работа',x.counts.active)+pair('Памет',x.memory+' MB')+'</div>'+links73(['au283','au216','manage19','adminfull'])
+ }
+ if(token!==viewId)return ''
+ return title(names[key(n)],go('aurora','Aurora','link'))+'<div class="au74">'+body+'</div>'
+}
+function options(){
+ return {theme:val('theme'),fps:+val('fps'),accent:val('accent'),compact:yes('compact'),ring:yes('ring')}
+}
+async function savePage(n){
+ if([202,273].includes(n)){
+ const trip=+val('trip'),prep=+val('prep')
+ if(!val('trip')||![trip,prep].every(x=>Number.isInteger(x)&&x>=0&&x<=480))throw Error('Избери между 0 и 480 минути.')
+ await set(n,{trip,prep})
+ }
+ if(n===201)await set(n,{day:val('day'),free:val('free'),night:val('night'),oled:yes('oled')})
+ if(n===205)await patch(n,{watch:yes('watch'),since:state.latest})
+ if([207,208].includes(n)){await set(n,{enabled:yes('enabled')});if(n===208)sessionStorage.removeItem('intro74')}
+ if(n===230){const a={...p(n)},k=val('availability');if(!k)throw Error('Избери дата.');if(val('avail'))a[k]=val('avail');else delete a[k];await set(n,a)}
+ if(n===210){if(!val('scene'))throw Error('Въведи име на сцената.');await patch(n,{scenes:JSON.stringify([...read(p(n),'scenes'),{...options(),name:val('scene').slice(0,40)}].slice(-30))})}
+ if(n===280||n===285)await set(n,options())
+ if(n===282){const interval=+val('interval');if(!Number.isInteger(interval)||interval<5||interval>360)throw Error('Интервал от 5 до 360 минути.');await patch(n,{solo:yes('solo'),interval})}
+}
+async function action(k){
+ const [op,v,w,j]=k.split(':'),n=activeId(),x=+v
+ if(op==='save')await savePage(n)
+ if(op==='enable'){
+ const enabled=!p(211).enabled
+ await call('clock',{action:'enable',enabled})
+ }
+ if(op==='start'){
+ await loadAll()
+ const a=all.filter(s=>Math.abs(ts(s)-now())<36*3600000).sort((x,y)=>Math.abs(ts(x)-now())-Math.abs(ts(y)-now()))
+ return panel('Начало · '+clock(now()),sel('shift','За коя смяна?',{'0':'Извън графика',...Object.fromEntries(a.map(s=>[s.id,describe(s)]))},a[0]?.id||0)+btn('startNow','Започни сега','primary'))
+ }
+ if(op==='startNow')await call('clock',{action:'start',shift:+val('shift')})
+ if(['finish','pause','resume'].includes(op)){
+ if(op==='finish'&&!await confirm73('Приключване на работа в '+clock(now())+'?'))return
+ await call('clock',{action:op,id:state.active.id})
+ }
+ if(op==='manual'||op==='edit')return timeEditor(x)
+ if(op==='timeSave')await call('clock',{action:x?'edit':'manual',id:x,shift:+val('shift'),start:time(val('start')),finish:time(val('end')),rest:+val('rest')*60000})
+ if(op==='report'){reportId=x;return visit('au240')}
+ if(op==='handover')await patch(240,{[v]:val('note')})
+ if(op==='copyReport'){await navigator.clipboard.writeText($('report74').innerText);return toast('Копирано')}
+ if(op==='downloadReport')return download(new Blob([$('report74').innerText],{type:'text/plain'}),'handover.txt')
+ if(op==='acl')await call('labs',{id:x,k:+w,allow:+j===1})
+ if(op==='count'||op==='mark')await call('station',{revision:station.revision,...op==='count'?{count:x}:{id:x,status:val('status'),note:val('comment')}})
+ if(op==='cell'){
+ const z=station.cells[x]||{}
+ return panel('Колонка '+pad(x),sel('status','Състояние',status74,z.status)+area('comment','Бележка',z.note||'',160)+(z.stamp?message(z.author+' · '+stamp(z.stamp)):'')+btn('mark:'+x,'Запази','primary'))
+ }
+ if(op==='pin')await call('pin',{password:val('password'),pin:val('pin')})
+ if(op==='revoke'){if(!await confirm73('Прекрати тази сесия?'))return;await call('revoke',{id:v})}
+ if(op==='upload'){
+ const file=$('aufile').files[0];if(!file||!file.size||file.size>5242880)throw Error('Избери файл до 5 MB.')
+ const r=await fetch('/api/au/upload?name='+encodeURIComponent(file.name),{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file})
+ if(!r.ok)throw Error((await r.json()).error||'Грешка при качването.')
+ }
+ if(op==='delFile'){if(!await confirm73('Изтриване на този файл?'))return;await call('delete',{id:x})}
+ if(op==='key'){
+ if(!await confirm73('Издаването обезсилва предишния ключ. Продължаваме ли?'))return
+ const a=await call('keys',{scope:val('scope')})
+ await render(0);return panel('Копирай ключа сега',message('Показва се само веднъж.')+'<pre>'+escape(a.token)+'</pre>')
+ }
+ if(op==='removeKey'){if(!await confirm73('Прекратяване на достъпа?'))return;await call('keys',{remove:true})}
+ if(op==='backup')await call('backup',{})
+ if(op==='getBackup')return json(await call('backup/'+x),'SHIFTOS-'+x)
+ if(op==='restore'){
+ const a=await call('backup',{id:x})
+ return panel('Възстановяване',pair('Липсващи смени',a.added)+pair('Пропуснати',a.skipped)+message('Добавят се липсващи смени, заплати, етикети, отсъствия и реални часове. Провери периода след записа.')+check('restorePrefs','Замени настройките и ставките',false)+field('pw','Парола','','password')+btn('commitBackup:'+x,'Възстанови','primary'))
+ }
+ if(op==='commitBackup')await call('backup',{id:x,commit:true,settings:yes('restorePrefs'),password:val('pw')})
+ if(op==='diag')return json(await call('sentinel'),'Sentinel-'+today())
+ if(op==='forecast')return weather()
+ if(op==='poster')return $('poster74').toBlob(b=>download(b,'SHIFTOS-'+year+'.png'))
+ if(op==='speakDrive')return speak((next()?describe(next()):'Нямаш следваща смяна')+'. Очаквано пристигане '+clock(now()+(+val('trip')||0)*60000))
+ if(op==='zoom')zoom=x
+ if(op==='zoomMonth'){zoom=2;await render(0);return Array.from(root.querySelectorAll('.au74 h2')).find(e=>e.textContent===monthTitle(year+'-'+v))?.scrollIntoView({block:'center'})}
+ if(op==='shift'){
+ const s=all.find(s=>s.id===x)
+ return panel(dateTitle(y7(s)),message(describe(s))+message(s.note)+btn('calendar:'+y7(s),'Към графика','primary'))
+ }
+ if(op==='calendar'){m=v.slice(0,7);view7='month';anchor7=v;await visit('schedule');return showDay(v)}
+ if(op==='asof'){
+ const snapshot=await call('asof/'+x)
+ return panel('Преди промяната · '+snapshot.month,snapshot.items.map(s=>message(describe(s)+' · '+(s.note||''))).join('')||empty('Няма смени през този месец.'))
+ }
+ if(op==='older'){eventList.push(...await call('events?before='+eventList.at(-1).id));root.querySelector('.au74').innerHTML=eventPage();return}
+ if(op==='reverse'){
+ const e=eventList[x],a=e.old,b=e.fresh
+ if(e.op==='DELETE')return preview7('add',[a])
+ const z=all.find(s=>s.id===b.id)
+ if(!z||['starts_at','ends_at','kind','note'].some(k=>z[k]!==b[k]))throw Error('Има по-нови промени. Върни ги първо от историята.')
+ return preview7(a?'edit':'delete',[{...a,id:b.id,original:b.starts_at}])
+ }
+ if(op==='addMemo'){
+ if(!val('text')||!val('when'))throw Error('Попълни текста и датата.')
+ await patch(x,{list:JSON.stringify([...read(p(x),'list'),{text:val('text'),date:val('when'),id:Date.now()}].slice(-120))})
+ if(route!=='au'+x){sheet.close();return toast('Бележката е запазена.')}
+ }
+ if(op==='delMemo')await patch(n,{list:JSON.stringify(read(p(n),'list').filter(a=>a.id!==x))})
+ if(op==='listSave'||op==='checklist'){
+ const y=current()?y7(current()):today()
+ if(op==='listSave')await patch(n,{[v]:val('items'),[v+'Done']:'[]'})
+ else await patch(n,{[v+'Date']:y,[v+'Done']:JSON.stringify(Array.from(document.querySelectorAll('[id^=aulist]')).flatMap((a,i)=>a.checked?[i]:[]))})
+ if(op==='listSave')root.querySelector('.au74').innerHTML=checklist(n)
+ return toast('Запазено')
+ }
+ if(op==='up'||op==='wide'){
+ const order=read(p(217),'order',blocks.slice())
+ if(op==='up'&&x>0)order.splice(x-1,0,...order.splice(x,1))
+ await patch(217,op==='up'?{order:JSON.stringify(order)}:{[order[x]]:!p(217)[order[x]]})
+ }
+ if(op==='default')await set(217,{})
+ if(op==='apply'){if(!can(280))throw Error('Визуализациите са изключени.');await set(280,read(p(210),'scenes')[x])}
+ if(op==='removeScene')await patch(210,{scenes:JSON.stringify(read(p(210),'scenes').filter((s,i)=>i!==x))})
+ if(op==='clearRecent'){recent=[];localStorage.removeItem(recentKey())}
+ if(op==='log'){
+ const note=val('note')
+ if(v==='Инцидент'&&!note)throw Error('Опиши инцидента.')
+ const s=current()||next(),day=s?y7(s):today()
+ await patch(282,{log:JSON.stringify([...read(p(282),'log'),{day,stamp:now(),kind:v,text:clock(now())+' · '+v+' · '+note.slice(0,400)}].slice(-140))})
+ }
+ if(op==='ambient'){
+ const el=document.querySelector('.night74')
+ if(document.fullscreenElement)return document.exitFullscreen()
+ if(el.requestFullscreen)return el.requestFullscreen()
+ return el.classList.toggle('full74')
+ }
+ if(op==='quick')return panel('Бърза бележка',area('text','Текст','',500)+field('when','Дата',today(),'date')+btn('addMemo:212','Запази','primary'))
+ if(op==='island')return panel('Сега',message(describe(d.current||d.next))+controls()+links([212,209,211,281])+go('notifications','Известия · '+notices.length))
+ if(op==='hint'){$('auask').value=['Следваща смяна','Колко часа','Кога почивам','Добави дневна утре'][x];return ask()}
+ if(op==='ask')return ask()
+ if(op==='proposal'&&suggested)return preview7('add',[suggested])
+ if(op==='say')return speak(read(p(281),'chat').at(-1)?.a||iqText())
+ if(op==='forget')await patch(281,{chat:'[]'})
+ if(op==='mic'){
+ const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!Speech)throw Error('Гласът не се поддържа в този браузър.')
+ const r=new Speech();r.lang='bg-BG';r.onresult=e=>{if($('auask'))$('auask').value=e.results[0][0].transcript};r.onerror=()=>toast('Няма достъп до микрофона.');return r.start()
+ }
+ await refresh();if(op!=='refresh')toast('Запазено')
+}
+function sun74(){
+ const t=new Date(now()),day=(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(t.getFullYear(),0,0))/86400000
+ for(let i=0;i<2;i++){
+ const a=(day+i)*2*Math.PI/365,dec=.409*Math.sin(a-1.39),lat=.745,tau=a-1.4
+ const angle=Math.acos((-0.01454-Math.sin(lat)*Math.sin(dec))/(Math.cos(lat)*Math.cos(dec)))
+ const ms=Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()+i)+(720-4*23.32-4*angle*180/Math.PI-(9.87*Math.sin(2*tau)-7.53*Math.cos(tau)-1.5*Math.sin(tau)))*60000
+ if(ms>t)return 'Изгрев · София ≈ '+clock(ms)+' · след '+timer(ms-now())}
+}
+function tick(){
+ if($('lock74'))$('lock74').textContent=clock(now())
+ if(!ready)return
+ root.querySelectorAll('[data-clock74]').forEach(x=>{if(state.active)x.textContent=timer(duration(state.active))})
+ if($('auTime')){
+ const t=now(),s=current()||next()
+ $('auTime').textContent=clock(t)+':'+pad(new Date(t).getSeconds())
+ $('auLeft').textContent=s?(ts(s)>t?'Начало след ':'Край след ')+timer((ts(s)>t?ts(s):te(s))-t):'Почивка'
+ $('auProg').value=s?Math.max(0,100*(t-ts(s))/(te(s)-ts(s))):0
+ $('auSun').textContent=sun74()
+ if($('auPatrol')){
+ const q=p(282),last=read(q,'log').filter(y=>y.kind==='Обход'&&y.day===(s?y7(s):today())).at(-1)
+ const left=(last?.stamp|| (s?ts(s):t))+(q.interval||60)*60000-t
+ $('auPatrol').textContent=(q.solo?'Сам на обекта · ':'')+(left>0?'Следващ обход след '+timer(left):'Време за обход')
+ }
+ }
+}
+function visual(canvas,q,hero=false){
+ if(!canvas)return
+ const c=canvas.getContext('2d'),hole=q.theme==='hole',aur=q.theme==='aurora'
+ let angle=0,last=0,raf
+ const dots=Array.from({length:250},(_,i)=>[i*373%997/997,i*i*733%991/991,i%3])
+ const points=Array.from({length:14500},(_,i)=>{
+ const lat=Math.asin(2*(i+.5)/14500-1),lng=i*2.39996323
+ const v=Math.sin(lng*3+Math.sin(lat*7))+Math.cos(6*lat+Math.sin(lng*4))+.45*Math.cos(17*lng+lat*20)
+ return [Math.sin(lat),Math.cos(lat),lng,v]
+ })
+ const draw=t=>{
+ if(!canvas.isConnected)return
+ const scale=Math.min(1.75,devicePixelRatio||1),w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ if(canvas.width!==Math.round(w*scale)||canvas.height!==Math.round(h*scale)){canvas.width=Math.round(w*scale);canvas.height=Math.round(h*scale)}
+ c.setTransform(scale,0,0,scale,0,0)
+ const r=Math.min(w*(hero?.21:.27),h*.36),cx=w*(hero?(w<480?.82:.74):.5),cy=h*.50
+ const g=c.createRadialGradient(cx,cy,1,cx,cy,r*2.7);g.addColorStop(0,hole?'#eea043':'#74edff');g.addColorStop(.44,hole?'#502410':'#134363');g.addColorStop(1,'#080e19')
+ c.fillStyle=g;c.fillRect(0,0,w,h)
+ for(const [x,y,z] of dots){c.fillStyle=z?'#ffffff66':'#99bfff88';c.fillRect(x*w,y*h,z*.6+.25,z*.6+.25)}
+ if(aur){
+ c.globalCompositeOperation='lighter'
+ for(let i=0;i<100;i++){
+ c.beginPath();for(let x=0;x<w+4;x+=4)c.lineTo(x,h*(.42+.2*Math.sin(x/w*4+angle)+.07*Math.sin(x/w*11+i/120+angle))-.002*i*h)
+ c.strokeStyle='hsla('+(153+i*.85)+',90%,65%,'+(.065*(1-i/110))+')';c.lineWidth=3;c.stroke()
+ }
+ c.globalCompositeOperation='source-over'
+ }
+ c.save();c.translate(cx,cy);c.rotate(-.25)
+ if(hole){
+ for(let side of [0,1]){
+ for(let i=0;i<95;i++){
+ const radius=r*(.84+i*.017)
+ c.beginPath();c.ellipse(0,0,radius,radius*.168,0,side?0:Math.PI,side?Math.PI:2*Math.PI)
+ c.strokeStyle='rgba(255,'+(185+56*Math.sin(i+angle*5))+',110,'+(.7/(1+i/12))+')';c.lineWidth=1.2;c.stroke()
+ }
+ if(!side){c.fillStyle='#020308';c.shadowColor='#ffbf5b';c.shadowBlur=15;c.beginPath();c.arc(0,0,r*.8,0,Math.PI*2);c.fill();c.strokeStyle='#ffe2a2';c.lineWidth=2;c.stroke();c.shadowBlur=0}
+ }
+ }else{
+ const sphere=c.createRadialGradient(-r*.34,-r*.25,r*.1,0,0,r)
+ sphere.addColorStop(0,'#1b4364');sphere.addColorStop(.88,'#050d23');sphere.addColorStop(1,'#3a8baf')
+ c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fillStyle=sphere;c.fill()
+ for(const [y,cos,l,v] of points){
+ if(v<.26)continue
+ const z=cos*Math.cos(l+angle)
+ if(z<=0)continue
+ const x=cos*Math.sin(l+angle)
+ c.fillStyle=v>1.3&&Math.sin(l*43)>.15?'#ffd687':'#79e5c4'
+ c.globalAlpha=(.28+.65*z)*(v>1.3?1:.52)
+ const size=Math.max(1,r*.019)
+ c.fillRect(x*r,y*r,size,size)
+ }
+ c.globalAlpha=1
+ }
+ c.restore()
+ const s=d.current
+ if(q.ring&&s){c.beginPath();c.arc(cx,cy,r*1.14,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,Math.max(0,(now()-ts(s))/(te(s)-ts(s)))));c.strokeStyle='#7affa4';c.lineWidth=3;c.stroke()}
+ }
+ const fps=layout?.reduce||matchMedia('(prefers-reduced-motion: reduce)').matches?0:(q.fps??20)
+ const frame=t=>{if(!canvas.isConnected)return;if(!document.hidden&&(!last||t-last>=1000/fps)){angle+=last?(t-last)/11000:0;last=t;draw(t)}if(fps)raf=requestAnimationFrame(frame)}
+ frame(performance.now())
+ canvas.onpointermove=e=>{if(e.buttons&&canvas.isConnected){angle+=e.movementX*.015;draw(performance.now())}}
+ if(!fps)window.addEventListener('resize',()=>draw(0),{once:true})
+}
+function hero74(canvas){
+ const q=p(280)
+ if(!me||!F||!can(280)||!['hole','earth','aurora'].includes(q.theme))return false
+ visual(canvas,q,true);return true
+}
+function boot(){
+ if(can(208)&&p(208).enabled&&!layout.reduce&&!sessionStorage.getItem('intro74')){
+ sessionStorage.setItem('intro74','1')
+ const el=document.createElement('div');el.className='intro74';el.innerHTML='<img src="/orbit.svg" alt=""><b>SHIFTOS · AURORA</b>';document.body.append(el);setTimeout(()=>el.remove(),1600)
+ }
+}
+function automate(){
+ if(!can(201))return ''
+ const k=d.current?.kind==='night'?'night':d.current?'day':'free',a=p(201)
+ document.documentElement.classList.toggle('oled',!!layout.oled||!!a.oled&&k==='night')
+ return ['209','282','204','214','273','240'].includes(a[k])&&can(+a[k])?key(a[k]):''
+}
+let dragging
+function mount(){
+ if(route!=='au243'&&can(243)&&names[route]){
+ recent=[route,...recent.filter(k=>k!==route)].slice(0,15);localStorage.setItem(recentKey(),JSON.stringify(recent))
+ }
+ const q=p(280)
+ if(can(280)&&['mint','ice','gold','iris'].includes(q.accent))document.documentElement.dataset.accent=q.accent
+ root.classList.toggle('compact74',!!q.compact&&can(280))
+ const dash=root.querySelector('.dashboard')
+ if(dash&&can(217)&&Object.keys(p(217)).length){
+ const config=p(217),order=read(config,'order',blocks)
+ for(const [i,name] of order.entries()){
+ if(!blocks.includes(name))continue
+ const el=dash.querySelector('.'+name)
+ if(el){el.style.order=i;if(config[name])el.style.gridColumn='1/-1'}
+ }
+ }
+ if(can(207)&&p(207).enabled)root.insertAdjacentHTML('beforeend',btn('island',icon('spark')+(d.current?'На работа':'SHIFTOS')+' · '+notices.filter(x=>x.state==='new').length,'island74'))
+ if($('poster74'))poster($('poster74'))
+ if($('stars74'))galaxy($('stars74'))
+ if($('scene74'))visual($('scene74'),route==='au220'?{theme:'hole'}:p(285))
+ if($('auChat'))$('auChat').scrollTop=$('auChat').scrollHeight
+ tick()
+}
+document.addEventListener('change',e=>{
+ const id=e.target.id,v=e.target.value
+ if(id==='auroutine'){mode=v;root.querySelector('.au74').innerHTML=checklist(204);return}
+ if(id==='auavailability'){focusDay=v;root.querySelector('.au74').innerHTML=availability();return}
+ if(id==='aushift'&&$('austart')){const s=all.find(s=>s.id===+v);if(s){$('austart').value=s.starts_at;$('auend').value=s.ends_at}return}
+ if(!v)return
+ if(id==='auyear')year=v
+ else if(id==='auclockMonth')clockWindow=v
+ else if(id==='aufirst')return changePeriod(v).catch(error)
+ else if(id==='ausecond')comparison=v
+ else if(id==='auzoom')zoom=+v
+ else if(id==='aureport')reportId=+v
+ else return
+ render(scrollY).catch(error)
+})
+document.addEventListener('input',e=>{
+ const q=e.target.value?.trim().toLowerCase()
+ if(e.target.id==='auspot')$('auResults').innerHTML=spotlight(q)
+ if(e.target.id==='aufileQuery')$('auFiles').innerHTML=fileRows(q)
+})
+document.addEventListener('keydown',e=>{if(!ready)return;if(e.target.id==='auask'&&e.key==='Enter'){e.preventDefault();ask().catch(error)}if(e.altKey&&e.key.toLowerCase()==='n'&&can(212)){e.preventDefault();action('quick')}})
+document.addEventListener('dragstart',e=>{dragging=e.target.closest('[data-block]')?.dataset.block})
+document.addEventListener('dragover',e=>{if(dragging&&e.target.closest('[data-block]'))e.preventDefault()})
+document.addEventListener('drop',e=>{
+ const el=e.target.closest('[data-block]');if(!dragging||!el)return
+ e.preventDefault();const a=read(p(217),'order',blocks.slice()).filter(x=>x!==dragging);a.splice(a.indexOf(el.dataset.block),0,dragging);dragging=null;patch(217,{order:JSON.stringify(a)}).then(refresh).catch(error)
+})
+let previous,seen
+setInterval(async()=>{
+ if(!ready||document.hidden)return
+ try{
+ const active=d.current?.id||0,upcoming=d.next
+ if((active&&time(d.current.ends_at)<=now())||(!active&&upcoming&&time(upcoming.starts_at)<=now())){
+ if(!sheet.open&&!root.querySelector('input:focus,textarea:focus')){await load();const target=automate();if(target&&route==='home')await visit(target);else if(route==='home')await render(scrollY)}
+ }
+ if(can(205)&&p(205).watch){
+ const a=await call('radar?since='+(seen??p(205).since??state.latest))
+ if(a.length){seen=a[0].id;toast('Графикът има промени · '+a.length);await patch(205,{since:seen})}
+ }
+ if(state.active&&!sheet.open&&route==='home'){const fresh=await call('context');if(fresh.active?.id!==state.active.id)await refresh()}
+ }catch{}
+},30000)
+return {can,context,directory,page,action,controls,boot,automate,mount,tick,hero74}
+})()
+
+const formRoutes={aurora:AU.directory,...Object.fromEntries(Object.keys(routes74).map(k=>[k,()=>AU.page(+k.slice(2))])),...Object.fromEntries(iqKeys.map(k=>[k,()=>hub(k)])),account,users7,home,schedule,earnings,apps:library,profile,notifications:feed73,admin,migration,manage19:manager,preferences}
 async function render(restoreY=0){
  const token=++serial
  hero=null
  if(!allowed(route))route='home'
  if(nav[route])lastBase=route
- const action=formRoutes[route],native=['find19','pay19','desk19','tools19','absolute20','twin19'].includes(route)||jumps[route]
+ const action=formRoutes[route],native=Object.hasOwn(extensions74,route)||['find19','pay19','desk19','tools19','absolute20','twin19'].includes(route)||jumps[route]
  let body=''
  const busy=setTimeout(()=>{if(token===serial&&$('v6Content'))$('v6Content').innerHTML='<div class="skeleton73" role="status" aria-label="Зареждане"></div>'},160)
  try{body=action?await action():native?'':await native73(route)}
@@ -872,14 +1487,24 @@ async function render(restoreY=0){
  tick()
  if(native){
  window.genesisMonth=m
- if(jumps[route]){$('v6Content').innerHTML='<div class="p19"></div>';await A20.jump(jumps[route],$('v6Content').firstChild,m,F)}else await P19.open(route)
+ if(Object.hasOwn(extensions74,route)){
+ const host=$('v6Content')
+ host.classList.add('extension74')
+ try{
+ if(route==='quantum74')await window.SHIFTOS16.open()
+ if(route==='infinity74')await window.SHIFTOS17.open()
+ if(route==='mission74')await window.OMEGA18.open('mission',host)
+ if(host.isConnected)host.insertAdjacentHTML('afterbegin',title(names[route],go(extensions74[route],'Обзор','link')))
+ }catch(e){host.innerHTML=section(names[route],empty7(e.message)+go(route,'Опитай отново'))}
+ }else if(jumps[route]){$('v6Content').innerHTML='<div class="p19"></div>';await A20.jump(jumps[route],$('v6Content').firstChild,m,F)}else await P19.open(route)
  }
- if(token===serial){observe7();time73();window.scrollTo(0,restoreY)}
+ if(token===serial){AU.mount();observe7();time73();window.scrollTo(0,restoreY)}
 }
 async function visit(k,replace=false,back=false){
  if(!Object.hasOwn(names,k)||!allowed(k))return toast('Модулът е изключен.')
  sheet.close()
  const previous=route
+ if(previous==='infinity74'&&k!==previous)window.SHIFTOSGalaxy?.dispose?.()
  restore[previous]=scrollY
  if(!first&&!back)history.replaceState({...history.state,sy:scrollY,view7,anchor7,span7,query:$('appQuery')?.value,category:selectedCat},'')
  if(back){view7=history.state?.view7||'month';anchor7=history.state?.anchor7||today();span7=history.state?.span7||2}
@@ -904,7 +1529,7 @@ async function changePeriod(period){
 function error(e){const x=sheet.open?$('sheetErr'):$('error7');if(x){x.textContent=e.message;x.scrollIntoView({block:'nearest'})}else toast(e.message)}
 async function submit(e){
  const f=e.target,data=Object.fromEntries(new FormData(f))
- if(f.id==='auth7'){await api(authMode==='unlock'?'v4/unlock':authMode,data);return location.replace('/')}
+ if(f.id==='auth7'){await api(authMode==='unlock'?(data.pin?'au/unlock':'v4/unlock'):authMode,data);return location.replace('/')}
  if(f.id==='edit7'){
  const id=f.dataset.id,day=data.date
  if(data.start===data.end)throw Error('Началото и краят съвпадат.')
@@ -928,6 +1553,7 @@ async function submit(e){
  await refresh();toast('Запазено')
 }
 async function handle(b){
+ if(b.dataset.g==='au')return AU.action(b.dataset.k)
  if(b.dataset.g==='ultra')return ultraAction(b.dataset.k)
  if(b.dataset.g==='native')return nativeAction73(b.dataset.k)
  if(b.dataset.g==='iq')return iqAction(b.dataset.k,b)
@@ -986,7 +1612,7 @@ document.addEventListener('keydown',e=>{if(ready&&(e.ctrlKey||e.metaKey)&&e.key.
 window.onpopstate=e=>{if(!ready)return;sheet.close();m=e.state?.m||today().slice(0,7);visit(e.state?.k||'home',false,true).catch(error)}
 history.scrollRestoration='manual'
 function tick(){
- time73()
+ AU.tick();time73()
  if(!$('counter')||!hero)return
  const sec=Math.max(0,Math.floor((Date.parse(d.current?hero.ends_at:hero.starts_at)-Date.now())/1000))
  $('counter').textContent=pad(Math.floor(sec/3600))+':'+pad(Math.floor(sec/60)%60)+':'+pad(sec%60)
@@ -1000,15 +1626,16 @@ async function start(){
  if(gate.locked)return auth('unlock')
  await load()
  await P19.init(visit,Object.entries(names).map(([k,l])=>[k,'',l]),{flags:F,me,home:d})
- ready=true
+ window.confirm74=confirm73;window.SHIFTOS={navigate:k=>visit(({overview:'home',infinity:'infinity74',mission18:'mission74',quantum:'quantum74'})[k]||k).catch(error)};ready=true;AU.boot()
  const deep=new URLSearchParams(location.search).get('open')||location.hash.slice(1)
- const k=Object.hasOwn(names,deep)?deep:window.A20Night?'night7':'home'
+ const k=Object.hasOwn(names,deep)?deep:AU.automate()||(window.A20Night?'night7':'home')
  await visit(allowed(k)?k:'home',true)
  setInterval(async()=>{if(document.hidden)return;try{const g=await api('v41/gate');if(g.active||!g.authenticated||g.locked)location.reload()}catch{}},60000)
 }
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{})
 start().catch(e=>{root.innerHTML='<div class="entry">'+logo+'<p>'+escape(e.message)+'</p>'+button('reload','Опитай отново','','primary')+'</div>'})
 function orbit(canvas){
+ if(AU.hero74(canvas))return
  const opt=me&&F?prefs():{},slow=F&&on(402)&&opt.slow,still=F&&on(402)&&opt.still,eco=F&&on(410)&&opt.eco
  const g=canvas.getContext('2d'),space=document.createElement('canvas'),p=space.getContext('2d')
  let w,h,scale,cx,cy,r,last=0,stars=[]
