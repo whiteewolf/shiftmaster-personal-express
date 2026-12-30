@@ -61,5 +61,5 @@ test('Ultra transactional history, tags, ownership and schedule locks',async t=>
 })
 test('Primary routes mount inside the same document',()=>{
  a.doesNotMatch(read('public/genesis.js'),/<iframe/i)
- a.match(read('public/sw.js'),/shiftos-aurora-704/)
+ a.match(read('public/sw.js'),/shiftos-supernova-706/)
 })

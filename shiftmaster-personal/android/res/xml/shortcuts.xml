@@ -1,0 +1,4 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+<shortcut android:shortcutId="schedule" android:shortcutShortLabel="@string/schedule"><intent android:action="schedule" android:targetPackage="me.ilieff.shiftos" android:targetClass="me.ilieff.shiftos.Main"/></shortcut>
+<shortcut android:shortcutId="clock" android:shortcutShortLabel="@string/clock"><intent android:action="clock" android:targetPackage="me.ilieff.shiftos" android:targetClass="me.ilieff.shiftos.Main"/></shortcut>
+</shortcuts>

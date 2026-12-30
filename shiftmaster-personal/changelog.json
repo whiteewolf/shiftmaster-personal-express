@@ -336,5 +336,26 @@
       "Сцени, Chronos и Universe",
       "Личен архив и устройства"
     ]
+  },
+  {
+    "version": "7.0 SUPERNOVA Build 05",
+    "date": "2026-12-30",
+    "title": "ECLIPSE",
+    "items": [
+      "Universe 2.0 и Wrapped 2026",
+      "Android Companion и уиджети",
+      "Station 3D и временен достъп",
+      "Музей, наследство и The Last Star"
+    ]
+  },
+  {
+    "version": "7.0 SUPERNOVA Build 06",
+    "date": "2026-12-31",
+    "title": "Companion Update Center",
+    "items": [
+      "Подписан Android Companion 7.0.6",
+      "Проверка за актуализации, канали и известия",
+      "Управление на бележките и политиката за обновяване"
+    ]
   }
 ]

@@ -31,6 +31,9 @@ module.exports=({app,db,auth,requireAdmin,isAdmin,fail,modules,shiftAccounting})
    if(global(356)&&(personal[k]===false||(rules.only?.[k]&&rules.only[k]!==u)))off.add(k)
    if(+k>=355&&+k<=364&&!isAdmin(u))off.add(k)
   }
+  if(app.locals.snReady&&global(710)){
+   for(const {k} of db.prepare('SELECT k FROM sn_access WHERE uid=? AND until>?').all(u,now))if(global(k+300)&&!rules.only?.[k+300])off.delete(String(k+300))
+  }
   return [...off]
  }
  const allowed=(u,k)=>!policy(u).includes(String(k))

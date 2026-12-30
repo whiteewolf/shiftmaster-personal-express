@@ -246,6 +246,17 @@ app.put('/api/admin/users/:id/settings',auth,requireAdmin,(req,res)=>{
 app.get('/api/holiday-dates/:year',auth,(req,res)=>{const year=Number(req.params.year);if(!Number.isInteger(year)||year<2000||year>2100)return fail(res,400,'Невалидна година.');res.json([...holidayDates(year)].sort())});
 app.get('/api/shifts',auth,(req,res)=>res.json(db.prepare('SELECT id,starts_at,ends_at,kind,note FROM shifts WHERE user_id=? ORDER BY starts_at').all(req.userId)));
 function parseShift(body){const {starts_at,ends_at,kind,note=''}=body;if(typeof starts_at!=='string'||typeof ends_at!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(starts_at)||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(ends_at)||!['day','night','other'].includes(kind)||typeof note!=='string'||note.length>300)return null;const start=Date.parse(starts_at),end=Date.parse(ends_at);if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start||end-start>24*3600000)return null;return {starts_at,ends_at,kind,note}}
+app.post('/api/supernova/emergency',auth,(q,r)=>{
+ const u=q.userId,s=parseShift(q.body)
+ if(!app.locals.allowIQ(u,601)||!app.locals.allowIQ(u,'view_schedule'))return fail(r,403,'Достъпът е изключен.')
+ if(!s||nxMonthLocked(u,s.starts_at)||nxRestConflict(u,s.starts_at,s.ends_at))return fail(r,409,'Провери часовете, заключването и почивката.')
+ const id=db.transaction(()=>{
+ const shift=db.prepare('INSERT INTO shifts(user_id,starts_at,ends_at,kind,note) VALUES(?,?,?,?,?)').run(u,s.starts_at,s.ends_at,s.kind,s.note).lastInsertRowid
+ db.prepare('INSERT INTO v41_shift_meta(shift_id,emergency) VALUES(?,1)').run(shift)
+ return shift
+ })()
+ r.json({id})
+})
 app.post('/api/shifts',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Провери часовете и данните за смяната.');if(nxMonthLocked(req.userId,s.starts_at))return fail(res,423,'Месецът е заключен.');if(nxRestConflict(req.userId,s.starts_at,s.ends_at))return fail(res,409,'Застъпване или почивка под 12 часа с друга смяна.');const r=db.prepare('INSERT INTO shifts(user_id,starts_at,ends_at,kind,note) VALUES(?,?,?,?,?)').run(req.userId,s.starts_at,s.ends_at,s.kind,s.note);res.json({id:r.lastInsertRowid,...s})});
 app.put('/api/shifts/:id',auth,(req,res)=>{const s=parseShift(req.body);if(!s)return fail(res,400,'Невалидна смяна.');const old=db.prepare('SELECT starts_at FROM shifts WHERE id=? AND user_id=?').get(req.params.id,req.userId);if(!old)return fail(res,404,'Смяната липсва.');if(nxMonthLocked(req.userId,s.starts_at)||nxMonthLocked(req.userId,old.starts_at))return fail(res,423,'Месецът е заключен.');if(nxRestConflict(req.userId,s.starts_at,s.ends_at,req.params.id))return fail(res,409,'Застъпване или почивка под 12 часа.');const r=db.prepare('UPDATE shifts SET starts_at=?,ends_at=?,kind=?,note=? WHERE id=? AND user_id=?').run(s.starts_at,s.ends_at,s.kind,s.note,req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');db.prepare('DELETE FROM sent_reminders WHERE shift_id=?').run(req.params.id);db.prepare('DELETE FROM q16_push_sent WHERE shift_id=?').run(req.params.id);res.json({ok:true})});
 app.delete('/api/shifts/:id',auth,(req,res)=>{const old=db.prepare('SELECT starts_at FROM shifts WHERE id=? AND user_id=?').get(req.params.id,req.userId);if(old&&nxMonthLocked(req.userId,old.starts_at))return fail(res,423,'Месецът е заключен.');const r=db.prepare('DELETE FROM shifts WHERE id=? AND user_id=?').run(req.params.id,req.userId);if(!r.changes)return fail(res,404,'Смяната не е намерена.');res.json({ok:true})});
@@ -276,9 +287,9 @@ async function sendReminders(){if(!vapidPublic)return;const now=Date.now();const
 /* Legacy single-timer scheduler superseded by Quantum multi-interval scheduler. */setInterval(()=>{db.prepare('DELETE FROM sessions WHERE expires_at<?').run(Date.now());attempts.clear()},3600000).unref();
 const v4=require('./v4')({app,db,auth,requireAdmin,fail,limit,checkPass,audit,crypto});
 const v42=require('./v42')({app,db,auth,requireAdmin,fail,audit,webpush,pushEnabled:!!(vapidPublic&&vapidPrivate),v4});
-app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'7.0.0-aurora.4'})}catch{res.status(503).json({ok:false})}});
+app.get('/health',(req,res)=>{try{const ok=db.prepare('SELECT 1 AS ok').get()?.ok===1;res.status(ok?200:503).json({ok,service:'ShiftMaster',version:'7.0.0-supernova.6'})}catch{res.status(503).json({ok:false})}});
 // Read-only project metadata for the public ILIEFF.ME portal (no personal data).
-app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'SHIFTOS',version:'7.0.0-aurora.4',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
+app.get('/api/public-meta',(req,res)=>{res.set('Cache-Control','no-store');res.json({name:'SHIFTOS',version:'7.0.0-supernova.6',headline:'Умно управление на смени и екипи',updated:new Date().toISOString()});});
 // Public, read-only status endpoint for ILIEFF.ME. Never exposes accounts, shifts, or admin settings.
 app.get('/api/public-status',(req,res)=>{const s=v42.effective();res.set('Cache-Control','no-store');res.json({level:s.level,locked:!!s.blocked,title:String(s.title||'').slice(0,160),updated:s.updated||Date.now()});});
 require('./achievement_manager')({app,db,auth,requireAdmin,fail,isAdmin,audit});
@@ -305,4 +316,5 @@ require('./genesis').mount({db,app,auth,requireAdmin,isAdmin,fail,pending:pendin
 require('./intelligence')({app,db,auth,adminId,nxMonthLocked,nxRestConflict,fail})
 require('./ultra')({db,app,auth,fail,nxMonthLocked,parseShift})
 require('./aurora')({app,db,auth,fail,limit,adminId,isAdmin,checkPass,holidayDates})
+require('./updates')({app,db,auth,adminId,fail})
 app.listen(port,()=>console.log(`ShiftMaster: http://localhost:${port}`));

@@ -4,3 +4,8 @@ data
 .env
 .git
 previews/
+
+*.p12
+*.jks
+*.keystore
+*Signing-Password*

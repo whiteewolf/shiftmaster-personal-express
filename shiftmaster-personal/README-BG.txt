@@ -1,3 +1,15 @@
+# SHIFTOS 7.0 SUPERNOVA • Build 06
+
+Първо отвори README-UPDATE-CENTER-BG.md за деплой и обновяване на Companion.
+
+## Предходно издание
+
+# SHIFTOS 7.0 SUPERNOVA • Build 05
+
+Виж README-SUPERNOVA-BG.md за инсталиране и настройка на APK.
+
+## Архивни указания
+
 ShiftMaster v5.2.1 — Public Status Integration for ilieff.me
 
 Този малък ZIP е САМО за ShiftMaster.

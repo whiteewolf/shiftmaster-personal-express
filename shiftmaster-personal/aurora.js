@@ -26,27 +26,30 @@ module.exports=({db,app,auth,fail,adminId,isAdmin,checkPass,limit,holidayDates})
  BEGIN INSERT INTO au_events(uid,stamp,op,old,fresh) VALUES(${u}.user_id,CAST(unixepoch('subsec')*1000 AS INTEGER),'${op}',${op==='INSERT'?'NULL':row('OLD')},${op==='DELETE'?'NULL':row('NEW')}); END`)
  }
  const has=(u,k)=>app.locals.allowIQ(u,300+Number(k))
- const grant=(u,k)=>u===adminId||!!db.prepare('SELECT 1 FROM au_acl WHERE uid=? AND k=?').get(u,k)
+ const grant=(u,k)=>u===adminId||!!db.prepare('SELECT 1 FROM sn_access WHERE uid=? AND k=? AND until>?').get(u,k,Date.now())&&has(u,410)||!!db.prepare('SELECT 1 FROM au_acl WHERE uid=? AND k=?').get(u,k)
  const pref=(u,k)=>JSON.parse(db.prepare('SELECT v FROM au_pref WHERE uid=? AND k=?').get(u,k)?.v||'{}')
  const put=(u,k,v)=>db.prepare('INSERT OR REPLACE INTO au_pref VALUES(?,?,?)').run(u,k,JSON.stringify(v))
  const shifts=u=>db.prepare('SELECT id,starts_at,ends_at,kind,note,reported_centi FROM shifts WHERE user_id=? ORDER BY starts_at').all(u)
  const live=u=>db.prepare('SELECT * FROM au_clock WHERE uid=? AND finish IS NULL').get(u)
+ const siteKeys=[399,400,442,443,444,445,446,447,448,449,450,451]
+ const siteAllowed=(u,k)=>(grant(u,k)||has(u,233)&&grant(u,233))&&(![442,443,444,445,446,450].includes(k)||has(u,400))&&(![448,449].includes(k)||has(u,399))
  const guard=k=>(q,r,n)=>{
  const u=q.userId
- if(!has(u,k)||([220,283].includes(k)&&u!==adminId)||([233,285].includes(k)&&!grant(u,k))||(k===216&&!isAdmin(u)))return fail(r,403,'Нямаш достъп до този модул.')
+ if(siteKeys.includes(k)&&!siteAllowed(u,k)||!has(u,k)||([220,283,410].includes(k)&&u!==adminId)||([233,285].includes(k)&&!grant(u,k))||(k===216&&!isAdmin(u)))return fail(r,403,'Нямаш достъп до този модул.')
  n()
  }
  const run=fn=>(q,r)=>{try{r.set('Cache-Control','private,no-store').json(fn(q.userId,q.body||{},q)||{ok:true})}catch(e){if(!e.safe)console.error(e);fail(r,e.safe?409:500,e.safe?e.message:'Промяната не е записана.')}}
  const get=(url,k,fn)=>app.get('/api/au/'+url,auth,guard(k),run(fn))
  const post=(url,k,fn)=>app.post('/api/au/'+url,auth,guard(k),run(fn))
  const keys=Object.keys(features).map(Number)
- const writable=[201,202,204,205,207,208,210,212,214,215,217,230,238,240,272,273,280,281,282,285]
+ const writable=[293,298,301,305,310,311,337,343,344,345,312,313,314,315,316,317,372,374,385,422,423,424,441,351,364,432,433,434,435,436,437,438,439,440,399,400,442,443,444,445,446,447,448,449,450,451,341,416,420,421,452,453,454,455,456,457,458,459,460,461,471,201,202,204,205,207,208,210,212,214,215,217,230,238,240,272,273,280,281,282,285]
  const device=q=>db.prepare('INSERT INTO au_device VALUES(?,?,?,?) ON CONFLICT(token) DO UPDATE SET last=excluded.last').run(q.sessionHash,crypto.randomUUID(),String(q.get('user-agent')||'').slice(0,200),Date.now())
  app.get('/api/au/context',auth,run((u,b,q)=>{
  device(q)
  const off=new Set(app.locals.policy74(u)),enabled=k=>!off.has(String(k+300))
+ const available=siteKeys.filter(k=>enabled(k)&&(grant(u,k)||enabled(233)&&grant(u,233)))
  const personal=db.prepare('SELECT k,v FROM au_pref WHERE uid=?').all(u).filter(x=>enabled(x.k)&&x.k!==285||x.k===285&&enabled(285)&&grant(u,285))
- return {now:Date.now(),prefs:Object.fromEntries(personal.map(x=>[x.k,JSON.parse(x.v)])),grants:[233,285].filter(k=>grant(u,k)),active:enabled(211)?live(u)||null:null,latest:db.prepare('SELECT max(id) id FROM au_events WHERE uid=?').get(u).id||0}
+ return {now:Date.now(),prefs:Object.fromEntries(personal.map(x=>[x.k,JSON.parse(x.v)])),grants:[233,285].filter(k=>grant(u,k)).concat(available),active:enabled(211)?live(u)||null:null,latest:db.prepare('SELECT max(id) id FROM au_events WHERE uid=?').get(u).id||0}
  }))
  app.post('/api/au/prefs/:id',auth,(q,r,next)=>{
  const k=Number(q.params.id)
@@ -108,7 +111,9 @@ module.exports=({db,app,auth,fail,adminId,isAdmin,checkPass,limit,holidayDates})
  get('clock',211,u=>db.prepare('SELECT * FROM au_clock WHERE uid=? ORDER BY start DESC').all(u).map(x=>({...x,plan:JSON.parse(x.plan)})))
  for(const k of [226,227,240])get('time/'+k,k,u=>db.prepare('SELECT * FROM au_clock WHERE uid=? AND finish IS NOT NULL ORDER BY start DESC').all(u).map(x=>({...x,plan:JSON.parse(x.plan)})))
  get('devices',250,(u,b,q)=>db.prepare('SELECT d.id,d.agent,d.last,s.expires_at,s.locked,s.token_hash=? current FROM sessions s LEFT JOIN au_device d ON d.token=s.token_hash WHERE s.user_id=? AND expires_at>? ORDER BY current DESC').all(q.sessionHash,u,Date.now()))
+ get('sessions75',337,(u,b,q)=>db.prepare('SELECT d.id,d.agent,d.last,s.expires_at,s.locked,s.token_hash=? current FROM sessions s LEFT JOIN au_device d ON d.token=s.token_hash WHERE s.user_id=? AND expires_at>? ORDER BY current DESC').all(q.sessionHash,u,Date.now()))
  post('revoke',250,(u,b,q)=>{ensure(typeof b.id==='string');ensure(db.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>? AND token_hash=(SELECT token FROM au_device WHERE id=?)').run(u,q.sessionHash,b.id).changes)})
+ post('revoke75',337,(u,b,q)=>{ensure(typeof b.id==='string');ensure(db.prepare('DELETE FROM sessions WHERE user_id=? AND token_hash<>? AND token_hash=(SELECT token FROM au_device WHERE id=?)').run(u,q.sessionHash,b.id).changes)})
  const station=()=>{const x=db.prepare('SELECT * FROM au_station').get();return {revision:x.rev,...JSON.parse(x.data)}}
  get('station',233,station)
  post('station',233,db.transaction((u,b)=>{
@@ -130,7 +135,7 @@ module.exports=({db,app,auth,fail,adminId,isAdmin,checkPass,limit,holidayDates})
  app.post('/api/au/upload',auth,guard(248),express.raw({type:'application/octet-stream',limit:'5mb'}),run((u,b,q)=>{
  ensure(Buffer.isBuffer(b)&&b.length&&typeof q.query.name==='string'&&q.query.name.length<=120)
  ensure(files(u).reduce((s,x)=>s+x.size,0)+b.length<=52428800,'Лимитът е 50 MB на профил.')
- db.prepare('INSERT INTO au_files(uid,name,stamp,data) VALUES(?,?,?,?)').run(u,q.query.name,Date.now(),b)
+ return {id:db.prepare('INSERT INTO au_files(uid,name,stamp,data) VALUES(?,?,?,?)').run(u,q.query.name,Date.now(),b).lastInsertRowid}
  }))
  app.get('/api/au/file/:id',auth,guard(248),(q,r)=>{
  const f=db.prepare('SELECT name,data FROM au_files WHERE uid=? AND id=?').get(q.userId,q.params.id)
@@ -153,6 +158,8 @@ module.exports=({db,app,auth,fail,adminId,isAdmin,checkPass,limit,holidayDates})
  r.set('Cache-Control','no-store').json({...key.scope!=='hours'&&{completed:a.length,nights:a.filter(x=>x.kind==='night').length},...key.scope!=='counts'&&{scheduledHours:round(a.reduce((n,x)=>n+Date.parse(x.ends_at)-Date.parse(x.starts_at),0)/36000)/100}})
  })
  const verify=(u,password)=>typeof password==='string'&&password.length<=256&&checkPass(password,db.prepare('SELECT password_hash FROM users WHERE id=?').get(u).password_hash)
+ require('./supernova')({db,app,auth,limit,guard,get,post,features,has,shifts,live,pref,put,adminId,siteAllowed,ensure,run,verify,digest,fail,grant})
+ app.locals.snReady=true
  app.post('/api/au/pin',auth,guard(206),limit,run((u,b)=>{
  ensure(verify(u,b.password),'Провери паролата.')
  if(b.pin===''){db.prepare('DELETE FROM au_pin WHERE uid=?').run(u);return}

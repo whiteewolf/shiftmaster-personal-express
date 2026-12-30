@@ -1,3 +1,15 @@
+# SHIFTOS 7.0 SUPERNOVA • Build 06
+
+Първо отвори README-UPDATE-CENTER-BG.md за деплой и обновяване на Companion.
+
+## Предходно издание
+
+# SHIFTOS 7.0 SUPERNOVA • Build 05
+
+Виж README-SUPERNOVA-BG.md за инсталиране и настройка на APK.
+
+## Архивни указания
+
 # SHIFTOS 7.0 ECLIPSE · Build 01
 
 [Отвори ръководството за GENESIS](README-GENESIS-BG.md)
