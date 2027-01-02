@@ -9,6 +9,8 @@ module.exports=({app,db,auth,requireAdmin,isAdmin,fail,modules,shiftAccounting})
  365:'Dynamic Island',366:'Ambient',367:'Ден за заплата',368:'Профилна карта',372:'Годишен обзор',373:'Карти на постиженията',374:'Лична вселена',375:'SHIFTOS Finance'}
  Object.assign(add,{"401": "Симона · отчет и команди", "402": "Eclipse · орбита", "403": "Календар Pro", "404": "Нощен дневник", "405": "С една ръка", "406": "Колеги и чат", "407": "Нива и цели", "408": "Собственик", "409": "Защита и сесии", "410": "Диагностика"})
  Object.assign(modules,Object.fromEntries(Object.entries(require('./aurora.json')).map(([id,t])=>[300+(+id),t])))
+ Object.assign(modules,Object.fromEntries(Object.entries(Object.assign({},...Object.values(require('./phantom.json')))).map(([k,t])=>[300+(+k),t])))
+ Object.assign(modules,Object.fromEntries(Object.entries(require('./aether.json')).map(([k,t])=>[300+(+k),t])))
  Object.assign(modules,add,{411:'Календар Ultra'})
  db.exec(`CREATE TABLE IF NOT EXISTS abs20(uid INTEGER,k TEXT,v TEXT,PRIMARY KEY(uid,k));
  CREATE TABLE IF NOT EXISTS history20(id INTEGER PRIMARY KEY,stamp INTEGER,label TEXT,data TEXT);
@@ -34,7 +36,7 @@ module.exports=({app,db,auth,requireAdmin,isAdmin,fail,modules,shiftAccounting})
   if(app.locals.snReady&&global(710)){
    for(const {k} of db.prepare('SELECT k FROM sn_access WHERE uid=? AND until>?').all(u,now))if(global(k+300)&&!rules.only?.[k+300])off.delete(String(k+300))
   }
-  return [...off]
+  app.locals.phPolicy?.(u,off);return [...off]
  }
  const allowed=(u,k)=>!policy(u).includes(String(k))
  app.locals.allowIQ=allowed

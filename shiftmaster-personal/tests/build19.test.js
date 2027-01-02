@@ -21,7 +21,7 @@ test('Build 19 payroll archive, flags and private documents',async t=>{
  const one=cookie;
  const root='/api/p19'
  const flags=await ok(root+'/flags')
- a.equal(Object.keys(flags.modules).length,265)
+ a.equal(Object.keys(flags.modules).length,347)
  const example={name:'Dec',data:{month:'2026-12',due:1303.65}}
  await ok(root+'/254/items',example)
  a.equal((await ok(root+'/254/items'))[0].data.due,1303.65)

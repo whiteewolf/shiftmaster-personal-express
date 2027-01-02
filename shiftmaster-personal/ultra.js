@@ -37,21 +37,21 @@ module.exports=({db,app,auth,fail,nxMonthLocked,parseShift} )=>{
  check(undo,'Промяната вече е върната.')
  before=JSON.parse(undo.after_json);after=JSON.parse(undo.before_json)
  check(before.every(s=>JSON.stringify(all.find(t=>t.id===s.id))===JSON.stringify(s)),'Има по-нови промени. Връщането е спряно.')
- if(undo.kind==='delete')after=after.map(s=>({...s,id:null}))
+ if(undo.kind==='delete'||undo.kind==='paint')after=after.map(s=>before.some(x=>x.id===s.id)?s:{...s,id:null})
  }else{
- check(['edit','move','delete','swap','add'].includes(op)&&Array.isArray(b.items)&&b.items.length>=1&&b.items.length<=62)
+ check(['edit','move','delete','swap','add','paint'].includes(op)&&Array.isArray(b.items)&&b.items.length>=1&&b.items.length<=62)
  const ids=new Set()
  for(const x of b.items){
  check(x&&typeof x==='object')
  const old=all.find(s=>s.id===x.id)
- if(op!=='add'){
+ if(op!=='add'&&(op!=='paint'||x.id!=null)){
  check(old&&!ids.has(old.id)&&old.starts_at===x.original,'Графикът е променен. Обнови страницата.')
  ids.add(old.id);before.push(old)
  }
- if(op==='delete')continue
+ if(op==='delete'||op==='paint'&&old&&x.erase===true)continue
  const s=parseShift(x)
  check(s&&valid(day(s.starts_at))&&valid(day(s.ends_at))&&[s.starts_at,s.ends_at].every(t=>/^.{10}T([01]\d|2[0-3]):[0-5]\d$/.test(t)))
- after.push({...s,id:op==='add'?null:old.id})
+ after.push({...s,id:op==='add'?null:old?.id??null})
  }
  }
  const locked=s=>[s.starts_at,s.ends_at].some(x=>nxMonthLocked(u,x)||db.prepare('SELECT 1 FROM v52_month_locks WHERE user_id=? AND month=?').get(u,x.slice(0,7)))
@@ -76,7 +76,7 @@ module.exports=({db,app,auth,fail,nxMonthLocked,parseShift} )=>{
  if(undo)db.prepare('INSERT OR REPLACE INTO v41_shift_meta(shift_id,confirmed_at,emergency) VALUES(?,?,?)').run(s.id,s.confirmed_at,s.emergency)
  }
  if(undo)db.prepare('UPDATE ultra_log SET undone=1 WHERE uid=? AND id=?').run(u,undo.id)
- else log(op,({edit:'Редакция',delete:'Изтрити',add:'Добавени',move:'Преместване',swap:'Размяна'})[op]+' · '+Math.max(before.length,after.length)+' · '+day((before[0]||after[0]).starts_at),before,rows(u).filter(x=>after.some(t=>t.id===x.id)))
+ else log(op,({paint:'Рисуване',edit:'Редакция',delete:'Изтрити',add:'Добавени',move:'Преместване',swap:'Размяна'})[op]+' · '+Math.max(before.length,after.length)+' · '+day((before[0]||after[0]).starts_at),before,rows(u).filter(x=>after.some(t=>t.id===x.id)))
  return {ok:true}
  })
  app.post('/api/ultra',auth,gate,(q,r)=>{

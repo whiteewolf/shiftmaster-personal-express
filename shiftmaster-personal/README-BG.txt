@@ -1,3 +1,7 @@
+За SHIFTOS 8.1 AETHER прочети README-AETHER-BG.md. По-долу е историята на версиите.
+
+SHIFTOS 8 · За текущата версия прочети README-PHANTOM-BG.md. По-долу са предишните инструкции.
+
 # SHIFTOS 7.0 SUPERNOVA • Build 06
 
 Първо отвори README-UPDATE-CENTER-BG.md за деплой и обновяване на Companion.

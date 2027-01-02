@@ -4,4 +4,4 @@ test('Chronicle has a local fallback and a live authenticated API',()=>{a.match(
 test('Only nonempty categories are shown and every real form node is preserved',()=>{a.match(js,/filter\(x=>x\.count>0\)/);a.match(js,/sections\[ix\]\.append\(node\)/);a.match(js,/display\(-1\)/)});
 test('All former tiny columns span the available panel width',()=>{a.match(css,/grid-column:1\/-1!important/);a.match(css,/word-break:normal/);a.match(css,/nx-studio-sector\[hidden\]/)});
 test('Cache-busted scripts and CSS are deployed',()=>{a.match(h,/v6-client\.js\?v=704/);a.match(h,/nexus-build8\.css\?v=6008/)});
-test('Changelog has a grounded new entry',()=>{a.ok(history.length>=10);a.equal(history.at(-1).version,'7.0 SUPERNOVA Build 06')});
+test('Changelog has a grounded new entry',()=>{a.ok(history.length>=10);a.equal(history.at(-1).version,'8.1 AETHER Build 01')});

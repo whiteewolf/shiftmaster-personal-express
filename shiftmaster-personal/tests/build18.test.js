@@ -8,7 +8,7 @@ test('calendar time merges overlaps, accounts for overnight and keeps all seven 
  a.equal(monthTime(s,'2026-12').work,14);a.equal(dayFree(s,'2026-12-02'),false);a.equal(dayFree(s,'2026-12-03'),true);
  a.ok(vacationIdeas(s,'2026-12',new Set(['2026-12-25']),2).every(x=>x.leave<=2));
  const css=read('public/shiftos-omega18.css');a.match(css,/grid-template-columns:repeat\(7,minmax\(0,1fr\)\)!important/);a.match(css,/min-width:0!important/);a.match(read('public/v6-client.js'),/mission18:\(\)=>window\.OMEGA18\.open/);
- a.match(read('public/sw.js'),/supernova-706/);a.match(read('public/modules.html'),/shiftos-omega18\.css\?v=6019/);
+ a.match(read('public/sw.js'),/aether-811/);a.match(read('public/modules.html'),/shiftos-omega18\.css\?v=6019/);
 });
 test('automation rejects unrecognized destructive actions',()=>{
  a.equal(ruleValid({name:'ok',trigger:'start',condition:'always',actions:[{kind:'task',title:'Task'}]}),true);
